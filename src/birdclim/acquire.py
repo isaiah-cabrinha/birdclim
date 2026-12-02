@@ -184,6 +184,20 @@ def parse_observations(records: list[dict]) -> pd.DataFrame:
     return df
 
 
+def assign_species(obs: pd.DataFrame, taxon_id: int, scientific_name: str) -> pd.DataFrame:
+    """Group observations under the species that was queried.
+
+    A species query also returns records identified to subspecies (for example
+    Ardea herodias occidentalis), which carry their own taxon IDs. The original
+    IDs are kept as `obs_taxon_id` / `obs_taxon_name`; `taxon_id` and
+    `scientific_name` become the species, so every later step works at species level.
+    """
+    out = obs.rename(columns={"taxon_id": "obs_taxon_id", "scientific_name": "obs_taxon_name"})
+    out["taxon_id"] = taxon_id
+    out["scientific_name"] = scientific_name
+    return out
+
+
 def load_avonet(path: str | Path, sheet: str = "AVONET2_eBird") -> pd.DataFrame:
     """Load AVONET traits (eBird taxonomy sheet by default) with tidy column names.
 

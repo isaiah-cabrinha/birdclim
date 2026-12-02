@@ -13,6 +13,17 @@ def make_obs(**overrides):
     base.update(overrides)
     return base
 
+def test_assign_species_groups_subspecies():
+    records = [
+        {"id": 1, "taxon": {"id": 4956, "name": "Ardea herodias"}, "location": "40,-111"},
+        {"id": 2, "taxon": {"id": 99999, "name": "Ardea herodias occidentalis"},
+         "location": "25,-81"},
+    ]
+    df = acquire.assign_species(acquire.parse_observations(records), 4956, "Ardea herodias")
+    assert df["taxon_id"].nunique() == 1
+    assert df["scientific_name"].unique().tolist() == ["Ardea herodias"]
+    assert df["obs_taxon_name"].tolist() == ["Ardea herodias", "Ardea herodias occidentalis"]
+
 
 def test_parse_observations_splits_location():
     records = [{"id": 5, "taxon": {"id": 10, "name": "Turdus migratorius"},

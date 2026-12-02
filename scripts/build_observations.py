@@ -27,7 +27,7 @@ def main() -> None:
     parser.add_argument("--crosswalk", default="data/crosswalk.csv")
     parser.add_argument("--min-obs", type=int, default=20,
                         help="Minimum thinned observations to keep a species")
-    parser.add_argument("--max-obs", type=int, default=1000,
+    parser.add_argument("--max-obs", type=int, default=3000,
                         help="Maximum observations downloaded per species")
     parser.add_argument("--cell-deg", type=float, default=0.5)
     parser.add_argument("--limit", type=int, default=None,
@@ -56,7 +56,8 @@ def main() -> None:
     for i, row in matched.iterrows():
         print(f"[{i + 1}/{len(matched)}] {row['scientific_name']}")
         records = acquire.fetch_inat_observations(row["taxon_id"], max_obs=args.max_obs)
-        frames.append(acquire.parse_observations(records))
+        parsed = acquire.parse_observations(records)
+        frames.append(acquire.assign_species(parsed, row["taxon_id"], row["scientific_name"]))
     obs = pd.concat(frames, ignore_index=True)
 
     # 3. Clean, logging rows removed at each step

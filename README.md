@@ -20,7 +20,7 @@ uv run pytest      # run the tests
    ```bash
    uv run python scripts/build_observations.py --avonet "data/raw/AVONET Supplementary dataset 1.xlsx" --limit 5
    ```
-3. Run the full pull (roughly 1 to 2 hours; responses are cached, so you can stop and restart):
+3. Run the full pull (roughly 1 to 3 hours; responses are cached, so you can stop and restart):
    ```bash
    uv run python scripts/build_observations.py --avonet "data/raw/AVONET Supplementary dataset 1.xlsx"
    ```

@@ -105,6 +105,35 @@ def fetch_species_list(
             .reset_index(drop=True))
 
 
+def slim_record(r: dict) -> dict:
+    """Keep only the fields the project uses from one raw iNaturalist record.
+
+    Raw records include photos, identification history and the full taxon
+    tree, which makes the cache many gigabytes. This keeps it small.
+    """
+    taxon = r.get("taxon") or {}
+    return {
+        "id": r.get("id"),
+        "taxon": {"id": taxon.get("id"), "name": taxon.get("name"),
+                  "preferred_common_name": taxon.get("preferred_common_name")},
+        "location": r.get("location"),
+        "observed_on": r.get("observed_on"),
+        "positional_accuracy": r.get("positional_accuracy"),
+        "obscured": r.get("obscured", False),
+        "geoprivacy": r.get("geoprivacy"),
+        "taxon_geoprivacy": r.get("taxon_geoprivacy"),
+        "license_code": r.get("license_code"),
+        "user": {"id": (r.get("user") or {}).get("id")},
+    }
+
+
+def _write_json_atomic(path: Path, obj) -> None:
+    """Write JSON to a temp file, then rename it, so a crash never leaves a half-written cache file."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj))
+    tmp.replace(path)
+
+
 def fetch_inat_observations(
     taxon_id: int,
     place_ids=tuple(PLACE_IDS.values()),
@@ -140,12 +169,12 @@ def fetch_inat_observations(
         batch = data["results"]
         if not batch:
             break
-        records.extend(batch)
+        records.extend(slim_record(r) for r in batch)
         last_id = batch[-1]["id"]
     records = records[:max_obs]
 
     cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_file.write_text(json.dumps(records))
+    _write_json_atomic(cache_file, records)
     _log_access(cache_dir.parent / "access_log.csv", "iNaturalist observations",
                 f"taxon_id={taxon_id}", len(records))
     return records

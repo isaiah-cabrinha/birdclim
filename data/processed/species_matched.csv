@@ -38,11 +38,13 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 9602,Quiscalus quiscula,Common Grackle,20954,Quiscalus quiscula,exact
 4940,Egretta thula,Snowy Egret,20893,Egretta thula,exact
 5206,Buteo lineatus,Red-shouldered Hawk,20476,Buteo lineatus,exact
+1579017,Astur cooperii,Cooper's Hawk,20425,Accipiter cooperii,crosswalk
 792988,Dryobates pubescens,Downy Woodpecker,20254,Dryobates pubescens,exact
 11935,Tachycineta bicolor,Tree Swallow,18874,Tachycineta bicolor,exact
 17008,Sayornis phoebe,Eastern Phoebe,18679,Sayornis phoebe,exact
 4999,Nyctanassa violacea,Yellow-crowned Night Heron,18283,Nyctanassa violacea,exact
 8010,Corvus corax,Common Raven,17543,Corvus corax,exact
+1188207,Setophaga aestiva,Northern Yellow Warbler,17088,Setophaga petechia,crosswalk
 10227,Passerina cyanea,Indigo Bunting,16598,Passerina cyanea,exact
 19893,Strix varia,Barred Owl,16447,Strix varia,exact
 4364,Larus delawarensis,Ring-billed Gull,16309,Larus delawarensis,exact
@@ -59,6 +61,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 9420,Pipilo maculatus,Spotted Towhee,13673,Pipilo maculatus,exact
 145308,Spinus psaltria,Lesser Goldfinch,13653,Spinus psaltria,exact
 8234,Cyanocitta stelleri,Steller's Jay,13460,Cyanocitta stelleri,exact
+1578489,Larus smithsonianus,American Herring Gull,13085,Larus argentatus,crosswalk
 7513,Thryothorus ludovicianus,Carolina Wren,13068,Thryothorus ludovicianus,exact
 4345,Larus occidentalis,Western Gull,12973,Larus occidentalis,exact
 72458,Actitis macularius,Spotted Sandpiper,12856,Actitis macularius,exact
@@ -74,6 +77,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 17013,Sayornis nigricans,Black Phoebe,11321,Sayornis nigricans,exact
 11867,Progne subis,Purple Martin,11069,Progne subis,exact
 506118,Aphelocoma californica,California Scrub-Jay,11064,Aphelocoma californica,exact
+1651487,Leuconotopicus villosus,Hairy Woodpecker,10764,Dryobates villosus,crosswalk
 7004,Mergus merganser,Common Merganser,10625,Mergus merganser,exact
 1409,Callipepla californica,California Quail,10160,Callipepla californica,exact
 14898,Toxostoma rufum,Brown Thrasher,10114,Toxostoma rufum,exact
@@ -125,6 +129,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 144814,Poecile carolinensis,Carolina Chickadee,6314,Poecile carolinensis,exact
 10676,Spiza americana,Dickcissel,6313,Spiza americana,exact
 11970,Stelgidopteryx serripennis,Northern Rough-winged Swallow,6181,Stelgidopteryx serripennis,exact
+411086,Ardea ibis,Western Cattle-Egret,6179,Bubulcus ibis,crosswalk
 144530,Sternula antillarum,Least Tern,5922,Sternula antillarum,exact
 10479,Chondestes grammacus,Lark Sparrow,5831,Chondestes grammacus,exact
 4415,Cepphus columba,Pigeon Guillemot,5825,Cepphus columba,exact
@@ -244,9 +249,11 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 5301,Elanoides forficatus,Swallow-tailed Kite,2565,Elanoides forficatus,exact
 1241,Dendragapus obscurus,Dusky Grouse,2555,Dendragapus obscurus,exact
 9096,Melospiza georgiana,Swamp Sparrow,2522,Melospiza georgiana,exact
+1578502,Tyto furcata,American Barn Owl,2507,Tyto alba,crosswalk
 3855,Calidris mauri,Western Sandpiper,2490,Calidris mauri,exact
 1289698,Canachites canadensis,Spruce Grouse,2481,Canachites canadensis,exact
 10411,Loxia curvirostra,Red Crossbill,2479,Loxia curvirostra,exact
+1188213,Numenius hudsonicus,Hudsonian Whimbrel,2460,Numenius phaeopus,crosswalk
 199839,Haemorhous cassinii,Cassin's Finch,2452,Haemorhous cassinii,exact
 4399,Larus glaucescens,Glaucous-winged Gull,2422,Larus glaucescens,exact
 145258,Setophaga virens,Black-throated Green Warbler,2398,Setophaga virens,exact
@@ -255,6 +262,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 979757,Leiothlypis celata,Orange-crowned Warbler,2350,Leiothlypis celata,exact
 7,Aramus guarauna,Limpkin,2299,Aramus guarauna,exact
 558434,Spatula cyanoptera,Cinnamon Teal,2260,Spatula cyanoptera,exact
+1505663,Anarhynchus nivosus,Snowy Plover,2232,Charadrius nivosus,crosswalk
 3756,Plegadis falcinellus,Glossy Ibis,2196,Plegadis falcinellus,exact
 9092,Melospiza lincolnii,Lincoln's Sparrow,2172,Melospiza lincolnii,exact
 3802,Morus bassanus,Northern Gannet,2128,Morus bassanus,exact
@@ -272,17 +280,22 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 7036,Melanitta perspicillata,Surf Scoter,2000,Melanitta perspicillata,exact
 145244,Setophaga pinus,Pine Warbler,1991,Setophaga pinus,exact
 3938,Arenaria interpres,Ruddy Turnstone,1978,Arenaria interpres,exact
+1650411,Hesperiphona vespertina,Evening Grosbeak,1967,Coccothraustes vespertinus,crosswalk
 7056,Aythya americana,Redhead,1964,Aythya americana,exact
 7111,Histrionicus histrionicus,Harlequin Duck,1934,Histrionicus histrionicus,exact
 145229,Setophaga citrina,Hooded Warbler,1906,Setophaga citrina,exact
+1652206,Vireo swainsoni,Western Warbling Vireo,1886,Vireo gilvus,crosswalk
 17394,Vireo gilvus,Eastern Warbling Vireo,1876,Vireo gilvus,exact
 204454,Acridotheres tristis,Common Myna,1866,Acridotheres tristis,exact
+1720021,Nannus pacificus,Pacific Wren,1866,Troglodytes pacificus,crosswalk
 14912,Toxostoma curvirostre,Curve-billed Thrasher,1860,Toxostoma curvirostre,exact
 4494,Rissa tridactyla,Black-legged Kittiwake,1859,Rissa tridactyla,exact
 506117,Aphelocoma woodhouseii,Woodhouse's Scrub-Jay,1859,Aphelocoma woodhouseii,exact
+1578960,Botaurus exilis,Least Bittern,1843,Ixobrychus exilis,crosswalk
 3962,Bartramia longicauda,Upland Sandpiper,1839,Bartramia longicauda,exact
 1286964,Larus brachyrhynchus,Short-billed Gull,1832,Larus brachyrhynchus,exact
 792986,Dryobates scalaris,Ladder-backed Woodpecker,1802,Dryobates scalaris,exact
+1651488,Leuconotopicus albolarvatus,White-headed Woodpecker,1796,Dryobates albolarvatus,crosswalk
 4449,Sterna paradisaea,Arctic Tern,1794,Sterna paradisaea,exact
 6924,Anas rubripes,American Black Duck,1767,Anas rubripes,exact
 4205,Podiceps nigricollis,Eared Grebe,1766,Podiceps nigricollis,exact
@@ -314,6 +327,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 73148,Parkesia motacilla,Louisiana Waterthrush,1471,Parkesia motacilla,exact
 117002,Phainopepla nitens,Phainopepla,1470,Phainopepla nitens,exact
 4631,Fregata magnificens,Magnificent Frigatebird,1463,Fregata magnificens,exact
+1721810,Cistothorus paludicola,Western Marsh Wren,1453,Cistothorus palustris,crosswalk
 7470,Campylorhynchus brunneicapillus,Cactus Wren,1441,Campylorhynchus brunneicapillus,exact
 6994,Bucephala islandica,Barrow's Goldeneye,1437,Bucephala islandica,exact
 1960,Coccyzus erythropthalmus,Black-billed Cuckoo,1422,Coccyzus erythropthalmus,exact
@@ -352,6 +366,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 4778,Gymnogyps californianus,California Condor,1137,Gymnogyps californianus,exact
 18160,Melanerpes lewis,Lewis's Woodpecker,1136,Melanerpes lewis,exact
 3545,Columbina passerina,Common Ground Dove,1131,Columbina passerina,exact
+1720022,Nannus hiemalis,Winter Wren,1130,Troglodytes hiemalis,crosswalk
 145088,Ixoreus naevius,Varied Thrush,1129,Ixoreus naevius,exact
 117100,Regulus satrapa,Golden-crowned Kinglet,1118,Regulus satrapa,exact
 18460,Sphyrapicus thyroideus,Williamson's Sapsucker,1114,Sphyrapicus thyroideus,exact
@@ -359,7 +374,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 3544,Columbina inca,Inca Dove,1097,Columbina inca,exact
 19349,Myiopsitta monachus,Monk Parakeet,1079,Myiopsitta monachus,exact
 974,Lagopus leucura,White-tailed Ptarmigan,1076,Lagopus leucura,exact
-1289388,Corthylio calendula,Ruby-crowned Kinglet,1076,Regulus calendula,crosswalk
+1289388,Corthylio calendula,Ruby-crowned Kinglet,1076,Corthylio calendula,exact
 4531,Brachyramphus marmoratus,Marbled Murrelet,1075,Brachyramphus marmoratus,exact
 9771,Pinicola enucleator,Pine Grosbeak,1064,Pinicola enucleator,exact
 9144,Spizella breweri,Brewer's Sparrow,1057,Spizella breweri,exact
@@ -374,6 +389,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 6933,Anas acuta,Northern Pintail,977,Anas acuta,exact
 17356,Vireo bellii,Bell's Vireo,961,Vireo bellii,exact
 4627,Gavia stellata,Red-throated Loon,958,Gavia stellata,exact
+1505633,Anarhynchus wilsonia,Wilson's Plover,933,Charadrius wilsonia,crosswalk
 1286843,Cistothorus stellaris,Sedge Wren,929,Cistothorus stellaris,exact
 7170,Clangula hyemalis,Long-tailed Duck,907,Clangula hyemalis,exact
 7464,Catherpes mexicanus,Canyon Wren,901,Catherpes mexicanus,exact
@@ -411,6 +427,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 979756,Leiothlypis peregrina,Tennessee Warbler,719,Leiothlypis peregrina,exact
 3850,Calidris himantopus,Stilt Sandpiper,685,Calidris himantopus,exact
 8319,Pica nuttalli,Yellow-billed Magpie,685,Pica nuttalli,exact
+1455918,Spilopelia chinensis,Spotted Dove,685,Streptopelia chinensis,crosswalk
 502899,Ardenna grisea,Sooty Shearwater,678,Ardenna grisea,exact
 1399,Oreortyx pictus,Mountain Quail,669,Oreortyx pictus,exact
 7047,Aythya marila,Greater Scaup,658,Aythya marila,exact
@@ -452,6 +469,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 117059,Plectrophenax nivalis,Snow Bunting,517,Plectrophenax nivalis,exact
 20315,Asio flammeus,Short-eared Owl,516,Asio flammeus,exact
 117153,Calcarius ornatus,Chestnut-collared Longspur,508,Calcarius ornatus,exact
+1579016,Astur atricapillus,American Goshawk,508,Accipiter gentilis,crosswalk
 9924,Piranga flava,Hepatic Tanager,506,Piranga flava,exact
 7087,Branta bernicla,Brant,504,Branta bernicla,exact
 5180,Buteo albonotatus,Zone-tailed Hawk,502,Buteo albonotatus,exact
@@ -482,6 +500,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 6557,Chaetura vauxi,Vaux's Swift,431,Chaetura vauxi,exact
 4489,Stercorarius parasiticus,Parasitic Jaeger,426,Stercorarius parasiticus,exact
 13630,Baeolophus wollweberi,Bridled Titmouse,414,Baeolophus wollweberi,exact
+1651486,Leuconotopicus borealis,Red-cockaded Woodpecker,410,Dryobates borealis,crosswalk
 145236,Setophaga castanea,Bay-breasted Warbler,408,Setophaga castanea,exact
 16956,Pitangus sulphuratus,Great Kiskadee,407,Pitangus sulphuratus,exact
 13634,Baeolophus ridgwayi,Juniper Titmouse,397,Baeolophus ridgwayi,exact
@@ -493,6 +512,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 367572,Psittacara erythrogenys,Red-masked Parakeet,393,Psittacara erythrogenys,exact
 6917,Cygnus columbianus,Tundra Swan,391,Cygnus columbianus,exact
 3797,Sula leucogaster,Brown Booby,388,Sula leucogaster,exact
+1649784,Gygis candida,Blue-billed White-Tern,382,Gygis alba,crosswalk
 4893,Pluvialis dominica,American Golden-Plover,380,Pluvialis dominica,exact
 7030,Somateria spectabilis,King Eider,380,Somateria spectabilis,exact
 6667,Cypseloides niger,Black Swift,379,Cypseloides niger,exact
@@ -501,6 +521,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 367475,Rallus obsoletus,Ridgway's Rail,363,Rallus obsoletus,exact
 73172,Peucaea aestivalis,Bachman's Sparrow,361,Peucaea aestivalis,exact
 145253,Setophaga graciae,Grace's Warbler,357,Setophaga graciae,exact
+1651595,Trogon ambiguus,Coppery-tailed Trogon,357,Trogon elegans,crosswalk
 10442,Limnothlypis swainsonii,Swainson's Warbler,356,Limnothlypis swainsonii,exact
 16624,Empidonax hammondii,Hammond's Flycatcher,356,Empidonax hammondii,exact
 475125,Ardenna pacifica,Wedge-tailed Shearwater,351,Ardenna pacifica,exact
@@ -520,6 +541,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 3793,Sula sula,Red-footed Booby,327,Sula sula,exact
 10684,Himatione sanguinea,ʻApapane,326,Himatione sanguinea,exact
 117223,Rhynchophanes mccownii,Thick-billed Longspur,319,Rhynchophanes mccownii,exact
+1651498,Leuconotopicus arizonae,Arizona Woodpecker,318,Dryobates arizonae,crosswalk
 7845,Aphelocoma insularis,Island Scrub-Jay,313,Aphelocoma insularis,exact
 9743,Agelaius tricolor,Tricolored Blackbird,312,Agelaius tricolor,exact
 8474,Cyanocorax yncas,Green Jay,310,Cyanocorax yncas,exact
@@ -529,6 +551,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 10118,Cardellina rubrifrons,Red-faced Warbler,303,Cardellina rubrifrons,exact
 16071,Myiodynastes luteiventris,Sulphur-bellied Flycatcher,298,Myiodynastes luteiventris,exact
 145242,Setophaga palmarum,Palm Warbler,296,Setophaga palmarum,exact
+1506026,Ramosomyia violiceps,Violet-crowned Hummingbird,296,Leucolia violiceps,crosswalk
 1081,Lophura leucomelanos,Kalij Pheasant,295,Lophura leucomelanos,exact
 4543,Aethia psittacula,Parakeet Auklet,294,Aethia psittacula,exact
 19959,Strix occidentalis,Spotted Owl,292,Strix occidentalis,exact
@@ -595,6 +618,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 4622,Gavia adamsii,Yellow-billed Loon,158,Gavia adamsii,exact
 12883,Catharus minimus,Gray-cheeked Thrush,158,Catharus minimus,exact
 13966,Euplectes franciscanus,Northern Red Bishop,158,Euplectes franciscanus,exact
+1505648,Anarhynchus montanus,Mountain Plover,155,Charadrius montanus,crosswalk
 14890,Toxostoma crissale,Crissal Thrasher,153,Toxostoma crissale,exact
 12822,Oenanthe oenanthe,Northern Wheatear,151,Oenanthe oenanthe,exact
 7429,Bombycilla garrulus,Bohemian Waxwing,149,Bombycilla garrulus,exact
@@ -644,6 +668,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 8003,Corvus cryptoleucus,Chihuahuan Raven,95,Corvus cryptoleucus,exact
 9312,Peucedramus taeniatus,Olive Warbler,95,Peucedramus taeniatus,exact
 4093,Puffinus puffinus,Manx Shearwater,94,Puffinus puffinus,exact
+1456513,Sturnella lilianae,Chihuahuan Meadowlark,94,Sturnella magna,crosswalk
 145351,Euodice cantans,African Silverbill,91,Euodice cantans,exact
 558427,Anser rossii,Ross's Goose,91,Anser rossii,exact
 558637,Loxia sinesciuris,Cassia Crossbill,91,Loxia sinesciuris,exact
@@ -664,6 +689,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 16968,Camptostoma imberbe,Northern Beardless-Tyrannulet,80,Camptostoma imberbe,exact
 5185,Buteo solitarius,Hawaiian Hawk,79,Buteo solitarius,exact
 145207,Motacilla tschutschensis,Eastern Yellow Wagtail,79,Motacilla tschutschensis,exact
+320711,Calonectris borealis,Cory's Shearwater,79,Calonectris diomedea,crosswalk
 558441,Mareca penelope,Eurasian Wigeon,79,Mareca penelope,exact
 19798,Megascops trichopsis,Whiskered Screech-Owl,78,Megascops trichopsis,exact
 4493,Rissa brevirostris,Red-legged Kittiwake,77,Rissa brevirostris,exact
@@ -679,6 +705,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 9398,Carduelis carduelis,European Goldfinch,70,Carduelis carduelis,exact
 15156,Garrulax canorus,Chinese Hwamei,70,Garrulax canorus,exact
 16604,Empidonax fulvifrons,Buff-breasted Flycatcher,69,Empidonax fulvifrons,exact
+1578501,Sula brewsteri,Cocos Booby,68,Sula leucogaster,crosswalk
 4388,Larus dominicanus,Kelp Gull,65,Larus dominicanus,exact
 9922,Piranga bidentata,Flame-colored Tanager,63,Piranga bidentata,exact
 8645,Chasiempis sandwichensis,Hawai'i 'Elepaio,61,Chasiempis sandwichensis,exact
@@ -694,6 +721,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 7120,Cairina moschata,Muscovy Duck,51,Cairina moschata,exact
 19018,Ara ararauna,Blue-and-yellow Macaw,51,Ara ararauna,exact
 20359,Aegolius funereus,Boreal Owl,51,Aegolius funereus,exact
+1584359,Cyanocorax colliei,Black-throated Magpie-Jay,51,Calocitta colliei,crosswalk
 9182,Zonotrichia querula,Harris's Sparrow,49,Zonotrichia querula,exact
 980065,Horornis diphone,Japanese Bush Warbler,49,Horornis diphone,exact
 4366,Larus schistisagus,Slaty-backed Gull,48,Larus schistisagus,exact
@@ -716,10 +744,12 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 7106,Aix galericulata,Mandarin Duck,38,Aix galericulata,exact
 14110,Taeniopygia guttata,Zebra Finch,38,Taeniopygia guttata,exact
 19602,Chordeiles gundlachii,Antillean Nighthawk,38,Chordeiles gundlachii,exact
+1505781,Anarhynchus mongolus,Siberian Sand-Plover,38,Charadrius mongolus,crosswalk
 145234,Setophaga pitiayumi,Tropical Parula,37,Setophaga pitiayumi,exact
 316,Laterallus jamaicensis,Black Rail,34,Laterallus jamaicensis,exact
 3838,Calidris minuta,Little Stint,34,Calidris minuta,exact
 9457,Myioborus miniatus,Slate-throated Whitestart,34,Myioborus miniatus,exact
+324718,Larus vegae,Vega Gull,34,Larus argentatus,crosswalk
 558429,Spatula querquedula,Garganey,34,Spatula querquedula,exact
 1066,Tympanuchus cupido,Greater Prairie-Chicken,32,Tympanuchus cupido,exact
 558425,Anser canagicus,Emperor Goose,31,Anser canagicus,exact
@@ -733,6 +763,7 @@ taxon_id,scientific_name,common_name,inat_count,avonet_name,match_method
 199915,Synthliboramphus scrippsi,Scripps's Murrelet,28,Synthliboramphus scrippsi,exact
 508366,Colibri thalassinus,Mexican Violetear,28,Colibri thalassinus,exact
 979754,Leiothlypis crissalis,Colima Warbler,28,Leiothlypis crissalis,exact
+1432779,Daptrius chimachima,Yellow-headed Caracara,28,Milvago chimachima,crosswalk
 56768,Sula granti,Nazca Booby,26,Sula granti,exact
 72656,Chasiempis ibidis,O'ahu 'Elepaio,26,Chasiempis ibidis,exact
 199835,Antrostomus ridgwayi,Buff-collared Nightjar,26,Antrostomus ridgwayi,exact

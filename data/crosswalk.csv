@@ -1,2 +1,42 @@
 inat_name,avonet_name,note
-Corthylio calendula,Regulus calendula,Ruby-crowned Kinglet: genus changed in 2021; AVONET uses older name
+Corthylio calendula,Regulus calendula,Ruby-crowned Kinglet: genus change
+Astur cooperii,Accipiter cooperii,Cooper's Hawk: genus change
+Setophaga aestiva,Setophaga petechia,Northern Yellow Warbler: split from Yellow Warbler (lump in AVONET)
+Larus smithsonianus,Larus argentatus,American Herring Gull: split from Herring Gull (lump in AVONET)
+Larus smithsonianus,Larus smithsonianus,American Herring Gull: if AVONET already splits it
+Leuconotopicus villosus,Dryobates villosus,Hairy Woodpecker: genus change
+Leuconotopicus villosus,Picoides villosus,Hairy Woodpecker: older genus
+Ardea ibis,Bubulcus ibis,Western Cattle-Egret: genus change and split (lump in AVONET)
+Tyto furcata,Tyto alba,American Barn Owl: split from Barn Owl (lump in AVONET)
+Numenius hudsonicus,Numenius phaeopus,Hudsonian Whimbrel: split from Whimbrel (lump in AVONET)
+Anarhynchus nivosus,Charadrius nivosus,Snowy Plover: genus change
+Hesperiphona vespertina,Coccothraustes vespertinus,Evening Grosbeak: genus change
+Vireo swainsoni,Vireo gilvus,Western Warbling Vireo: split from Warbling Vireo (lump in AVONET)
+Nannus pacificus,Troglodytes pacificus,Pacific Wren: genus change
+Botaurus exilis,Ixobrychus exilis,Least Bittern: genus change
+Leuconotopicus albolarvatus,Dryobates albolarvatus,White-headed Woodpecker: genus change
+Leuconotopicus albolarvatus,Picoides albolarvatus,White-headed Woodpecker: older genus
+Cistothorus paludicola,Cistothorus palustris,Western Marsh Wren: split from Marsh Wren (lump in AVONET)
+Nannus hiemalis,Troglodytes hiemalis,Winter Wren: genus change
+Anarhynchus wilsonia,Charadrius wilsonia,Wilson's Plover: genus change
+Spilopelia chinensis,Streptopelia chinensis,Spotted Dove: genus change
+Astur atricapillus,Accipiter gentilis,American Goshawk: split from Northern Goshawk (lump in AVONET)
+Astur atricapillus,Accipiter atricapillus,American Goshawk: if AVONET already splits it
+Leuconotopicus borealis,Dryobates borealis,Red-cockaded Woodpecker: genus change
+Leuconotopicus borealis,Picoides borealis,Red-cockaded Woodpecker: older genus
+Gygis candida,Gygis alba,Blue-billed White-Tern: split from White Tern (lump in AVONET)
+Trogon ambiguus,Trogon elegans,Coppery-tailed Trogon: split from Elegant Trogon (lump in AVONET)
+Leuconotopicus arizonae,Dryobates arizonae,Arizona Woodpecker: genus change
+Leuconotopicus arizonae,Picoides arizonae,Arizona Woodpecker: older genus
+Ramosomyia violiceps,Leucolia violiceps,Violet-crowned Hummingbird: genus change
+Ramosomyia violiceps,Amazilia violiceps,Violet-crowned Hummingbird: older genus
+Anarhynchus montanus,Charadrius montanus,Mountain Plover: genus change
+Sturnella lilianae,Sturnella magna,Chihuahuan Meadowlark: split from Eastern Meadowlark (lump in AVONET)
+Calonectris borealis,Calonectris diomedea,Cory's Shearwater: split from Scopoli's (lump in AVONET)
+Calonectris borealis,Calonectris borealis,Cory's Shearwater: if AVONET already splits it
+Sula brewsteri,Sula leucogaster,Cocos Booby: split from Brown Booby (lump in AVONET)
+Cyanocorax colliei,Calocitta colliei,Black-throated Magpie-Jay: genus change
+Anarhynchus mongolus,Charadrius mongolus,Siberian Sand-Plover: genus change
+Larus vegae,Larus argentatus,Vega Gull: treated as Herring Gull subspecies in some taxonomies
+Larus vegae,Larus vegae,Vega Gull: if AVONET treats it as a species
+Daptrius chimachima,Milvago chimachima,Yellow-headed Caracara: genus change

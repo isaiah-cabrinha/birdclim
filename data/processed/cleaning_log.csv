@@ -1,5 +1,5 @@
 step,rows_before,rows_after,rows_dropped
-location quality,1056499,972277,84222
-duplicates,972277,904278,67999
-spatial thinning (0.5 deg),904278,189378,714900
-species with < 20 observations,189378,188088,1290
+location quality,1095690,1008099,87591
+duplicates,1008099,937488,70611
+spatial thinning (0.5 deg),937488,195977,741511
+species with < 20 observations,195977,194601,1376

@@ -111,8 +111,12 @@ def harmonize_names(
     sp["match_method"] = None
 
     if crosswalk is not None and not crosswalk.empty:
-        cw = dict(zip(crosswalk["inat_name"].map(normalize_name),
-                      crosswalk["avonet_name"].map(normalize_name)))
+        # A species may list several candidate AVONET names (one per row);
+        # the first candidate that actually exists in AVONET is used.
+        cand = crosswalk.assign(_inat=crosswalk["inat_name"].map(normalize_name),
+                                _av=crosswalk["avonet_name"].map(normalize_name))
+        cand = cand[cand["_av"].isin(av_names)].drop_duplicates("_inat")
+        cw = dict(zip(cand["_inat"], cand["_av"]))
         hit = sp["_norm"].isin(cw)
         sp.loc[hit, "avonet_name"] = sp.loc[hit, "_norm"].map(cw)
         sp.loc[hit, "match_method"] = "crosswalk"

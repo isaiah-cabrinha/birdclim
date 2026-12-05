@@ -1,0 +1,51 @@
+---
+title: "Bird Trait and Climate Exploration"
+format: html
+jupyter: birdclim
+---
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+```
+
+```{python}
+df = pd.read_csv("../data/processed/species_analysis.csv")
+df.head(5)
+```
+
+```{python}
+print("Number of rows: ", len(df))
+print(df.isna().sum())
+```
+
+```{python}
+sns.scatterplot(data=df, x="mass_g", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.scatterplot(data=df, x="bill_length_mm", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.scatterplot(data=df, x="wing_length_mm", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.boxplot(data=df, x="trophic_niche", y="tavg_mean_c")
+plt.xticks(rotation=45)
+plt.show()
+```
+
+```{python}
+sns.boxplot(data=df, x="habitat", y="mass_g")
+plt.xticks(rotation=45)
+plt.show()
+```
+
+```{python}
+
+```

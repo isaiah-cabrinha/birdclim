@@ -1,0 +1,75 @@
+project:
+  type: website
+  output-dir: docs
+  # Only these files become pages (keeps README.md etc. out of the site)
+  render:
+    - index.qmd
+    - report.qmd
+    - tutorial.qmd
+    - data/DATA_DICTIONARY.md
+    - reference/*.qmd
+
+website:
+  title: "Birds, Body Size and Climate"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: report.qmd
+        text: Technical Report
+      - href: tutorial.qmd
+        text: Tutorial
+      - href: reference/index.qmd
+        text: Package Docs
+      - href: data/DATA_DICTIONARY.md
+        text: Data
+    right:
+      - icon: github
+        href: https://github.com/isaiah-cabrinha/birdclim
+        aria-label: GitHub repository
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+# Package documentation, generated from the docstrings by `quartodoc build`
+quartodoc:
+  package: birdclim
+  dir: reference
+  title: Package reference
+  parser: numpy
+  sections:
+    - title: Data acquisition
+      desc: Download iNaturalist observations and load AVONET traits.
+      contents:
+        - acquire.fetch_species_list
+        - acquire.fetch_inat_observations
+        - acquire.parse_observations
+        - acquire.assign_species
+        - acquire.load_avonet
+        - acquire.slim_record
+    - title: Cleaning
+      desc: Quality filtering, de-duplication, spatial thinning and taxonomy matching.
+      contents:
+        - clean.filter_quality
+        - clean.remove_duplicates
+        - clean.thin_spatial
+        - clean.harmonize_names
+        - clean.normalize_name
+        - clean.report_step
+    - title: Privacy and sharing
+      desc: Prepare data for publishing.
+      contents:
+        - clean.drop_private_columns
+        - clean.shareable_subset
+    - title: Climate
+      desc: Sample WorldClim rasters at observation locations and summarize climate by species.
+      contents:
+        - climate.find_monthly_rasters
+        - climate.sample_monthly_climate
+        - climate.summarize_species_climate
+    - title: Analysis table
+      desc: Join climate summaries to AVONET traits.
+      contents:
+        - summarize.build_analysis_table

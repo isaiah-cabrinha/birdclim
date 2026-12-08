@@ -1,0 +1,190 @@
+---
+title: "Tutorial: Build a cleaned breeding-season dataset for one bird"
+execute:
+  echo: true
+  warning: false
+---
+
+This tutorial walks through the `birdclim` workflow on a single species, the **Mountain Bluebird**. You will download its breeding-season observations from iNaturalist, clean them the same way the full project does, and see what each step changes. It takes about five minutes and downloads only a few hundred records.
+
+By the end you will have a cleaned, privacy-safe table of Mountain Bluebird observations, ready to be linked to climate data, and you will know how to run the same steps for any species.
+
+## 1. Install the package
+
+You need Python 3.10 or newer, [uv](https://docs.astral.sh/uv/), and Git. Clone the repository and create the environment:
+
+```bash
+git clone https://github.com/isaiah-cabrinha/birdclim.git
+cd birdclim
+uv sync
+```
+
+`uv sync` installs `birdclim` and its dependencies from `uv.lock`, so you get the same package versions we used. No API key is needed, because iNaturalist's read access is open.
+
+Run the rest of this tutorial in Python from the repository folder, for example in a notebook started with `uv run jupyter lab`.
+
+## 2. Import the package
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from birdclim import acquire, clean
+```
+
+The package has two modules:
+
+- `acquire` downloads and reads data
+- `clean` filters, de-duplicates, thins and prepares data for sharing
+
+## 3. Choose a species
+
+Every iNaturalist species has a numeric **taxon ID**. The repository includes the list of species we matched to AVONET traits, so we can look up the ID there instead of calling the API:
+
+```{python}
+species = pd.read_csv("data/processed/species_matched.csv")
+bluebird = species.loc[species["common_name"] == "Mountain Bluebird"].iloc[0]
+bluebird[["taxon_id", "scientific_name", "avonet_name", "inat_count"]]
+```
+
+`inat_count` is the number of research-grade June and July observations of this species in the US and Canada when we built the list.
+
+## 4. Download observations
+
+`fetch_inat_observations` downloads observations from June and July (the breeding season) in the United States and Canada. We cap this example at 400 records so it finishes quickly:
+
+```{python}
+records = acquire.fetch_inat_observations(
+    bluebird["taxon_id"],
+    max_obs=400,
+    cache_dir="tutorial_cache/inat",
+)
+len(records)
+```
+
+The function waits about one second between requests to respect iNaturalist's rate limits, and it saves the result to `tutorial_cache/inat/`. Run the cell again and it reads the saved file instantly instead of downloading.
+
+Each record is a nested dictionary. `parse_observations` turns the records into a table, and `assign_species` groups any subspecies records under the species we asked for:
+
+```{python}
+obs = acquire.parse_observations(records)
+obs = acquire.assign_species(obs, bluebird["taxon_id"], bluebird["scientific_name"])
+
+obs[["obs_id", "observed_on", "latitude", "longitude",
+     "positional_accuracy_m", "license_code"]].head()
+```
+
+## 5. Clean the observations
+
+Raw citizen-science data needs three cleaning steps before we can trust it for climate analysis. `report_step` records how many rows each one removes:
+
+```{python}
+log = []
+
+step1 = clean.filter_quality(obs)          # usable, precise locations only
+clean.report_step(log, "location quality", obs, step1)
+
+step2 = clean.remove_duplicates(step1)     # same person, bird, day and place
+clean.report_step(log, "duplicates", step1, step2)
+
+step3 = clean.thin_spatial(step2)          # one record per 0.5° grid cell
+clean.report_step(log, "spatial thinning", step2, step3)
+
+pd.DataFrame(log)
+```
+
+What each step does:
+
+- **`filter_quality`** drops records with missing coordinates, locations that iNaturalist deliberately blurred for privacy, and locations uncertain by more than 10 km. Blurred or imprecise points would give wrong climate values.
+- **`remove_duplicates`** drops repeat records of the same bird by the same person on the same day at nearly the same spot.
+- **`thin_spatial`** keeps one randomly chosen record per grid cell, about 55 km across. This usually removes the most rows, and it is the most important step, explained below.
+
+## 6. See why thinning matters
+
+Observers cluster around cities and parks, so raw observations over-represent a few places. Plotting the records before and after thinning shows the difference:
+
+```{python}
+#| fig-cap: "Mountain Bluebird observations before (left) and after (right) spatial thinning. Thinning keeps the species' geographic range but removes the pile-up of records in popular birding areas."
+fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharex=True, sharey=True)
+panels = [(step2, "Before thinning"), (step3, "After thinning (0.5° cells)")]
+for ax, (data, title) in zip(axes, panels):
+    ax.scatter(data["longitude"], data["latitude"], s=8, alpha=0.5)
+    ax.set_title(f"{title}: {len(data)} records")
+    ax.set_xlabel("Longitude (°)")
+axes[0].set_ylabel("Latitude (°)")
+plt.tight_layout()
+plt.show()
+```
+
+The range looks the same in both panels, but dense clusters shrink to single points. Later, when we summarize the temperatures where a species breeds, each place counts once instead of being dominated by wherever the most birders live.
+
+The grid size is a choice. Try `clean.thin_spatial(step2, cell_deg=1.0)` for coarser cells, or `cell_deg=0.25` for finer ones, and compare the record counts.
+
+## 7. Prepare the data for sharing
+
+Before saving or publishing, remove observer IDs (they were only needed to find duplicates) and keep only records whose license allows redistribution:
+
+```{python}
+public = clean.shareable_subset(clean.drop_private_columns(step3))
+
+print(f"{len(public)} of {len(step3)} cleaned records can be shared")
+public["license_code"].value_counts()
+```
+
+CC0, CC-BY and CC-BY-NC records can be shared for non-commercial use with attribution. Records whose observers reserved all rights are left out of the shared file, but anyone can still look them up by `obs_id` at `inaturalist.org/observations/<obs_id>`.
+
+## 8. Connect to the project question
+
+Steps 3 to 7 prepared observations for one species. The full pipeline does the same for every species, then joins each species' breeding-season temperature to its AVONET traits. The result is in `data/processed/species_analysis.csv`, with one row per species, so we can look at the project's question directly: are birds that breed in colder places heavier?
+
+```{python}
+import numpy as np
+
+analysis = pd.read_csv("data/processed/species_analysis.csv")
+
+# A few recently split species share one AVONET species (and one set of traits),
+# so keep one row per AVONET species to avoid counting their traits twice.
+species_traits = analysis.drop_duplicates(subset="avonet_name")
+
+species_traits[["breeding_tavg_c", "mass_g", "bill_length_mm"]].describe().round(1)
+```
+
+`breeding_tavg_c` is the median June–July average temperature (°C) across each species' cleaned observations. Body mass ranges from hummingbirds of a few grams to swans of several kilograms, so we plot it on a log scale. The trend line is a simple least-squares fit of log₁₀(mass) on temperature.
+
+```{python}
+#| fig-cap: "Body mass against breeding-season temperature, one point per species. The Mountain Bluebird from this tutorial is highlighted."
+log_mass = np.log10(species_traits["mass_g"])
+temp = species_traits["breeding_tavg_c"]
+slope, intercept = np.polyfit(temp, log_mass, 1)
+r = np.corrcoef(temp, log_mass)[0, 1]
+
+highlight = species_traits["common_name"] == "Mountain Bluebird"
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.scatter(temp[~highlight], species_traits.loc[~highlight, "mass_g"],
+           s=12, alpha=0.4, label="Other species")
+ax.scatter(temp[highlight], species_traits.loc[highlight, "mass_g"],
+           s=80, color="tab:orange", edgecolor="black", label="Mountain Bluebird")
+
+line_x = np.linspace(temp.min(), temp.max(), 100)
+ax.plot(line_x, 10 ** (intercept + slope * line_x), color="black", linewidth=1.5,
+        label=f"Trend line (r = {r:.2f})")
+
+ax.set_yscale("log")
+ax.set_xlabel("Breeding-season temperature (°C, median of June–July observations)")
+ax.set_ylabel("Body mass (g, log scale)")
+ax.set_title(f"Body mass vs. breeding-season temperature ({len(species_traits)} species)")
+ax.legend()
+plt.tight_layout()
+plt.show()
+```
+
+Across all species together, the trend line is nearly flat: temperature on its own explains almost none of the variation in body mass. That is not the end of the story. Mass differs far more between bird groups (hummingbirds, songbirds, ducks, raptors) than within them, and that between-group variation can hide a temperature pattern inside each group. Bergmann's rule is usually tested among closely related species, which is why the [technical report](report.qmd) compares species within families.
+
+To place your own species on this plot, change `"Mountain Bluebird"` in the `highlight` line to any common name in the table.
+
+## 9. Next steps
+
+- **Run the full pipeline.** `scripts/build_observations.py` repeats these steps for about 750 species and also matches each one to AVONET traits with `clean.harmonize_names`. See the [README](https://github.com/isaiah-cabrinha/birdclim#readme) for the commands.
+- **Skip the download.** The cleaned observations for every species are in `data/processed/`, described in the [data dictionary](data/DATA_DICTIONARY.md).
+- **Look up any function.** The [package documentation](reference/index.qmd) lists every argument, return value and assumption.

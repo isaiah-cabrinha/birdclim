@@ -1,0 +1,151 @@
+---
+title: "Technical Report: Bird Body Size, Bill Length and Climate"
+author: "Isaiah Cabrinha and Micah Pew"
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+import pandas as pd
+
+obs = pd.read_csv("data/processed/observations_clean.csv")
+log = pd.read_csv("data/processed/cleaning_log.csv")
+matched = pd.read_csv("data/processed/species_matched.csv")
+unmatched = pd.read_csv("data/processed/species_unmatched.csv")
+
+n_species_found = len(matched) + len(unmatched)
+n_raw = int(log["rows_before"].iloc[0])
+n_final = len(obs)
+```
+
+## Introduction
+
+[Micah / shared: motivating question, why it matters, scope.]
+
+## Data
+
+### Sources
+
+The analysis dataset joins three sources that do not exist together anywhere else.
+
+| Source | What it provides | Access | License |
+|---|---|---|---|
+| [iNaturalist](https://www.inaturalist.org) | Research-grade bird observations: species, date, coordinates, location accuracy | iNaturalist API (`api.inaturalist.org/v1`), accessed December 1–3, 2026 | Set by each observer; default CC BY-NC |
+| [AVONET](https://figshare.com/s/b990722d72a26b5bfead) (Tobias et al. 2022) | Species-average body mass, bill length and other traits for all birds | Download of "AVONET Supplementary dataset 1.xlsx" | [confirm on the figshare page] |
+| [WorldClim 2.1](https://worldclim.org) (Fick and Hijmans 2017) | Gridded climate, 1970–2000 averages | Download of GeoTIFF rasters | Free for academic and non-commercial use; no redistribution |
+
+The exact date and record count of every iNaturalist download are recorded in an access log (`data/raw/access_log.csv`) written by the package.
+
+### Building on earlier work
+
+This project extends Isaiah's STAT 386 data-acquisition homework (the `utah-birds` repository), which pulled iNaturalist observations for birds in Utah and joined AVONET traits. The final project adds four things: a much larger region (the United States and Canada, about 750 species instead of one state), a climate data layer, a reusable and tested Python package that replaces one-off notebook code, and a full analysis with a Streamlit app.
+
+### Acquisition
+
+Observations were collected with the `birdclim.acquire` module, run through one command (`scripts/build_observations.py`). The process has three stages.
+
+1. **List the species.** One request to iNaturalist's species-counts endpoint lists every bird species with research-grade observations in the United States or Canada in June or July. We kept the `{python} n_species_found` species with at least 20 such observations.
+2. **Match to AVONET before downloading.** Each species name was matched to an AVONET name first (see *Taxonomy matching* below), so no time was spent downloading birds that could not be joined to trait data.
+3. **Download observations species by species.** For each matched species, the script requested up to 3,000 research-grade June–July observations.
+
+**Why June and July.** The question concerns the climate where each species *breeds*. Restricting observations to June and July means migratory species are described by their breeding grounds rather than by places they pass through in spring and fall.
+
+**Why research grade.** iNaturalist marks an observation "research grade" when it has a photo or sound, a date and a location, and a species identification confirmed by the community (at least two identifiers, with more than two-thirds agreeing). This filters out most misidentifications.
+
+**Why a 3,000-observation cap.** Common species have tens of thousands of records, and downloading all of them would have taken days. Because iNaturalist returns records oldest first, a low cap would over-represent the platform's early years and the places people birded then. We raised the cap from 1,000 to 3,000 after a test run showed this. Most species have fewer than 3,000 breeding-season records, so the cap affects only the most common birds, and after spatial thinning even those keep far fewer records than the cap.
+
+**Responsible use of the API.** Requests were sent one at a time with a one-second pause, below iNaturalist's guideline of 60 requests per minute, and every response was cached to disk so no record was requested twice. iNaturalist states that its API is intended for application development and recommends its GBIF export for large-scale data use. Our one-time, rate-limited pull stayed within the published limits, but a GBIF download would be the better route for a larger or ongoing version of this project.
+
+**Keeping the data small.** Each raw API record includes photo links, identification history, comments and the full taxonomic tree. Storing all of this filled a laptop's disk during the first full run. The package now keeps only the 12 fields the analysis uses before caching, which shrank the cache to a size a laptop can hold and means the stored data never contains usernames or profile details.
+
+### Dataset structure
+
+The main prepared file, `data/processed/observations_clean.csv`, has **one row per observation** after cleaning and thinning: `{python} f"{n_final:,}"` observations of `{python} obs["taxon_id"].nunique()` species. Each row records the observation's iNaturalist ID, date, coordinates, location accuracy, license, the species it belongs to, and the matching AVONET species name. The species-level analysis table, with **one row per species**, joins these observations to AVONET traits and climate values. The [data dictionary](data/DATA_DICTIONARY.md) defines every column, its units and its source, and marks each file as raw, prepared or generated.
+
+**Coverage limits.** The data covers research-grade observations only, in June and July of any year, within the United States and Canada. Species with fewer than 20 observations after cleaning are excluded, so rare and range-edge species are under-represented. Observations reflect where people look for birds, not a designed survey.
+
+### Cleaning and data quality
+
+Each cleaning step is a separate, tested function in `birdclim.clean`, and the pipeline records how many rows each step removed.
+
+```{python}
+#| label: tbl-cleaning
+#| tbl-cap: "Observations removed at each cleaning step."
+table = pd.DataFrame({
+    "Step": log["step"],
+    "Rows before": log["rows_before"].map("{:,}".format),
+    "Rows after": log["rows_after"].map("{:,}".format),
+    "Rows dropped": log["rows_dropped"].map("{:,}".format),
+    "% dropped": (100 * log["rows_dropped"] / log["rows_before"]).map("{:.1f}".format),
+})
+table.set_index("Step")
+```
+
+Cleaning reduced `{python} f"{n_raw:,}"` raw observations to `{python} f"{n_final:,}"` (@tbl-cleaning).
+
+**Location quality.** We removed observations with missing coordinates, with locations that iNaturalist had obscured (randomized by roughly 20 km to protect sensitive species or observer privacy), and with a reported location uncertainty above 10 km. Points that imprecise would be assigned the wrong climate values, especially in mountains, where temperature changes quickly over short distances. Many observations report no accuracy at all; we kept these, because dropping them would remove a large share of the data. This is a judgment call, and it is controlled by one argument (`keep_missing_accuracy`).
+
+**Duplicates.** We removed repeated observation IDs and records of the same species by the same observer on the same day within about 100 meters. These usually come from one bird being logged twice, and keeping them would give extra weight to a single sighting.
+
+**Spatial thinning.** Thinning removed the most rows, and it is the most important step for the question. iNaturalist observations cluster heavily around cities, parks and popular birding sites. If we summarized each species' climate from all of its observations, a robin's "typical breeding temperature" would mostly describe the cities where people photograph robins. We divided the map into a grid of 0.5° cells (about 55 km north to south) and kept one randomly chosen observation per species per cell, with a fixed random seed so the result is reproducible. After thinning, each place counts once, and a species' climate summary reflects its geographic range. Most of the removed rows were repeat sightings in already-represented cells, so little information about where species live was lost. The grid size is a choice: larger cells remove more urban bias but blur real climate differences. It is a function argument (`cell_deg`), which makes it straightforward to check whether results change at 0.25° or 1.0°.
+
+**Minimum sample size.** Species with fewer than 20 observations after thinning were dropped, because a climate summary from a handful of points is unstable.
+
+**Inconsistent formats.** Dates were converted to a standard date type (invalid dates become missing), coordinates were split into numeric latitude and longitude columns, and units were standardized (meters for location accuracy, grams for mass, millimeters for bill length). Scientific names were standardized to "Genus species", removing subspecies names, extra spaces and inconsistent capitalization.
+
+**Subspecies.** A query for one species also returns records identified to a subspecies (for example, *Ardea herodias occidentalis*), which carry their own taxon IDs. A test run showed these being counted as separate species, so every record is now assigned to the species that was queried, and the original identification is kept in separate columns.
+
+### Taxonomy matching and joins
+
+Joining iNaturalist to AVONET is the hardest join in the project, because the two sources use different bird taxonomies. iNaturalist updates its taxonomy continually, while AVONET's eBird-taxonomy sheet reflects the names in use when it was published. We used AVONET's eBird sheet because its names are closest to iNaturalist's.
+
+```{python}
+n_auto = (matched["match_method"] == "exact").sum()
+n_cross = (matched["match_method"] == "crosswalk").sum()
+```
+
+An exact match on standardized names joined 96% of species automatically. The 31 species that did not match fell into two groups:
+
+- **Genus changes**, where the species is the same but its genus was renamed, such as Cooper's Hawk (*Astur cooperii* in iNaturalist, *Accipiter cooperii* in AVONET).
+- **Recent splits**, where iNaturalist recognizes two species but AVONET still treats them as one, such as Chihuahuan Meadowlark, which AVONET includes in Eastern Meadowlark.
+
+We fixed these with a hand-made crosswalk file (`data/crosswalk.csv`) that records each name change and the reason for it. Because we could not always know which genus name AVONET uses, the crosswalk can list several candidate names for a species, and the package uses the first candidate that actually appears in AVONET. In the final match, `{python} n_auto` species matched exactly and `{python} n_cross` through the crosswalk, with `{python} len(unmatched)` left unmatched.
+
+Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. To avoid counting those traits twice, the species-level analysis groups observations by AVONET name. The cost is that a lumped species' traits are averages over a broader species, which for a few birds (such as Yellow Warbler) includes populations outside North America.
+
+[Micah: climate extraction and the join to WorldClim values.]
+
+### Ethical considerations
+
+**Observer privacy.** iNaturalist observations are contributed by members of the public. The package removes observer IDs as soon as they have been used to find duplicates, and the stored data never contained usernames or profile information. Observations whose locations iNaturalist obscures, either because the observer chose to hide them or because the species is sensitive (for example, rare species targeted by collectors), were removed rather than used, so the published data contains no protected locations.
+
+**Licenses and sharing.** Each iNaturalist observation carries its own license chosen by the observer. Records licensed CC0, CC-BY or CC-BY-NC may be shared for non-commercial use with attribution, so these are included in the published dataset, with each record's iNaturalist ID linking back to the original observation and its observer. Records whose observers reserved all rights are excluded from the published file and listed by observation ID only. WorldClim allows academic use but not redistribution, so the climate rasters are not stored in the repository: users download them from WorldClim, and we publish only values derived from our analysis. AVONET is cited as Tobias et al. (2022).
+
+**Source restrictions.** As described above, we used iNaturalist's API within its published rate limits for a one-time pull, and we note that iNaturalist recommends its GBIF export for large-scale use.
+
+**Sampling bias.** iNaturalist data is collected opportunistically, not by a designed survey. Observations over-represent populated areas, roads and popular birding sites, conspicuous and easily photographed birds, and the United States relative to northern Canada. Spatial thinning reduces the urban clustering but cannot create observations where nobody looked, so sparsely visited regions, which are often the coldest parts of a species' range, remain under-sampled. If cold-climate populations are under-represented, a species' climate summary will be biased toward warmer conditions. Results should be read as describing the birds people observe, which approximates but does not equal where species actually breed.
+
+**Vagrants.** A few species in the data are vagrants: birds that only occasionally stray into the United States or Canada. Their June and July sightings here do not describe where they breed. The minimum of 20 observations after thinning removed them: species such as Siberian Sand-Plover, Cocos Booby, Black-throated Magpie-Jay and Vega Gull appear in the species list but not in the analysis table, because strays are rarely seen in more than a few grid cells.
+
+## Analysis
+
+[Micah / shared.]
+
+## Conclusions and limitations
+
+[Shared.]
+
+## Contributions
+
+[Shared.]
+
+## Use of AI assistance
+
+[Shared.]
+
+## References
+
+- Fick, S. E., and R. J. Hijmans. 2017. WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. *International Journal of Climatology* 37:4302–4315.
+- iNaturalist. Research-grade observations, accessed through the iNaturalist API, December 2026. <https://www.inaturalist.org>
+- Tobias, J. A., et al. 2022. AVONET: morphological, ecological and geographical data for all birds. *Ecology Letters* 25:581–597.

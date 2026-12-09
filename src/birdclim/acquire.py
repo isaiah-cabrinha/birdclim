@@ -51,6 +51,13 @@ def _get_json(url: str, params: dict, pause: float = 1.0, retries: int = 3) -> d
     raise RuntimeError(f"Failed after {retries} tries: {url} {params}")
 
 
+def _write_json_atomic(path: Path, obj) -> None:
+    """Write JSON to a temp file, then rename it, so a crash never leaves a half-written cache file."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj))
+    tmp.replace(path)
+
+
 def fetch_species_list(
     place_ids=tuple(PLACE_IDS.values()),
     months=BREEDING_MONTHS,
@@ -58,10 +65,45 @@ def fetch_species_list(
     cache_dir: str | Path = "data/raw",
     pause: float = 1.0,
 ) -> pd.DataFrame:
-    """List bird species with research-grade observations in the given places and months.
+    """List bird species with research-grade iNaturalist observations in a region and season.
 
-    Returns one row per species: taxon_id, scientific_name, common_name,
-    family (when available) and the iNaturalist observation count.
+    Queries iNaturalist's species-counts endpoint once and caches the response,
+    so later calls read from disk.
+
+    Parameters
+    ----------
+    place_ids : tuple of int, default (1, 6712)
+        iNaturalist place IDs to search. The default is the United States
+        and Canada.
+    months : tuple of int, default (6, 7)
+        Months to include (1 = January). The default, June and July,
+        approximates the breeding season for most North American birds.
+    min_observations : int, default 20
+        Drop species with fewer research-grade observations than this.
+    cache_dir : str or Path, default "data/raw"
+        Folder for the cached response (``inat_species_list.json``) and the
+        access log.
+    pause : float, default 1.0
+        Seconds to wait before each API request, to stay within iNaturalist's
+        rate limits.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per species, sorted by observation count (largest first), with
+        columns ``taxon_id``, ``scientific_name``, ``common_name`` and
+        ``inat_count``.
+
+    Notes
+    -----
+    The cache is not keyed by the arguments: delete ``inat_species_list.json``
+    after changing ``place_ids`` or ``months``.
+
+    Examples
+    --------
+    >>> from birdclim import acquire
+    >>> species = acquire.fetch_species_list()
+    >>> species.head()
     """
     cache_dir = Path(cache_dir)
     cache_file = cache_dir / "inat_species_list.json"
@@ -106,10 +148,23 @@ def fetch_species_list(
 
 
 def slim_record(r: dict) -> dict:
-    """Keep only the fields the project uses from one raw iNaturalist record.
+    """Keep only the fields this project uses from one raw iNaturalist record.
 
-    Raw records include photos, identification history and the full taxon
-    tree, which makes the cache many gigabytes. This keeps it small.
+    Raw API records include photos, identification history and the full taxon
+    tree, which made the cache many gigabytes. This trims each record before
+    it is cached.
+
+    Parameters
+    ----------
+    r : dict
+        One observation as returned by the iNaturalist ``/observations`` endpoint.
+
+    Returns
+    -------
+    dict
+        The record with only ``id``, ``taxon`` (id, name, common name),
+        ``location``, ``observed_on``, ``positional_accuracy``, ``obscured``,
+        ``geoprivacy``, ``taxon_geoprivacy``, ``license_code`` and ``user`` (id only).
     """
     taxon = r.get("taxon") or {}
     return {
@@ -127,26 +182,53 @@ def slim_record(r: dict) -> dict:
     }
 
 
-def _write_json_atomic(path: Path, obj) -> None:
-    """Write JSON to a temp file, then rename it, so a crash never leaves a half-written cache file."""
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj))
-    tmp.replace(path)
-
-
 def fetch_inat_observations(
     taxon_id: int,
     place_ids=tuple(PLACE_IDS.values()),
     months=BREEDING_MONTHS,
-    max_obs: int = 1000,
+    max_obs: int = 3000,
     cache_dir: str | Path = "data/raw/inat",
     pause: float = 1.0,
 ) -> list[dict]:
-    """Download research-grade observations for one species (cached as JSON).
+    """Download research-grade observations of one species from iNaturalist.
 
-    Pages with `id_above` instead of page numbers, because iNaturalist caps
-    page-number paging at 10,000 results. Stops at `max_obs` per species so
-    very common birds don't dominate download time.
+    Results are trimmed with `slim_record` and cached as
+    ``<cache_dir>/<taxon_id>.json``; if that file exists, it is read instead
+    of calling the API.
+
+    Parameters
+    ----------
+    taxon_id : int
+        iNaturalist taxon ID of the species (see `fetch_species_list`).
+    place_ids : tuple of int, default (1, 6712)
+        iNaturalist place IDs to search (United States and Canada).
+    months : tuple of int, default (6, 7)
+        Months to include (breeding season by default).
+    max_obs : int, default 3000
+        Maximum observations to download. Records are returned oldest first
+        (by iNaturalist ID), so a low cap over-represents early years.
+    cache_dir : str or Path, default "data/raw/inat"
+        Folder for cached JSON files. The access log is written to its parent folder.
+    pause : float, default 1.0
+        Seconds to wait before each request (each request returns up to 200 records).
+
+    Returns
+    -------
+    list of dict
+        Trimmed observation records. Pass them to `parse_observations`.
+
+    Notes
+    -----
+    Pages with ``id_above`` rather than page numbers, because iNaturalist caps
+    page-number paging at 10,000 results. The cache is not keyed by
+    ``max_obs`` or ``months``: delete a species' file to re-download it with
+    new settings.
+
+    Examples
+    --------
+    >>> from birdclim import acquire
+    >>> records = acquire.fetch_inat_observations(12345, max_obs=200)
+    >>> len(records)
     """
     cache_dir = Path(cache_dir)
     cache_file = cache_dir / f"{taxon_id}.json"
@@ -181,10 +263,30 @@ def fetch_inat_observations(
 
 
 def parse_observations(records: list[dict]) -> pd.DataFrame:
-    """Flatten raw iNaturalist JSON into a tidy table, one row per observation.
+    """Flatten iNaturalist observation records into a table, one row per observation.
 
-    Observer IDs are kept only so `clean.remove_duplicates` can use them;
-    `clean.drop_private_columns` removes them before anything is saved publicly.
+    Parameters
+    ----------
+    records : list of dict
+        Records from `fetch_inat_observations` (or raw API records).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns ``obs_id``, ``taxon_id``, ``scientific_name``, ``common_name``,
+        ``observed_on`` (datetime; invalid dates become NaT), ``latitude``,
+        ``longitude``, ``positional_accuracy_m``, ``obscured``, ``geoprivacy``,
+        ``taxon_geoprivacy``, ``license_code`` and ``user_id``.
+
+    Notes
+    -----
+    ``user_id`` is kept only so `clean.remove_duplicates` can find repeat
+    records; remove it with `clean.drop_private_columns` before saving or sharing.
+
+    Examples
+    --------
+    >>> obs = acquire.parse_observations(records)
+    >>> obs[["obs_id", "latitude", "longitude"]].head()
     """
     rows = []
     for r in records:
@@ -217,9 +319,29 @@ def assign_species(obs: pd.DataFrame, taxon_id: int, scientific_name: str) -> pd
     """Group observations under the species that was queried.
 
     A species query also returns records identified to subspecies (for example
-    Ardea herodias occidentalis), which carry their own taxon IDs. The original
-    IDs are kept as `obs_taxon_id` / `obs_taxon_name`; `taxon_id` and
-    `scientific_name` become the species, so every later step works at species level.
+    *Ardea herodias occidentalis*), which carry their own taxon IDs. Without
+    this step, a subspecies would be treated as a separate species.
+
+    Parameters
+    ----------
+    obs : pandas.DataFrame
+        Output of `parse_observations` for one species query.
+    taxon_id : int
+        Species-level taxon ID that was queried.
+    scientific_name : str
+        Species-level scientific name that was queried.
+
+    Returns
+    -------
+    pandas.DataFrame
+        The same rows. The original identification is kept as ``obs_taxon_id``
+        and ``obs_taxon_name``; ``taxon_id`` and ``scientific_name`` are set
+        to the species.
+
+    Examples
+    --------
+    >>> obs = acquire.assign_species(obs, 4956, "Ardea herodias")
+    >>> obs["scientific_name"].unique()
     """
     out = obs.rename(columns={"taxon_id": "obs_taxon_id", "scientific_name": "obs_taxon_name"})
     out["taxon_id"] = taxon_id
@@ -228,11 +350,32 @@ def assign_species(obs: pd.DataFrame, taxon_id: int, scientific_name: str) -> pd
 
 
 def load_avonet(path: str | Path, sheet: str = "AVONET2_eBird") -> pd.DataFrame:
-    """Load AVONET traits (eBird taxonomy sheet by default) with tidy column names.
+    """Load AVONET species-average traits with tidy column names.
 
     Download "AVONET Supplementary dataset 1.xlsx" from the AVONET figshare
-    page and pass its path here. The eBird sheet is used because its names
-    are closest to iNaturalist's taxonomy.
+    page (Tobias et al. 2022) and pass its path here.
+
+    Parameters
+    ----------
+    path : str or Path
+        Path to the AVONET Excel file.
+    sheet : str, default "AVONET2_eBird"
+        Sheet to read. The eBird-taxonomy sheet is the default because its
+        names are closest to iNaturalist's.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per species with ``avonet_name``, ``family``, ``mass_g``
+        (grams), ``bill_length_mm``, ``wing_length_mm``, ``tarsus_length_mm``
+        (millimeters), ``migration`` (1 = sedentary, 2 = partial migrant,
+        3 = migratory), ``habitat`` and ``trophic_niche``. Columns missing from
+        the sheet are skipped.
+
+    Examples
+    --------
+    >>> avonet = acquire.load_avonet("data/raw/AVONET Supplementary dataset 1.xlsx")
+    >>> avonet[["avonet_name", "mass_g"]].head()
     """
     raw = pd.read_excel(path, sheet_name=sheet)
     species_col = next(c for c in raw.columns if c.lower().startswith("species"))

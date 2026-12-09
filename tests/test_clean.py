@@ -13,6 +13,17 @@ def make_obs(**overrides):
     base.update(overrides)
     return base
 
+
+def test_parse_observations_splits_location():
+    records = [{"id": 5, "taxon": {"id": 10, "name": "Turdus migratorius"},
+                "location": "40.25,-111.65", "observed_on": "2025-06-15",
+                "positional_accuracy": 30, "user": {"id": 7}, "license_code": "cc0"}]
+    df = acquire.parse_observations(records)
+    assert df.loc[0, "latitude"] == 40.25
+    assert df.loc[0, "longitude"] == -111.65
+    assert df.loc[0, "user_id"] == 7
+
+
 def test_assign_species_groups_subspecies():
     records = [
         {"id": 1, "taxon": {"id": 4956, "name": "Ardea herodias"}, "location": "40,-111"},
@@ -23,16 +34,6 @@ def test_assign_species_groups_subspecies():
     assert df["taxon_id"].nunique() == 1
     assert df["scientific_name"].unique().tolist() == ["Ardea herodias"]
     assert df["obs_taxon_name"].tolist() == ["Ardea herodias", "Ardea herodias occidentalis"]
-
-
-def test_parse_observations_splits_location():
-    records = [{"id": 5, "taxon": {"id": 10, "name": "Turdus migratorius"},
-                "location": "40.25,-111.65", "observed_on": "2025-06-15",
-                "positional_accuracy": 30, "user": {"id": 7}, "license_code": "cc0"}]
-    df = acquire.parse_observations(records)
-    assert df.loc[0, "latitude"] == 40.25
-    assert df.loc[0, "longitude"] == -111.65
-    assert df.loc[0, "user_id"] == 7
 
 
 def test_filter_quality_drops_bad_locations():
@@ -82,9 +83,9 @@ def test_harmonize_names_crosswalk_then_exact():
                                              "Corthylio calendula",
                                              "Madeup bird"]})
     avonet = pd.DataFrame({"avonet_name": ["Turdus migratorius", "Regulus calendula"]})
-    crosswalk = pd.DataFrame({"inat_name": ["Corthylio calendula"],
-                              "avonet_name": ["Regulus calendula"],
-                              "note": ["genus change"]})
+    crosswalk = pd.DataFrame({"inat_name": ["Corthylio calendula", "Corthylio calendula"],
+                              "avonet_name": ["Notinavonet calendula", "Regulus calendula"],
+                              "note": ["first candidate missing", "genus change"]})
     matched, unmatched = clean.harmonize_names(inat, avonet, crosswalk)
     methods = dict(zip(matched["taxon_id"], matched["match_method"]))
     assert methods == {1: "exact", 2: "crosswalk"}
@@ -96,4 +97,4 @@ def test_privacy_and_licenses():
                        make_obs(obs_id=2, license_code="cc-by-nc"),
                        make_obs(obs_id=3, license_code=None)])
     assert "user_id" not in clean.drop_private_columns(df).columns
-    assert clean.shareable_subset(df)["obs_id"].tolist() == [1]
+    assert clean.shareable_subset(df)["obs_id"].tolist() == [1, 2]

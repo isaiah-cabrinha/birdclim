@@ -9,7 +9,9 @@ execute:
 ```{python}
 import pandas as pd
 
-obs = pd.read_csv("data/processed/observations_clean.csv")
+public = pd.read_csv("data/processed/observations_public.csv")
+excluded = pd.read_csv("data/processed/excluded_obs_ids.csv")
+obs = pd.concat([public[["obs_id", "taxon_id"]], excluded[["obs_id", "taxon_id"]]])
 log = pd.read_csv("data/processed/cleaning_log.csv")
 matched = pd.read_csv("data/processed/species_matched.csv")
 unmatched = pd.read_csv("data/processed/species_unmatched.csv")

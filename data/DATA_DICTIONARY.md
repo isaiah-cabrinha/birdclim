@@ -11,10 +11,12 @@ All files are produced by `scripts/build_observations.py` unless noted. Collecti
 | `data/raw/AVONET Supplementary dataset 1.xlsx` | Raw | No (download from figshare) | One species | AVONET trait database (Tobias et al. 2022) |
 | `data/raw/access_log.csv` | Raw | No | One API pull | Date, source and record count of each download |
 | `data/crosswalk.csv` | Reference (hand-made) | Yes | One candidate name match | iNaturalist-to-AVONET name fixes |
-| `data/processed/observations_clean.csv` | Prepared | Yes | One observation (after cleaning and thinning) | Main analysis input |
+| `data/processed/observations_clean.csv` | Prepared | No (contains records that can’t be redistributed) | One observation (after cleaning and thinning) | Main analysis input |
 | `data/processed/species_matched.csv` | Prepared | Yes | One iNaturalist species | Species joined to an AVONET name |
 | `data/processed/species_unmatched.csv` | Generated | Yes | One iNaturalist species | Species with no AVONET match (to review) |
 | `data/processed/cleaning_log.csv` | Generated | Yes | One cleaning step | Rows removed at each step |
+| `data/processed/observations_public.csv` | Prepared | Yes | One observation | Shareable subset of `observations_clean.csv` (CC0, CC-BY, CC-BY-NC); same columns |
+| `data/processed/excluded_obs_ids.csv` | Generated | Yes | One observation | `obs_id`, `taxon_id` and `license_code` of records that cannot be redistributed |
 
 **Coverage:** research-grade iNaturalist bird observations in the United States (place ID 1) and Canada (place ID 6712), observed in June or July of any year, up to 3,000 per species (oldest first by iNaturalist ID).
 

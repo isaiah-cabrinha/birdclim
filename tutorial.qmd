@@ -16,10 +16,10 @@ You need Python 3.10 or newer, [uv](https://docs.astral.sh/uv/), and Git. Clone 
 ```bash
 git clone https://github.com/isaiah-cabrinha/birdclim.git
 cd birdclim
-uv sync
+uv sync --extra dev
 ```
 
-`uv sync` installs `birdclim` and its dependencies from `uv.lock`, so you get the same package versions we used. No API key is needed, because iNaturalist's read access is open.
+`uv sync --extra dev` installs `birdclim`, its dependencies and the development tools (including Jupyter) from `uv.lock`, so you get the same package versions we used. If you only want the package itself, plain `uv sync` is enough. No API key is needed, because iNaturalist's read access is open.
 
 Run the rest of this tutorial in Python from the repository folder, for example in a notebook started with `uv run jupyter lab`.
 

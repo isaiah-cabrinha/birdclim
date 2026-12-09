@@ -18,8 +18,8 @@ Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/isaiah-cabrinha/birdclim.git
 cd birdclim
-uv sync            # creates the environment from uv.lock
-uv run pytest      # checks the install (all tests should pass)
+uv sync --extra dev   # creates the environment from uv.lock, including test and docs tools
+uv run pytest         # checks the install (all tests should pass)
 ```
 
 Then in Python:

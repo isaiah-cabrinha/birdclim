@@ -9,7 +9,7 @@ Do North American birds that breed in colder places have larger bodies and relat
 **Project website:** [link to GitHub Pages site] (technical report, package documentation and tutorial)
 **Streamlit app:** [link to deployed app]
 
-STAT 386 final project, Fall 2026, by Isaiah Cabrinha and Micah [last name]. It extends Isaiah's earlier Utah birds data-acquisition homework (`utah-birds` repo) to the US and Canada, and adds climate data, a reusable package and a full analysis.
+STAT 386 final project, Fall 2026, by Isaiah Cabrinha and Micah Pew. It extends Isaiah's earlier Utah birds data-acquisition homework (`utah-birds` repo) to the US and Canada, and adds climate data, a reusable package and a full analysis.
 
 ## Install
 

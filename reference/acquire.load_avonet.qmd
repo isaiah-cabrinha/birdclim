@@ -1,0 +1,30 @@
+# acquire.load_avonet { #birdclim.acquire.load_avonet }
+
+```python
+acquire.load_avonet(path, sheet='AVONET2_eBird')
+```
+
+Load AVONET species-average traits with tidy column names.
+
+Download "AVONET Supplementary dataset 1.xlsx" from the AVONET figshare
+page (Tobias et al. 2022) and pass its path here.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type        | Description                                                                                            | Default           |
+|--------|-------------|--------------------------------------------------------------------------------------------------------|-------------------|
+| path   | str or Path | Path to the AVONET Excel file.                                                                         | _required_        |
+| sheet  | str         | Sheet to read. The eBird-taxonomy sheet is the default because its names are closest to iNaturalist's. | `"AVONET2_eBird"` |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                                                                                                                                                                                                                                                             |
+|--------|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | pandas.DataFrame | One row per species with ``avonet_name``, ``family``, ``mass_g`` (grams), ``bill_length_mm``, ``wing_length_mm``, ``tarsus_length_mm`` (millimeters), ``migration`` (1 = sedentary, 2 = partial migrant, 3 = migratory), ``habitat`` and ``trophic_niche``. Columns missing from the sheet are skipped. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> avonet = acquire.load_avonet("data/raw/AVONET Supplementary dataset 1.xlsx")
+>>> avonet[["avonet_name", "mass_g"]].head()
+```

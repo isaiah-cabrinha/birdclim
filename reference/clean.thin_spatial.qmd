@@ -1,0 +1,31 @@
+# clean.thin_spatial { #birdclim.clean.thin_spatial }
+
+```python
+clean.thin_spatial(df, cell_deg=0.5, seed=386)
+```
+
+Keep one randomly chosen observation per species per grid cell.
+
+iNaturalist sightings cluster around cities and parks. Thinning makes each
+place count once, so a species' climate summary reflects its range rather
+than where birders live.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name     | Type             | Description                                                                 | Default    |
+|----------|------------------|-----------------------------------------------------------------------------|------------|
+| df       | pandas.DataFrame | Observations with ``taxon_id``, ``obs_id``, ``latitude`` and ``longitude``. | _required_ |
+| cell_deg | float            | Grid cell size in degrees (0.5 degrees is about 55 km north to south).      | `0.5`      |
+| seed     | int              | Random seed, so the same observations are kept every run.                   | `386`      |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                 |
+|--------|------------------|-------------------------------------------------------------|
+|        | pandas.DataFrame | At most one row per species per cell, sorted by ``obs_id``. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> thinned = clean.thin_spatial(deduped, cell_deg=1.0)
+```

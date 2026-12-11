@@ -1,0 +1,7 @@
+# climate.find_monthly_rasters { #birdclim.climate.find_monthly_rasters }
+
+```python
+climate.find_monthly_rasters(raster_dir, variable='tavg', expected_months=None)
+```
+
+Find WorldClim monthly GeoTIFFs and return them by month number.

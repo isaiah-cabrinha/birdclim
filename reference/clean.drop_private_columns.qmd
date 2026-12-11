@@ -1,0 +1,25 @@
+# clean.drop_private_columns { #birdclim.clean.drop_private_columns }
+
+```python
+clean.drop_private_columns(df)
+```
+
+Remove observer identifiers before saving or sharing data.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type             | Description                                                        | Default    |
+|--------|------------------|--------------------------------------------------------------------|------------|
+| df     | pandas.DataFrame | Observations, possibly with ``user_id`` or ``user_login`` columns. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                          |
+|--------|------------------|--------------------------------------|
+|        | pandas.DataFrame | The same data without those columns. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> public = clean.drop_private_columns(thinned)
+```

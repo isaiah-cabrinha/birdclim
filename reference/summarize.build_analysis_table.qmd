@@ -1,0 +1,10 @@
+# summarize.build_analysis_table { #birdclim.summarize.build_analysis_table }
+
+```python
+summarize.build_analysis_table(climate, species, traits)
+```
+
+Join climate summaries, species metadata, and AVONET traits.
+
+The returned table has one row per species and includes climate, common
+names, taxonomy-match information, and AVONET measurements.

@@ -1,0 +1,54 @@
+# Package reference {.doc .doc-index}
+
+## Data acquisition
+
+Download iNaturalist observations and load AVONET traits.
+
+| | |
+| --- | --- |
+| [acquire.fetch_species_list](acquire.fetch_species_list.qmd#birdclim.acquire.fetch_species_list) | List bird species with research-grade iNaturalist observations in a region and season. |
+| [acquire.fetch_inat_observations](acquire.fetch_inat_observations.qmd#birdclim.acquire.fetch_inat_observations) | Download research-grade observations of one species from iNaturalist. |
+| [acquire.parse_observations](acquire.parse_observations.qmd#birdclim.acquire.parse_observations) | Flatten iNaturalist observation records into a table, one row per observation. |
+| [acquire.assign_species](acquire.assign_species.qmd#birdclim.acquire.assign_species) | Group observations under the species that was queried. |
+| [acquire.load_avonet](acquire.load_avonet.qmd#birdclim.acquire.load_avonet) | Load AVONET species-average traits with tidy column names. |
+| [acquire.slim_record](acquire.slim_record.qmd#birdclim.acquire.slim_record) | Keep only the fields this project uses from one raw iNaturalist record. |
+
+## Cleaning
+
+Quality filtering, de-duplication, spatial thinning and taxonomy matching.
+
+| | |
+| --- | --- |
+| [clean.filter_quality](clean.filter_quality.qmd#birdclim.clean.filter_quality) | Keep observations whose locations are precise enough to link to climate data. |
+| [clean.remove_duplicates](clean.remove_duplicates.qmd#birdclim.clean.remove_duplicates) | Remove repeat records of the same bird. |
+| [clean.thin_spatial](clean.thin_spatial.qmd#birdclim.clean.thin_spatial) | Keep one randomly chosen observation per species per grid cell. |
+| [clean.harmonize_names](clean.harmonize_names.qmd#birdclim.clean.harmonize_names) | Match iNaturalist species names to AVONET species names. |
+| [clean.normalize_name](clean.normalize_name.qmd#birdclim.clean.normalize_name) | Standardize a scientific name to "Genus species". |
+| [clean.report_step](clean.report_step.qmd#birdclim.clean.report_step) | Record how many rows a cleaning step removed. |
+
+## Privacy and sharing
+
+Prepare data for publishing.
+
+| | |
+| --- | --- |
+| [clean.drop_private_columns](clean.drop_private_columns.qmd#birdclim.clean.drop_private_columns) | Remove observer identifiers before saving or sharing data. |
+| [clean.shareable_subset](clean.shareable_subset.qmd#birdclim.clean.shareable_subset) | Keep observations whose license allows redistribution. |
+
+## Climate
+
+Sample WorldClim rasters at observation locations and summarize climate by species.
+
+| | |
+| --- | --- |
+| [climate.find_monthly_rasters](climate.find_monthly_rasters.qmd#birdclim.climate.find_monthly_rasters) | Find WorldClim monthly GeoTIFFs and return them by month number. |
+| [climate.sample_monthly_climate](climate.sample_monthly_climate.qmd#birdclim.climate.sample_monthly_climate) | Add the matching month's WorldClim value to every observation. |
+| [climate.summarize_species_climate](climate.summarize_species_climate.qmd#birdclim.climate.summarize_species_climate) | Summarize observation-level climate into one row per bird species. |
+
+## Analysis table
+
+Join climate summaries to AVONET traits.
+
+| | |
+| --- | --- |
+| [summarize.build_analysis_table](summarize.build_analysis_table.qmd#birdclim.summarize.build_analysis_table) | Join climate summaries, species metadata, and AVONET traits. |

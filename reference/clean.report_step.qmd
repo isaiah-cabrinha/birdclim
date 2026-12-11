@@ -1,0 +1,31 @@
+# clean.report_step { #birdclim.clean.report_step }
+
+```python
+clean.report_step(log, step, before, after)
+```
+
+Record how many rows a cleaning step removed.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type             | Description                                                                                 | Default    |
+|--------|------------------|---------------------------------------------------------------------------------------------|------------|
+| log    | list             | List to append to (modified in place). Turn it into a table with ``pandas.DataFrame(log)``. | _required_ |
+| step   | str              | Name of the cleaning step.                                                                  | _required_ |
+| before | pandas.DataFrame | Data before and after the step.                                                             | _required_ |
+| after  | pandas.DataFrame | Data before and after the step.                                                             | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type   | Description                                                                         |
+|--------|--------|-------------------------------------------------------------------------------------|
+|        | None   | Appends a dict with ``step``, ``rows_before``, ``rows_after`` and ``rows_dropped``. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> log = []
+>>> cleaned = clean.filter_quality(obs)
+>>> clean.report_step(log, "location quality", obs, cleaned)
+>>> pd.DataFrame(log)
+```

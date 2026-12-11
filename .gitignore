@@ -10,3 +10,5 @@ __pycache__/
 data/raw/
 # Downloads made when the tutorial runs
 tutorial_cache/
+/.quarto/
+**/*.quarto_ipynb

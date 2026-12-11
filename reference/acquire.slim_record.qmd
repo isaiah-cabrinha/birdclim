@@ -1,0 +1,23 @@
+# acquire.slim_record { #birdclim.acquire.slim_record }
+
+```python
+acquire.slim_record(r)
+```
+
+Keep only the fields this project uses from one raw iNaturalist record.
+
+Raw API records include photos, identification history and the full taxon
+tree, which made the cache many gigabytes. This trims each record before
+it is cached.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type   | Description                                                                | Default    |
+|--------|--------|----------------------------------------------------------------------------|------------|
+| r      | dict   | One observation as returned by the iNaturalist ``/observations`` endpoint. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type   | Description                                                                                                                                                                                                          |
+|--------|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | dict   | The record with only ``id``, ``taxon`` (id, name, common name), ``location``, ``observed_on``, ``positional_accuracy``, ``obscured``, ``geoprivacy``, ``taxon_geoprivacy``, ``license_code`` and ``user`` (id only). |

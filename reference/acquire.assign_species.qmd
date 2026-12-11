@@ -1,0 +1,32 @@
+# acquire.assign_species { #birdclim.acquire.assign_species }
+
+```python
+acquire.assign_species(obs, taxon_id, scientific_name)
+```
+
+Group observations under the species that was queried.
+
+A species query also returns records identified to subspecies (for example
+*Ardea herodias occidentalis*), which carry their own taxon IDs. Without
+this step, a subspecies would be treated as a separate species.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name            | Type             | Description                                           | Default    |
+|-----------------|------------------|-------------------------------------------------------|------------|
+| obs             | pandas.DataFrame | Output of `parse_observations` for one species query. | _required_ |
+| taxon_id        | int              | Species-level taxon ID that was queried.              | _required_ |
+| scientific_name | str              | Species-level scientific name that was queried.       | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                                                                                                                 |
+|--------|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | pandas.DataFrame | The same rows. The original identification is kept as ``obs_taxon_id`` and ``obs_taxon_name``; ``taxon_id`` and ``scientific_name`` are set to the species. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> obs = acquire.assign_species(obs, 4956, "Ardea herodias")
+>>> obs["scientific_name"].unique()
+```

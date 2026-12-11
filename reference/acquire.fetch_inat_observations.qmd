@@ -1,0 +1,50 @@
+# acquire.fetch_inat_observations { #birdclim.acquire.fetch_inat_observations }
+
+```python
+acquire.fetch_inat_observations(
+    taxon_id,
+    place_ids=tuple(PLACE_IDS.values()),
+    months=BREEDING_MONTHS,
+    max_obs=3000,
+    cache_dir='data/raw/inat',
+    pause=1.0,
+)
+```
+
+Download research-grade observations of one species from iNaturalist.
+
+Results are trimmed with `slim_record` and cached as
+``<cache_dir>/<taxon_id>.json``; if that file exists, it is read instead
+of calling the API.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name      | Type         | Description                                                                                                                        | Default           |
+|-----------|--------------|------------------------------------------------------------------------------------------------------------------------------------|-------------------|
+| taxon_id  | int          | iNaturalist taxon ID of the species (see `fetch_species_list`).                                                                    | _required_        |
+| place_ids | tuple of int | iNaturalist place IDs to search (United States and Canada).                                                                        | `(1, 6712)`       |
+| months    | tuple of int | Months to include (breeding season by default).                                                                                    | `(6, 7)`          |
+| max_obs   | int          | Maximum observations to download. Records are returned oldest first (by iNaturalist ID), so a low cap over-represents early years. | `3000`            |
+| cache_dir | str or Path  | Folder for cached JSON files. The access log is written to its parent folder.                                                      | `"data/raw/inat"` |
+| pause     | float        | Seconds to wait before each request (each request returns up to 200 records).                                                      | `1.0`             |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type         | Description                                                     |
+|--------|--------------|-----------------------------------------------------------------|
+|        | list of dict | Trimmed observation records. Pass them to `parse_observations`. |
+
+## Notes {.doc-section .doc-section-notes}
+
+Pages with ``id_above`` rather than page numbers, because iNaturalist caps
+page-number paging at 10,000 results. The cache is not keyed by
+``max_obs`` or ``months``: delete a species' file to re-download it with
+new settings.
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> from birdclim import acquire
+>>> records = acquire.fetch_inat_observations(12345, max_obs=200)
+>>> len(records)
+```

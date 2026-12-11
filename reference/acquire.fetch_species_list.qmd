@@ -1,0 +1,45 @@
+# acquire.fetch_species_list { #birdclim.acquire.fetch_species_list }
+
+```python
+acquire.fetch_species_list(
+    place_ids=tuple(PLACE_IDS.values()),
+    months=BREEDING_MONTHS,
+    min_observations=20,
+    cache_dir='data/raw',
+    pause=1.0,
+)
+```
+
+List bird species with research-grade iNaturalist observations in a region and season.
+
+Queries iNaturalist's species-counts endpoint once and caches the response,
+so later calls read from disk.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name             | Type         | Description                                                                                                                  | Default      |
+|------------------|--------------|------------------------------------------------------------------------------------------------------------------------------|--------------|
+| place_ids        | tuple of int | iNaturalist place IDs to search. The default is the United States and Canada.                                                | `(1, 6712)`  |
+| months           | tuple of int | Months to include (1 = January). The default, June and July, approximates the breeding season for most North American birds. | `(6, 7)`     |
+| min_observations | int          | Drop species with fewer research-grade observations than this.                                                               | `20`         |
+| cache_dir        | str or Path  | Folder for the cached response (``inat_species_list.json``) and the access log.                                              | `"data/raw"` |
+| pause            | float        | Seconds to wait before each API request, to stay within iNaturalist's rate limits.                                           | `1.0`        |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                                                                                                           |
+|--------|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | pandas.DataFrame | One row per species, sorted by observation count (largest first), with columns ``taxon_id``, ``scientific_name``, ``common_name`` and ``inat_count``. |
+
+## Notes {.doc-section .doc-section-notes}
+
+The cache is not keyed by the arguments: delete ``inat_species_list.json``
+after changing ``place_ids`` or ``months``.
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> from birdclim import acquire
+>>> species = acquire.fetch_species_list()
+>>> species.head()
+```

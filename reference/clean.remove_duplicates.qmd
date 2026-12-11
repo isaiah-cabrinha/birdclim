@@ -1,0 +1,33 @@
+# clean.remove_duplicates { #birdclim.clean.remove_duplicates }
+
+```python
+clean.remove_duplicates(df, coord_decimals=3)
+```
+
+Remove repeat records of the same bird.
+
+A record is a duplicate if it has the same observation ID as another, or
+the same observer, species, day and rounded location.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name           | Type             | Description                                                                                                          | Default    |
+|----------------|------------------|----------------------------------------------------------------------------------------------------------------------|------------|
+| df             | pandas.DataFrame | Observations with ``obs_id``, ``user_id``, ``taxon_id``, ``observed_on`` (datetime), ``latitude`` and ``longitude``. | _required_ |
+| coord_decimals | int              | Decimal places to round coordinates to before comparing. Three decimals is about 100 m.                              | `3`        |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                   |
+|--------|------------------|---------------------------------------------------------------|
+|        | pandas.DataFrame | The first record of each duplicate group, with a fresh index. |
+
+## Notes {.doc-section .doc-section-notes}
+
+Needs ``user_id``, so run it before `drop_private_columns`.
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> deduped = clean.remove_duplicates(good)
+```

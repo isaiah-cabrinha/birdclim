@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Isaiah Cabrinha and Micah Pew">
+
+<title>Technical Report: Bird Body Size, Bill Length and Climate – Birds, Body Size and Climate</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Birds, Body Size and Climate</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./report.html" aria-current="page"> 
+<span class="menu-text">Technical Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tutorial.html"> 
+<span class="menu-text">Tutorial</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./reference/index.html"> 
+<span class="menu-text">Package Docs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./data/DATA_DICTIONARY.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/isaiah-cabrinha/birdclim"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  <li><a href="#building-on-earlier-work" id="toc-building-on-earlier-work" class="nav-link" data-scroll-target="#building-on-earlier-work">Building on earlier work</a></li>
+  <li><a href="#acquisition" id="toc-acquisition" class="nav-link" data-scroll-target="#acquisition">Acquisition</a></li>
+  <li><a href="#dataset-structure" id="toc-dataset-structure" class="nav-link" data-scroll-target="#dataset-structure">Dataset structure</a></li>
+  <li><a href="#cleaning-and-data-quality" id="toc-cleaning-and-data-quality" class="nav-link" data-scroll-target="#cleaning-and-data-quality">Cleaning and data quality</a></li>
+  <li><a href="#taxonomy-matching-and-joins" id="toc-taxonomy-matching-and-joins" class="nav-link" data-scroll-target="#taxonomy-matching-and-joins">Taxonomy matching and joins</a></li>
+  <li><a href="#ethical-considerations" id="toc-ethical-considerations" class="nav-link" data-scroll-target="#ethical-considerations">Ethical considerations</a></li>
+  </ul></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a></li>
+  <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
+  <li><a href="#contributions" id="toc-contributions" class="nav-link" data-scroll-target="#contributions">Contributions</a></li>
+  <li><a href="#use-of-ai-assistance" id="toc-use-of-ai-assistance" class="nav-link" data-scroll-target="#use-of-ai-assistance">Use of AI assistance</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Technical Report: Bird Body Size, Bill Length and Climate</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Isaiah Cabrinha and Micah Pew </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>[Micah / shared: motivating question, why it matters, scope.]</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<section id="sources" class="level3">
+<h3 class="anchored" data-anchor-id="sources">Sources</h3>
+<p>The analysis dataset joins three sources that do not exist together anywhere else.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>What it provides</th>
+<th>Access</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.inaturalist.org">iNaturalist</a></td>
+<td>Research-grade bird observations: species, date, coordinates, location accuracy</td>
+<td>iNaturalist API (<code>api.inaturalist.org/v1</code>), accessed December 1–3, 2026</td>
+<td>Set by each observer; default CC BY-NC</td>
+</tr>
+<tr class="even">
+<td><a href="https://figshare.com/s/b990722d72a26b5bfead">AVONET</a> (Tobias et al.&nbsp;2022)</td>
+<td>Species-average body mass, bill length and other traits for all birds</td>
+<td>Download of “AVONET Supplementary dataset 1.xlsx”</td>
+<td>[confirm on the figshare page]</td>
+</tr>
+<tr class="odd">
+<td><a href="https://worldclim.org">WorldClim 2.1</a> (Fick and Hijmans 2017)</td>
+<td>Gridded climate, 1970–2000 averages</td>
+<td>Download of GeoTIFF rasters</td>
+<td>Free for academic and non-commercial use; no redistribution</td>
+</tr>
+</tbody>
+</table>
+<p>The exact date and record count of every iNaturalist download are recorded in an access log (<code>data/raw/access_log.csv</code>) written by the package.</p>
+</section>
+<section id="building-on-earlier-work" class="level3">
+<h3 class="anchored" data-anchor-id="building-on-earlier-work">Building on earlier work</h3>
+<p>This project extends Isaiah’s STAT 386 data-acquisition homework (the <code>utah-birds</code> repository), which pulled iNaturalist observations for birds in Utah and joined AVONET traits. The final project adds four things: a much larger region (the United States and Canada, about 750 species instead of one state), a climate data layer, a reusable and tested Python package that replaces one-off notebook code, and a full analysis with a Streamlit app.</p>
+</section>
+<section id="acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="acquisition">Acquisition</h3>
+<p>Observations were collected with the <code>birdclim.acquire</code> module, run through one command (<code>scripts/build_observations.py</code>). The process has three stages.</p>
+<ol type="1">
+<li><strong>List the species.</strong> One request to iNaturalist’s species-counts endpoint lists every bird species with research-grade observations in the United States or Canada in June or July. We kept the 787 species with at least 20 such observations.</li>
+<li><strong>Match to AVONET before downloading.</strong> Each species name was matched to an AVONET name first (see <em>Taxonomy matching</em> below), so no time was spent downloading birds that could not be joined to trait data.</li>
+<li><strong>Download observations species by species.</strong> For each matched species, the script requested up to 3,000 research-grade June–July observations.</li>
+</ol>
+<p><strong>Why June and July.</strong> The question concerns the climate where each species <em>breeds</em>. Restricting observations to June and July means migratory species are described by their breeding grounds rather than by places they pass through in spring and fall.</p>
+<p><strong>Why research grade.</strong> iNaturalist marks an observation “research grade” when it has a photo or sound, a date and a location, and a species identification confirmed by the community (at least two identifiers, with more than two-thirds agreeing). This filters out most misidentifications.</p>
+<p><strong>Why a 3,000-observation cap.</strong> Common species have tens of thousands of records, and downloading all of them would have taken days. Because iNaturalist returns records oldest first, a low cap would over-represent the platform’s early years and the places people birded then. We raised the cap from 1,000 to 3,000 after a test run showed this. Most species have fewer than 3,000 breeding-season records, so the cap affects only the most common birds, and after spatial thinning even those keep far fewer records than the cap.</p>
+<p><strong>Responsible use of the API.</strong> Requests were sent one at a time with a one-second pause, below iNaturalist’s guideline of 60 requests per minute, and every response was cached to disk so no record was requested twice. iNaturalist states that its API is intended for application development and recommends its GBIF export for large-scale data use. Our one-time, rate-limited pull stayed within the published limits, but a GBIF download would be the better route for a larger or ongoing version of this project.</p>
+<p><strong>Keeping the data small.</strong> Each raw API record includes photo links, identification history, comments and the full taxonomic tree. Storing all of this filled a laptop’s disk during the first full run. The package now keeps only the 12 fields the analysis uses before caching, which shrank the cache to a size a laptop can hold and means the stored data never contains usernames or profile details.</p>
+</section>
+<section id="dataset-structure" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-structure">Dataset structure</h3>
+<p>The main prepared file, <code>data/processed/observations_clean.csv</code>, has <strong>one row per observation</strong> after cleaning and thinning: 194,601 observations of 612 species. Each row records the observation’s iNaturalist ID, date, coordinates, location accuracy, license, the species it belongs to, and the matching AVONET species name. The species-level analysis table, with <strong>one row per species</strong>, joins these observations to AVONET traits and climate values. The <a href="./data/DATA_DICTIONARY.html">data dictionary</a> defines every column, its units and its source, and marks each file as raw, prepared or generated.</p>
+<p><strong>Coverage limits.</strong> The data covers research-grade observations only, in June and July of any year, within the United States and Canada. Species with fewer than 20 observations after cleaning are excluded, so rare and range-edge species are under-represented. Observations reflect where people look for birds, not a designed survey.</p>
+</section>
+<section id="cleaning-and-data-quality" class="level3">
+<h3 class="anchored" data-anchor-id="cleaning-and-data-quality">Cleaning and data quality</h3>
+<p>Each cleaning step is a separate, tested function in <code>birdclim.clean</code>, and the pipeline records how many rows each step removed.</p>
+<div class="cell" data-execution_count="2">
+<div id="tbl-cleaning" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cleaning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Observations removed at each cleaning step.
+</figcaption>
+<div aria-describedby="tbl-cleaning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Rows before</th>
+<th data-quarto-table-cell-role="th">Rows after</th>
+<th data-quarto-table-cell-role="th">Rows dropped</th>
+<th data-quarto-table-cell-role="th">% dropped</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Step</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">location quality</th>
+<td>1,095,690</td>
+<td>1,008,099</td>
+<td>87,591</td>
+<td>8.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">duplicates</th>
+<td>1,008,099</td>
+<td>937,488</td>
+<td>70,611</td>
+<td>7.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">spatial thinning (0.5 deg)</th>
+<td>937,488</td>
+<td>195,977</td>
+<td>741,511</td>
+<td>79.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">species with &lt; 20 observations</th>
+<td>195,977</td>
+<td>194,601</td>
+<td>1,376</td>
+<td>0.7</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Cleaning reduced 1,095,690 raw observations to 194,601 (<a href="#tbl-cleaning" class="quarto-xref">Table&nbsp;1</a>).</p>
+<p><strong>Location quality.</strong> We removed observations with missing coordinates, with locations that iNaturalist had obscured (randomized by roughly 20 km to protect sensitive species or observer privacy), and with a reported location uncertainty above 10 km. Points that imprecise would be assigned the wrong climate values, especially in mountains, where temperature changes quickly over short distances. Many observations report no accuracy at all; we kept these, because dropping them would remove a large share of the data. This is a judgment call, and it is controlled by one argument (<code>keep_missing_accuracy</code>).</p>
+<p><strong>Duplicates.</strong> We removed repeated observation IDs and records of the same species by the same observer on the same day within about 100 meters. These usually come from one bird being logged twice, and keeping them would give extra weight to a single sighting.</p>
+<p><strong>Spatial thinning.</strong> Thinning removed the most rows, and it is the most important step for the question. iNaturalist observations cluster heavily around cities, parks and popular birding sites. If we summarized each species’ climate from all of its observations, a robin’s “typical breeding temperature” would mostly describe the cities where people photograph robins. We divided the map into a grid of 0.5° cells (about 55 km north to south) and kept one randomly chosen observation per species per cell, with a fixed random seed so the result is reproducible. After thinning, each place counts once, and a species’ climate summary reflects its geographic range. Most of the removed rows were repeat sightings in already-represented cells, so little information about where species live was lost. The grid size is a choice: larger cells remove more urban bias but blur real climate differences. It is a function argument (<code>cell_deg</code>), which makes it straightforward to check whether results change at 0.25° or 1.0°.</p>
+<p><strong>Minimum sample size.</strong> Species with fewer than 20 observations after thinning were dropped, because a climate summary from a handful of points is unstable.</p>
+<p><strong>Inconsistent formats.</strong> Dates were converted to a standard date type (invalid dates become missing), coordinates were split into numeric latitude and longitude columns, and units were standardized (meters for location accuracy, grams for mass, millimeters for bill length). Scientific names were standardized to “Genus species”, removing subspecies names, extra spaces and inconsistent capitalization.</p>
+<p><strong>Subspecies.</strong> A query for one species also returns records identified to a subspecies (for example, <em>Ardea herodias occidentalis</em>), which carry their own taxon IDs. A test run showed these being counted as separate species, so every record is now assigned to the species that was queried, and the original identification is kept in separate columns.</p>
+</section>
+<section id="taxonomy-matching-and-joins" class="level3">
+<h3 class="anchored" data-anchor-id="taxonomy-matching-and-joins">Taxonomy matching and joins</h3>
+<p>Joining iNaturalist to AVONET is the hardest join in the project, because the two sources use different bird taxonomies. iNaturalist updates its taxonomy continually, while AVONET’s eBird-taxonomy sheet reflects the names in use when it was published. We used AVONET’s eBird sheet because its names are closest to iNaturalist’s.</p>
+<p>An exact match on standardized names joined 96% of species automatically. The 31 species that did not match fell into two groups:</p>
+<ul>
+<li><strong>Genus changes</strong>, where the species is the same but its genus was renamed, such as Cooper’s Hawk (<em>Astur cooperii</em> in iNaturalist, <em>Accipiter cooperii</em> in AVONET).</li>
+<li><strong>Recent splits</strong>, where iNaturalist recognizes two species but AVONET still treats them as one, such as Chihuahuan Meadowlark, which AVONET includes in Eastern Meadowlark.</li>
+</ul>
+<p>We fixed these with a hand-made crosswalk file (<code>data/crosswalk.csv</code>) that records each name change and the reason for it. Because we could not always know which genus name AVONET uses, the crosswalk can list several candidate names for a species, and the package uses the first candidate that actually appears in AVONET. In the final match, np.int64(756) species matched exactly and np.int64(31) through the crosswalk, with 0 left unmatched.</p>
+<p>Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. To avoid counting those traits twice, the species-level analysis groups observations by AVONET name. The cost is that a lumped species’ traits are averages over a broader species, which for a few birds (such as Yellow Warbler) includes populations outside North America.</p>
+<p>[Micah: climate extraction and the join to WorldClim values.]</p>
+</section>
+<section id="ethical-considerations" class="level3">
+<h3 class="anchored" data-anchor-id="ethical-considerations">Ethical considerations</h3>
+<p><strong>Observer privacy.</strong> iNaturalist observations are contributed by members of the public. The package removes observer IDs as soon as they have been used to find duplicates, and the stored data never contained usernames or profile information. Observations whose locations iNaturalist obscures, either because the observer chose to hide them or because the species is sensitive (for example, rare species targeted by collectors), were removed rather than used, so the published data contains no protected locations.</p>
+<p><strong>Licenses and sharing.</strong> Each iNaturalist observation carries its own license chosen by the observer. Records licensed CC0, CC-BY or CC-BY-NC may be shared for non-commercial use with attribution, so these are included in the published dataset, with each record’s iNaturalist ID linking back to the original observation and its observer. Records whose observers reserved all rights are excluded from the published file and listed by observation ID only. WorldClim allows academic use but not redistribution, so the climate rasters are not stored in the repository: users download them from WorldClim, and we publish only values derived from our analysis. AVONET is cited as Tobias et al.&nbsp;(2022).</p>
+<p><strong>Source restrictions.</strong> As described above, we used iNaturalist’s API within its published rate limits for a one-time pull, and we note that iNaturalist recommends its GBIF export for large-scale use.</p>
+<p><strong>Sampling bias.</strong> iNaturalist data is collected opportunistically, not by a designed survey. Observations over-represent populated areas, roads and popular birding sites, conspicuous and easily photographed birds, and the United States relative to northern Canada. Spatial thinning reduces the urban clustering but cannot create observations where nobody looked, so sparsely visited regions, which are often the coldest parts of a species’ range, remain under-sampled. If cold-climate populations are under-represented, a species’ climate summary will be biased toward warmer conditions. Results should be read as describing the birds people observe, which approximates but does not equal where species actually breed.</p>
+<p><strong>Vagrants.</strong> A few species in the data are vagrants: birds that only occasionally stray into the United States or Canada. Their June and July sightings here do not describe where they breed. The minimum of 20 observations after thinning removed them: species such as Siberian Sand-Plover, Cocos Booby, Black-throated Magpie-Jay and Vega Gull appear in the species list but not in the analysis table, because strays are rarely seen in more than a few grid cells.</p>
+</section>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<p>[Micah / shared.]</p>
+</section>
+<section id="conclusions-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and limitations</h2>
+<p>[Shared.]</p>
+</section>
+<section id="contributions" class="level2">
+<h2 class="anchored" data-anchor-id="contributions">Contributions</h2>
+<p>[Shared.]</p>
+</section>
+<section id="use-of-ai-assistance" class="level2">
+<h2 class="anchored" data-anchor-id="use-of-ai-assistance">Use of AI assistance</h2>
+<p>[Shared.]</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Fick, S. E., and R. J. Hijmans. 2017. WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. <em>International Journal of Climatology</em> 37:4302–4315.</li>
+<li>iNaturalist. Research-grade observations, accessed through the iNaturalist API, December 2026. <a href="https://www.inaturalist.org" class="uri">https://www.inaturalist.org</a></li>
+<li>Tobias, J. A., et al.&nbsp;2022. AVONET: morphological, ecological and geographical data for all birds. <em>Ecology Letters</em> 25:581–597.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

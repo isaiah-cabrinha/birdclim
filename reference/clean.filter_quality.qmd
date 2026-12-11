@@ -1,0 +1,31 @@
+# clean.filter_quality { #birdclim.clean.filter_quality }
+
+```python
+clean.filter_quality(df, max_accuracy_m=10000, keep_missing_accuracy=True)
+```
+
+Keep observations whose locations are precise enough to link to climate data.
+
+Drops records with missing coordinates, obscured or private locations
+(iNaturalist randomizes these by roughly 20 km), and records whose
+positional accuracy is worse than ``max_accuracy_m``.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name                  | Type             | Description                                                                                                                                               | Default    |
+|-----------------------|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| df                    | pandas.DataFrame | Observations with ``latitude``, ``longitude``, ``obscured``, ``geoprivacy`` and ``positional_accuracy_m`` columns (as from `acquire.parse_observations`). | _required_ |
+| max_accuracy_m        | float            | Largest allowed location uncertainty, in meters.                                                                                                          | `10000`    |
+| keep_missing_accuracy | bool             | Whether to keep observations with no reported accuracy. Many iNaturalist records lack one, so dropping them loses a lot of data.                          | `True`     |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                             |
+|--------|------------------|-----------------------------------------|
+|        | pandas.DataFrame | The rows that pass, with a fresh index. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> good = clean.filter_quality(obs, max_accuracy_m=5000)
+```

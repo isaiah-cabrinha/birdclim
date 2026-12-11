@@ -1,0 +1,25 @@
+# clean.shareable_subset { #birdclim.clean.shareable_subset }
+
+```python
+clean.shareable_subset(df)
+```
+
+Keep observations whose license allows redistribution.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type             | Description                                  | Default    |
+|--------|------------------|----------------------------------------------|------------|
+| df     | pandas.DataFrame | Observations with a ``license_code`` column. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                                                                                                                                                                                     |
+|--------|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | pandas.DataFrame | Rows licensed CC0, CC-BY or CC-BY-NC, which may be shared for non-commercial use with attribution to iNaturalist and the observers. Records with no license (all rights reserved) are excluded; share those by ``obs_id`` only. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> public = clean.shareable_subset(clean.drop_private_columns(thinned))
+```

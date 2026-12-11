@@ -1,0 +1,38 @@
+# clean.harmonize_names { #birdclim.clean.harmonize_names }
+
+```python
+clean.harmonize_names(inat_species, avonet, crosswalk=None)
+```
+
+Match iNaturalist species names to AVONET species names.
+
+Matching order: (1) the hand-made crosswalk, for genus changes and splits;
+(2) an exact match after `normalize_name`.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name         | Type             | Description                                                                                                                                                                                  | Default    |
+|--------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| inat_species | pandas.DataFrame | Species with ``taxon_id`` and ``scientific_name`` (as from `acquire.fetch_species_list`).                                                                                                    | _required_ |
+| avonet       | pandas.DataFrame | AVONET traits with an ``avonet_name`` column (as from `acquire.load_avonet`).                                                                                                                | _required_ |
+| crosswalk    | pandas.DataFrame | Columns ``inat_name``, ``avonet_name`` and ``note``. A species may have several candidate rows; the first candidate that exists in AVONET is used, and candidates not in AVONET are ignored. | `None`     |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name      | Type             | Description                                                                            |
+|-----------|------------------|----------------------------------------------------------------------------------------|
+| matched   | pandas.DataFrame | Input rows plus ``avonet_name`` and ``match_method`` (``"crosswalk"`` or ``"exact"``). |
+| unmatched | pandas.DataFrame | Input rows with no match. Add rows for these to the crosswalk and re-run.              |
+
+## Notes {.doc-section .doc-section-notes}
+
+Several iNaturalist species can match one AVONET species when AVONET
+still lumps a recent split, so group by ``avonet_name`` in species-level analysis.
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> crosswalk = pd.read_csv("data/crosswalk.csv")
+>>> matched, unmatched = clean.harmonize_names(species, avonet, crosswalk)
+>>> len(matched) / len(species)
+```

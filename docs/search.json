@@ -1,0 +1,695 @@
+[
+  {
+    "objectID": "reference/summarize.build_analysis_table.html",
+    "href": "reference/summarize.build_analysis_table.html",
+    "title": "summarize.build_analysis_table",
+    "section": "",
+    "text": "summarize.build_analysis_table\nsummarize.build_analysis_table(climate, species, traits)\nJoin climate summaries, species metadata, and AVONET traits.\nThe returned table has one row per species and includes climate, common names, taxonomy-match information, and AVONET measurements."
+  },
+  {
+    "objectID": "reference/climate.summarize_species_climate.html",
+    "href": "reference/climate.summarize_species_climate.html",
+    "title": "climate.summarize_species_climate",
+    "section": "",
+    "text": "climate.summarize_species_climate\nclimate.summarize_species_climate(\n    observations_with_climate,\n    *,\n    group_columns=('taxon_id', 'scientific_name', 'avonet_name'),\n    temperature_column='tavg_c',\n    min_observations=20,\n)\nSummarize observation-level climate into one row per bird species."
+  },
+  {
+    "objectID": "reference/climate.find_monthly_rasters.html",
+    "href": "reference/climate.find_monthly_rasters.html",
+    "title": "climate.find_monthly_rasters",
+    "section": "",
+    "text": "climate.find_monthly_rasters\nclimate.find_monthly_rasters(raster_dir, variable='tavg', expected_months=None)\nFind WorldClim monthly GeoTIFFs and return them by month number."
+  },
+  {
+    "objectID": "reference/clean.shareable_subset.html",
+    "href": "reference/clean.shareable_subset.html",
+    "title": "clean.shareable_subset",
+    "section": "",
+    "text": "clean.shareable_subset(df)\nKeep observations whose license allows redistribution.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with a license_code column.\nrequired\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nRows licensed CC0, CC-BY or CC-BY-NC, which may be shared for non-commercial use with attribution to iNaturalist and the observers. Records with no license (all rights reserved) are excluded; share those by obs_id only.\n\n\n\n\n\n\n&gt;&gt;&gt; public = clean.shareable_subset(clean.drop_private_columns(thinned))"
+  },
+  {
+    "objectID": "reference/clean.shareable_subset.html#parameters",
+    "href": "reference/clean.shareable_subset.html#parameters",
+    "title": "clean.shareable_subset",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with a license_code column.\nrequired"
+  },
+  {
+    "objectID": "reference/clean.shareable_subset.html#returns",
+    "href": "reference/clean.shareable_subset.html#returns",
+    "title": "clean.shareable_subset",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nRows licensed CC0, CC-BY or CC-BY-NC, which may be shared for non-commercial use with attribution to iNaturalist and the observers. Records with no license (all rights reserved) are excluded; share those by obs_id only."
+  },
+  {
+    "objectID": "reference/clean.shareable_subset.html#examples",
+    "href": "reference/clean.shareable_subset.html#examples",
+    "title": "clean.shareable_subset",
+    "section": "",
+    "text": "&gt;&gt;&gt; public = clean.shareable_subset(clean.drop_private_columns(thinned))"
+  },
+  {
+    "objectID": "reference/clean.remove_duplicates.html",
+    "href": "reference/clean.remove_duplicates.html",
+    "title": "clean.remove_duplicates",
+    "section": "",
+    "text": "clean.remove_duplicates(df, coord_decimals=3)\nRemove repeat records of the same bird.\nA record is a duplicate if it has the same observation ID as another, or the same observer, species, day and rounded location.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with obs_id, user_id, taxon_id, observed_on (datetime), latitude and longitude.\nrequired\n\n\ncoord_decimals\nint\nDecimal places to round coordinates to before comparing. Three decimals is about 100 m.\n3\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe first record of each duplicate group, with a fresh index.\n\n\n\n\n\n\nNeeds user_id, so run it before drop_private_columns.\n\n\n\n&gt;&gt;&gt; deduped = clean.remove_duplicates(good)"
+  },
+  {
+    "objectID": "reference/clean.remove_duplicates.html#parameters",
+    "href": "reference/clean.remove_duplicates.html#parameters",
+    "title": "clean.remove_duplicates",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with obs_id, user_id, taxon_id, observed_on (datetime), latitude and longitude.\nrequired\n\n\ncoord_decimals\nint\nDecimal places to round coordinates to before comparing. Three decimals is about 100 m.\n3"
+  },
+  {
+    "objectID": "reference/clean.remove_duplicates.html#returns",
+    "href": "reference/clean.remove_duplicates.html#returns",
+    "title": "clean.remove_duplicates",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe first record of each duplicate group, with a fresh index."
+  },
+  {
+    "objectID": "reference/clean.remove_duplicates.html#notes",
+    "href": "reference/clean.remove_duplicates.html#notes",
+    "title": "clean.remove_duplicates",
+    "section": "",
+    "text": "Needs user_id, so run it before drop_private_columns."
+  },
+  {
+    "objectID": "reference/clean.remove_duplicates.html#examples",
+    "href": "reference/clean.remove_duplicates.html#examples",
+    "title": "clean.remove_duplicates",
+    "section": "",
+    "text": "&gt;&gt;&gt; deduped = clean.remove_duplicates(good)"
+  },
+  {
+    "objectID": "reference/clean.harmonize_names.html",
+    "href": "reference/clean.harmonize_names.html",
+    "title": "clean.harmonize_names",
+    "section": "",
+    "text": "clean.harmonize_names(inat_species, avonet, crosswalk=None)\nMatch iNaturalist species names to AVONET species names.\nMatching order: (1) the hand-made crosswalk, for genus changes and splits; (2) an exact match after normalize_name.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ninat_species\npandas.DataFrame\nSpecies with taxon_id and scientific_name (as from acquire.fetch_species_list).\nrequired\n\n\navonet\npandas.DataFrame\nAVONET traits with an avonet_name column (as from acquire.load_avonet).\nrequired\n\n\ncrosswalk\npandas.DataFrame\nColumns inat_name, avonet_name and note. A species may have several candidate rows; the first candidate that exists in AVONET is used, and candidates not in AVONET are ignored.\nNone\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\nmatched\npandas.DataFrame\nInput rows plus avonet_name and match_method (\"crosswalk\" or \"exact\").\n\n\nunmatched\npandas.DataFrame\nInput rows with no match. Add rows for these to the crosswalk and re-run.\n\n\n\n\n\n\nSeveral iNaturalist species can match one AVONET species when AVONET still lumps a recent split, so group by avonet_name in species-level analysis.\n\n\n\n&gt;&gt;&gt; crosswalk = pd.read_csv(\"data/crosswalk.csv\")\n&gt;&gt;&gt; matched, unmatched = clean.harmonize_names(species, avonet, crosswalk)\n&gt;&gt;&gt; len(matched) / len(species)"
+  },
+  {
+    "objectID": "reference/clean.harmonize_names.html#parameters",
+    "href": "reference/clean.harmonize_names.html#parameters",
+    "title": "clean.harmonize_names",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ninat_species\npandas.DataFrame\nSpecies with taxon_id and scientific_name (as from acquire.fetch_species_list).\nrequired\n\n\navonet\npandas.DataFrame\nAVONET traits with an avonet_name column (as from acquire.load_avonet).\nrequired\n\n\ncrosswalk\npandas.DataFrame\nColumns inat_name, avonet_name and note. A species may have several candidate rows; the first candidate that exists in AVONET is used, and candidates not in AVONET are ignored.\nNone"
+  },
+  {
+    "objectID": "reference/clean.harmonize_names.html#returns",
+    "href": "reference/clean.harmonize_names.html#returns",
+    "title": "clean.harmonize_names",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\nmatched\npandas.DataFrame\nInput rows plus avonet_name and match_method (\"crosswalk\" or \"exact\").\n\n\nunmatched\npandas.DataFrame\nInput rows with no match. Add rows for these to the crosswalk and re-run."
+  },
+  {
+    "objectID": "reference/clean.harmonize_names.html#notes",
+    "href": "reference/clean.harmonize_names.html#notes",
+    "title": "clean.harmonize_names",
+    "section": "",
+    "text": "Several iNaturalist species can match one AVONET species when AVONET still lumps a recent split, so group by avonet_name in species-level analysis."
+  },
+  {
+    "objectID": "reference/clean.harmonize_names.html#examples",
+    "href": "reference/clean.harmonize_names.html#examples",
+    "title": "clean.harmonize_names",
+    "section": "",
+    "text": "&gt;&gt;&gt; crosswalk = pd.read_csv(\"data/crosswalk.csv\")\n&gt;&gt;&gt; matched, unmatched = clean.harmonize_names(species, avonet, crosswalk)\n&gt;&gt;&gt; len(matched) / len(species)"
+  },
+  {
+    "objectID": "reference/clean.drop_private_columns.html",
+    "href": "reference/clean.drop_private_columns.html",
+    "title": "clean.drop_private_columns",
+    "section": "",
+    "text": "clean.drop_private_columns(df)\nRemove observer identifiers before saving or sharing data.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations, possibly with user_id or user_login columns.\nrequired\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe same data without those columns.\n\n\n\n\n\n\n&gt;&gt;&gt; public = clean.drop_private_columns(thinned)"
+  },
+  {
+    "objectID": "reference/clean.drop_private_columns.html#parameters",
+    "href": "reference/clean.drop_private_columns.html#parameters",
+    "title": "clean.drop_private_columns",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations, possibly with user_id or user_login columns.\nrequired"
+  },
+  {
+    "objectID": "reference/clean.drop_private_columns.html#returns",
+    "href": "reference/clean.drop_private_columns.html#returns",
+    "title": "clean.drop_private_columns",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe same data without those columns."
+  },
+  {
+    "objectID": "reference/clean.drop_private_columns.html#examples",
+    "href": "reference/clean.drop_private_columns.html#examples",
+    "title": "clean.drop_private_columns",
+    "section": "",
+    "text": "&gt;&gt;&gt; public = clean.drop_private_columns(thinned)"
+  },
+  {
+    "objectID": "reference/acquire.parse_observations.html",
+    "href": "reference/acquire.parse_observations.html",
+    "title": "acquire.parse_observations",
+    "section": "",
+    "text": "acquire.parse_observations(records)\nFlatten iNaturalist observation records into a table, one row per observation.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nrecords\nlist of dict\nRecords from fetch_inat_observations (or raw API records).\nrequired\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nColumns obs_id, taxon_id, scientific_name, common_name, observed_on (datetime; invalid dates become NaT), latitude, longitude, positional_accuracy_m, obscured, geoprivacy, taxon_geoprivacy, license_code and user_id.\n\n\n\n\n\n\nuser_id is kept only so clean.remove_duplicates can find repeat records; remove it with clean.drop_private_columns before saving or sharing.\n\n\n\n&gt;&gt;&gt; obs = acquire.parse_observations(records)\n&gt;&gt;&gt; obs[[\"obs_id\", \"latitude\", \"longitude\"]].head()"
+  },
+  {
+    "objectID": "reference/acquire.parse_observations.html#parameters",
+    "href": "reference/acquire.parse_observations.html#parameters",
+    "title": "acquire.parse_observations",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\nrecords\nlist of dict\nRecords from fetch_inat_observations (or raw API records).\nrequired"
+  },
+  {
+    "objectID": "reference/acquire.parse_observations.html#returns",
+    "href": "reference/acquire.parse_observations.html#returns",
+    "title": "acquire.parse_observations",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nColumns obs_id, taxon_id, scientific_name, common_name, observed_on (datetime; invalid dates become NaT), latitude, longitude, positional_accuracy_m, obscured, geoprivacy, taxon_geoprivacy, license_code and user_id."
+  },
+  {
+    "objectID": "reference/acquire.parse_observations.html#notes",
+    "href": "reference/acquire.parse_observations.html#notes",
+    "title": "acquire.parse_observations",
+    "section": "",
+    "text": "user_id is kept only so clean.remove_duplicates can find repeat records; remove it with clean.drop_private_columns before saving or sharing."
+  },
+  {
+    "objectID": "reference/acquire.parse_observations.html#examples",
+    "href": "reference/acquire.parse_observations.html#examples",
+    "title": "acquire.parse_observations",
+    "section": "",
+    "text": "&gt;&gt;&gt; obs = acquire.parse_observations(records)\n&gt;&gt;&gt; obs[[\"obs_id\", \"latitude\", \"longitude\"]].head()"
+  },
+  {
+    "objectID": "reference/acquire.fetch_species_list.html",
+    "href": "reference/acquire.fetch_species_list.html",
+    "title": "acquire.fetch_species_list",
+    "section": "",
+    "text": "acquire.fetch_species_list(\n    place_ids=tuple(PLACE_IDS.values()),\n    months=BREEDING_MONTHS,\n    min_observations=20,\n    cache_dir='data/raw',\n    pause=1.0,\n)\nList bird species with research-grade iNaturalist observations in a region and season.\nQueries iNaturalist’s species-counts endpoint once and caches the response, so later calls read from disk.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nplace_ids\ntuple of int\niNaturalist place IDs to search. The default is the United States and Canada.\n(1, 6712)\n\n\nmonths\ntuple of int\nMonths to include (1 = January). The default, June and July, approximates the breeding season for most North American birds.\n(6, 7)\n\n\nmin_observations\nint\nDrop species with fewer research-grade observations than this.\n20\n\n\ncache_dir\nstr or Path\nFolder for the cached response (inat_species_list.json) and the access log.\n\"data/raw\"\n\n\npause\nfloat\nSeconds to wait before each API request, to stay within iNaturalist’s rate limits.\n1.0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nOne row per species, sorted by observation count (largest first), with columns taxon_id, scientific_name, common_name and inat_count.\n\n\n\n\n\n\nThe cache is not keyed by the arguments: delete inat_species_list.json after changing place_ids or months.\n\n\n\n&gt;&gt;&gt; from birdclim import acquire\n&gt;&gt;&gt; species = acquire.fetch_species_list()\n&gt;&gt;&gt; species.head()"
+  },
+  {
+    "objectID": "reference/acquire.fetch_species_list.html#parameters",
+    "href": "reference/acquire.fetch_species_list.html#parameters",
+    "title": "acquire.fetch_species_list",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\nplace_ids\ntuple of int\niNaturalist place IDs to search. The default is the United States and Canada.\n(1, 6712)\n\n\nmonths\ntuple of int\nMonths to include (1 = January). The default, June and July, approximates the breeding season for most North American birds.\n(6, 7)\n\n\nmin_observations\nint\nDrop species with fewer research-grade observations than this.\n20\n\n\ncache_dir\nstr or Path\nFolder for the cached response (inat_species_list.json) and the access log.\n\"data/raw\"\n\n\npause\nfloat\nSeconds to wait before each API request, to stay within iNaturalist’s rate limits.\n1.0"
+  },
+  {
+    "objectID": "reference/acquire.fetch_species_list.html#returns",
+    "href": "reference/acquire.fetch_species_list.html#returns",
+    "title": "acquire.fetch_species_list",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nOne row per species, sorted by observation count (largest first), with columns taxon_id, scientific_name, common_name and inat_count."
+  },
+  {
+    "objectID": "reference/acquire.fetch_species_list.html#notes",
+    "href": "reference/acquire.fetch_species_list.html#notes",
+    "title": "acquire.fetch_species_list",
+    "section": "",
+    "text": "The cache is not keyed by the arguments: delete inat_species_list.json after changing place_ids or months."
+  },
+  {
+    "objectID": "reference/acquire.fetch_species_list.html#examples",
+    "href": "reference/acquire.fetch_species_list.html#examples",
+    "title": "acquire.fetch_species_list",
+    "section": "",
+    "text": "&gt;&gt;&gt; from birdclim import acquire\n&gt;&gt;&gt; species = acquire.fetch_species_list()\n&gt;&gt;&gt; species.head()"
+  },
+  {
+    "objectID": "reference/acquire.assign_species.html",
+    "href": "reference/acquire.assign_species.html",
+    "title": "acquire.assign_species",
+    "section": "",
+    "text": "acquire.assign_species(obs, taxon_id, scientific_name)\nGroup observations under the species that was queried.\nA species query also returns records identified to subspecies (for example Ardea herodias occidentalis), which carry their own taxon IDs. Without this step, a subspecies would be treated as a separate species.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nobs\npandas.DataFrame\nOutput of parse_observations for one species query.\nrequired\n\n\ntaxon_id\nint\nSpecies-level taxon ID that was queried.\nrequired\n\n\nscientific_name\nstr\nSpecies-level scientific name that was queried.\nrequired\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe same rows. The original identification is kept as obs_taxon_id and obs_taxon_name; taxon_id and scientific_name are set to the species.\n\n\n\n\n\n\n&gt;&gt;&gt; obs = acquire.assign_species(obs, 4956, \"Ardea herodias\")\n&gt;&gt;&gt; obs[\"scientific_name\"].unique()"
+  },
+  {
+    "objectID": "reference/acquire.assign_species.html#parameters",
+    "href": "reference/acquire.assign_species.html#parameters",
+    "title": "acquire.assign_species",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\nobs\npandas.DataFrame\nOutput of parse_observations for one species query.\nrequired\n\n\ntaxon_id\nint\nSpecies-level taxon ID that was queried.\nrequired\n\n\nscientific_name\nstr\nSpecies-level scientific name that was queried.\nrequired"
+  },
+  {
+    "objectID": "reference/acquire.assign_species.html#returns",
+    "href": "reference/acquire.assign_species.html#returns",
+    "title": "acquire.assign_species",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe same rows. The original identification is kept as obs_taxon_id and obs_taxon_name; taxon_id and scientific_name are set to the species."
+  },
+  {
+    "objectID": "reference/acquire.assign_species.html#examples",
+    "href": "reference/acquire.assign_species.html#examples",
+    "title": "acquire.assign_species",
+    "section": "",
+    "text": "&gt;&gt;&gt; obs = acquire.assign_species(obs, 4956, \"Ardea herodias\")\n&gt;&gt;&gt; obs[\"scientific_name\"].unique()"
+  },
+  {
+    "objectID": "tutorial.html",
+    "href": "tutorial.html",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "",
+    "text": "This tutorial walks through the birdclim workflow on a single species, the Mountain Bluebird. You will download its breeding-season observations from iNaturalist, clean them the same way the full project does, and see what each step changes. It takes about five minutes and downloads only a few hundred records.\nBy the end you will have a cleaned, privacy-safe table of Mountain Bluebird observations, ready to be linked to climate data, and you will know how to run the same steps for any species."
+  },
+  {
+    "objectID": "tutorial.html#install-the-package",
+    "href": "tutorial.html#install-the-package",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "1. Install the package",
+    "text": "1. Install the package\nYou need Python 3.10 or newer, uv, and Git. Clone the repository and create the environment:\ngit clone https://github.com/isaiah-cabrinha/birdclim.git\ncd birdclim\nuv sync --extra dev\nuv sync --extra dev installs birdclim, its dependencies and the development tools (including Jupyter) from uv.lock, so you get the same package versions we used. If you only want the package itself, plain uv sync is enough. No API key is needed, because iNaturalist’s read access is open.\nRun the rest of this tutorial in Python from the repository folder, for example in a notebook started with uv run jupyter lab."
+  },
+  {
+    "objectID": "tutorial.html#import-the-package",
+    "href": "tutorial.html#import-the-package",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "2. Import the package",
+    "text": "2. Import the package\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom birdclim import acquire, clean\n\nThe package has two modules:\n\nacquire downloads and reads data\nclean filters, de-duplicates, thins and prepares data for sharing"
+  },
+  {
+    "objectID": "tutorial.html#choose-a-species",
+    "href": "tutorial.html#choose-a-species",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "3. Choose a species",
+    "text": "3. Choose a species\nEvery iNaturalist species has a numeric taxon ID. The repository includes the list of species we matched to AVONET traits, so we can look up the ID there instead of calling the API:\n\nspecies = pd.read_csv(\"data/processed/species_matched.csv\")\nbluebird = species.loc[species[\"common_name\"] == \"Mountain Bluebird\"].iloc[0]\nbluebird[[\"taxon_id\", \"scientific_name\", \"avonet_name\", \"inat_count\"]]\n\ntaxon_id                        12936\nscientific_name    Sialia currucoides\navonet_name        Sialia currucoides\ninat_count                       5695\nName: 137, dtype: object\n\n\ninat_count is the number of research-grade June and July observations of this species in the US and Canada when we built the list."
+  },
+  {
+    "objectID": "tutorial.html#download-observations",
+    "href": "tutorial.html#download-observations",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "4. Download observations",
+    "text": "4. Download observations\nfetch_inat_observations downloads observations from June and July (the breeding season) in the United States and Canada. We cap this example at 400 records so it finishes quickly:\n\nrecords = acquire.fetch_inat_observations(\n    bluebird[\"taxon_id\"],\n    max_obs=400,\n    cache_dir=\"tutorial_cache/inat\",\n)\nlen(records)\n\n400\n\n\nThe function waits about one second between requests to respect iNaturalist’s rate limits, and it saves the result to tutorial_cache/inat/. Run the cell again and it reads the saved file instantly instead of downloading.\nEach record is a nested dictionary. parse_observations turns the records into a table, and assign_species groups any subspecies records under the species we asked for:\n\nobs = acquire.parse_observations(records)\nobs = acquire.assign_species(obs, bluebird[\"taxon_id\"], bluebird[\"scientific_name\"])\n\nobs[[\"obs_id\", \"observed_on\", \"latitude\", \"longitude\",\n     \"positional_accuracy_m\", \"license_code\"]].head()\n\n\n\n\n\n\n\n\nobs_id\nobserved_on\nlatitude\nlongitude\npositional_accuracy_m\nlicense_code\n\n\n\n\n0\n48947\n2008-06-02\n44.841264\n-110.736694\nNaN\ncc-by-nc\n\n\n1\n50465\n2010-07-23\n44.920692\n-110.398092\nNaN\ncc-by-nc\n\n\n2\n67242\n2006-06-05\n38.913138\n-105.285353\n1.0\ncc-by\n\n\n3\n91837\n2012-06-10\n43.710837\n-110.728579\nNaN\ncc-by-nc\n\n\n4\n108310\n2012-07-27\n43.615977\n-110.667279\nNaN\ncc-by-nc"
+  },
+  {
+    "objectID": "tutorial.html#clean-the-observations",
+    "href": "tutorial.html#clean-the-observations",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "5. Clean the observations",
+    "text": "5. Clean the observations\nRaw citizen-science data needs three cleaning steps before we can trust it for climate analysis. report_step records how many rows each one removes:\n\nlog = []\n\nstep1 = clean.filter_quality(obs)          # usable, precise locations only\nclean.report_step(log, \"location quality\", obs, step1)\n\nstep2 = clean.remove_duplicates(step1)     # same person, bird, day and place\nclean.report_step(log, \"duplicates\", step1, step2)\n\nstep3 = clean.thin_spatial(step2)          # one record per 0.5° grid cell\nclean.report_step(log, \"spatial thinning\", step2, step3)\n\npd.DataFrame(log)\n\n\n\n\n\n\n\n\nstep\nrows_before\nrows_after\nrows_dropped\n\n\n\n\n0\nlocation quality\n400\n365\n35\n\n\n1\nduplicates\n365\n346\n19\n\n\n2\nspatial thinning\n346\n148\n198\n\n\n\n\n\n\n\nWhat each step does:\n\nfilter_quality drops records with missing coordinates, locations that iNaturalist deliberately blurred for privacy, and locations uncertain by more than 10 km. Blurred or imprecise points would give wrong climate values.\nremove_duplicates drops repeat records of the same bird by the same person on the same day at nearly the same spot.\nthin_spatial keeps one randomly chosen record per grid cell, about 55 km across. This usually removes the most rows, and it is the most important step, explained below."
+  },
+  {
+    "objectID": "tutorial.html#see-why-thinning-matters",
+    "href": "tutorial.html#see-why-thinning-matters",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "6. See why thinning matters",
+    "text": "6. See why thinning matters\nObservers cluster around cities and parks, so raw observations over-represent a few places. Plotting the records before and after thinning shows the difference:\n\nfig, axes = plt.subplots(1, 2, figsize=(10, 4), sharex=True, sharey=True)\npanels = [(step2, \"Before thinning\"), (step3, \"After thinning (0.5° cells)\")]\nfor ax, (data, title) in zip(axes, panels):\n    ax.scatter(data[\"longitude\"], data[\"latitude\"], s=8, alpha=0.5)\n    ax.set_title(f\"{title}: {len(data)} records\")\n    ax.set_xlabel(\"Longitude (°)\")\naxes[0].set_ylabel(\"Latitude (°)\")\nplt.tight_layout()\nplt.show()\n\n\n\n\nMountain Bluebird observations before (left) and after (right) spatial thinning. Thinning keeps the species’ geographic range but removes the pile-up of records in popular birding areas.\n\n\n\n\nThe range looks the same in both panels, but dense clusters shrink to single points. Later, when we summarize the temperatures where a species breeds, each place counts once instead of being dominated by wherever the most birders live.\nThe grid size is a choice. Try clean.thin_spatial(step2, cell_deg=1.0) for coarser cells, or cell_deg=0.25 for finer ones, and compare the record counts."
+  },
+  {
+    "objectID": "tutorial.html#prepare-the-data-for-sharing",
+    "href": "tutorial.html#prepare-the-data-for-sharing",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "7. Prepare the data for sharing",
+    "text": "7. Prepare the data for sharing\nBefore saving or publishing, remove observer IDs (they were only needed to find duplicates) and keep only records whose license allows redistribution:\n\npublic = clean.shareable_subset(clean.drop_private_columns(step3))\n\nprint(f\"{len(public)} of {len(step3)} cleaned records can be shared\")\npublic[\"license_code\"].value_counts()\n\n127 of 148 cleaned records can be shared\n\n\nlicense_code\ncc-by-nc    109\ncc-by        15\ncc0           3\nName: count, dtype: int64\n\n\nCC0, CC-BY and CC-BY-NC records can be shared for non-commercial use with attribution. Records whose observers reserved all rights are left out of the shared file, but anyone can still look them up by obs_id at inaturalist.org/observations/&lt;obs_id&gt;."
+  },
+  {
+    "objectID": "tutorial.html#connect-to-the-project-question",
+    "href": "tutorial.html#connect-to-the-project-question",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "8. Connect to the project question",
+    "text": "8. Connect to the project question\nSteps 3 to 7 prepared observations for one species. The full pipeline does the same for every species, then joins each species’ breeding-season temperature to its AVONET traits. The result is in data/processed/species_analysis.csv, with one row per species, so we can look at the project’s question directly: are birds that breed in colder places heavier?\n\nimport numpy as np\n\nanalysis = pd.read_csv(\"data/processed/species_analysis.csv\")\n\n# A few recently split species share one AVONET species (and one set of traits),\n# so keep one row per AVONET species to avoid counting their traits twice.\nspecies_traits = analysis.drop_duplicates(subset=\"avonet_name\")\n\nspecies_traits[[\"breeding_tavg_c\", \"mass_g\", \"bill_length_mm\"]].describe().round(1)\n\n\n\n\n\n\n\n\nbreeding_tavg_c\nmass_g\nbill_length_mm\n\n\n\n\ncount\n606.0\n606.0\n606.0\n\n\nmean\n19.3\n434.6\n33.4\n\n\nstd\n5.0\n1018.6\n31.1\n\n\nmin\n7.3\n2.6\n5.3\n\n\n25%\n15.8\n19.6\n14.5\n\n\n50%\n18.9\n62.6\n22.8\n\n\n75%\n23.0\n414.6\n41.3\n\n\nmax\n29.2\n11071.1\n319.8\n\n\n\n\n\n\n\nbreeding_tavg_c is the median June–July average temperature (°C) across each species’ cleaned observations. Body mass ranges from hummingbirds of a few grams to swans of several kilograms, so we plot it on a log scale. The trend line is a simple least-squares fit of log₁₀(mass) on temperature.\n\nlog_mass = np.log10(species_traits[\"mass_g\"])\ntemp = species_traits[\"breeding_tavg_c\"]\nslope, intercept = np.polyfit(temp, log_mass, 1)\nr = np.corrcoef(temp, log_mass)[0, 1]\n\nhighlight = species_traits[\"common_name\"] == \"Mountain Bluebird\"\n\nfig, ax = plt.subplots(figsize=(8, 5))\nax.scatter(temp[~highlight], species_traits.loc[~highlight, \"mass_g\"],\n           s=12, alpha=0.4, label=\"Other species\")\nax.scatter(temp[highlight], species_traits.loc[highlight, \"mass_g\"],\n           s=80, color=\"tab:orange\", edgecolor=\"black\", label=\"Mountain Bluebird\")\n\nline_x = np.linspace(temp.min(), temp.max(), 100)\nax.plot(line_x, 10 ** (intercept + slope * line_x), color=\"black\", linewidth=1.5,\n        label=f\"Trend line (r = {r:.2f})\")\n\nax.set_yscale(\"log\")\nax.set_xlabel(\"Breeding-season temperature (°C, median of June–July observations)\")\nax.set_ylabel(\"Body mass (g, log scale)\")\nax.set_title(f\"Body mass vs. breeding-season temperature ({len(species_traits)} species)\")\nax.legend()\nplt.tight_layout()\nplt.show()\n\n\n\n\nBody mass against breeding-season temperature, one point per species. The Mountain Bluebird from this tutorial is highlighted.\n\n\n\n\nAcross all species together, the trend line is nearly flat: temperature on its own explains almost none of the variation in body mass. That is not the end of the story. Mass differs far more between bird groups (hummingbirds, songbirds, ducks, raptors) than within them, and that between-group variation can hide a temperature pattern inside each group. Bergmann’s rule is usually tested among closely related species, which is why the technical report compares species within families.\nTo place your own species on this plot, change \"Mountain Bluebird\" in the highlight line to any common name in the table."
+  },
+  {
+    "objectID": "tutorial.html#next-steps",
+    "href": "tutorial.html#next-steps",
+    "title": "Tutorial: Build a cleaned breeding-season dataset for one bird",
+    "section": "9. Next steps",
+    "text": "9. Next steps\n\nRun the full pipeline. scripts/build_observations.py repeats these steps for about 750 species and also matches each one to AVONET traits with clean.harmonize_names. See the README for the commands.\nSkip the download. The cleaned observations for every species are in data/processed/, described in the data dictionary.\nLook up any function. The package documentation lists every argument, return value and assumption."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Birds, Body Size and Climate",
+    "section": "",
+    "text": "Two of the oldest patterns proposed in biology say that warm-blooded animals in colder climates tend to be larger (Bergmann’s rule) and to have shorter extremities, such as bills (Allen’s rule), because both reduce heat loss. This project tests whether those patterns hold for birds that breed in the United States and Canada.\nWe built a custom species-level dataset by joining three sources:"
+  },
+  {
+    "objectID": "index.html#explore-the-project",
+    "href": "index.html#explore-the-project",
+    "title": "Birds, Body Size and Climate",
+    "section": "Explore the project",
+    "text": "Explore the project\n\nTechnical Report: the question, data, analysis and what the evidence supports\nTutorial: install the birdclim package and build a cleaned dataset for one species\nPackage Documentation: every function, its arguments and examples\nData: the data dictionary; files are in the repository’s data folder\nStreamlit app: [link to deployed app]\nGitHub repository: https://github.com/isaiah-cabrinha/birdclim\n\nSTAT 386, Fall 2026 · Isaiah Cabrinha and Micah Pew"
+  },
+  {
+    "objectID": "report.html",
+    "href": "report.html",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "",
+    "text": "[Micah / shared: motivating question, why it matters, scope.]"
+  },
+  {
+    "objectID": "report.html#introduction",
+    "href": "report.html#introduction",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "",
+    "text": "[Micah / shared: motivating question, why it matters, scope.]"
+  },
+  {
+    "objectID": "report.html#data",
+    "href": "report.html#data",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "Data",
+    "text": "Data\n\nSources\nThe analysis dataset joins three sources that do not exist together anywhere else.\n\n\n\nSource\nWhat it provides\nAccess\nLicense\n\n\n\n\niNaturalist\nResearch-grade bird observations: species, date, coordinates, location accuracy\niNaturalist API (api.inaturalist.org/v1), accessed December 1–3, 2026\nSet by each observer; default CC BY-NC\n\n\nAVONET (Tobias et al. 2022)\nSpecies-average body mass, bill length and other traits for all birds\nDownload of “AVONET Supplementary dataset 1.xlsx”\n[confirm on the figshare page]\n\n\nWorldClim 2.1 (Fick and Hijmans 2017)\nGridded climate, 1970–2000 averages\nDownload of GeoTIFF rasters\nFree for academic and non-commercial use; no redistribution\n\n\n\nThe exact date and record count of every iNaturalist download are recorded in an access log (data/raw/access_log.csv) written by the package.\n\n\nBuilding on earlier work\nThis project extends Isaiah’s STAT 386 data-acquisition homework (the utah-birds repository), which pulled iNaturalist observations for birds in Utah and joined AVONET traits. The final project adds four things: a much larger region (the United States and Canada, about 750 species instead of one state), a climate data layer, a reusable and tested Python package that replaces one-off notebook code, and a full analysis with a Streamlit app.\n\n\nAcquisition\nObservations were collected with the birdclim.acquire module, run through one command (scripts/build_observations.py). The process has three stages.\n\nList the species. One request to iNaturalist’s species-counts endpoint lists every bird species with research-grade observations in the United States or Canada in June or July. We kept the 787 species with at least 20 such observations.\nMatch to AVONET before downloading. Each species name was matched to an AVONET name first (see Taxonomy matching below), so no time was spent downloading birds that could not be joined to trait data.\nDownload observations species by species. For each matched species, the script requested up to 3,000 research-grade June–July observations.\n\nWhy June and July. The question concerns the climate where each species breeds. Restricting observations to June and July means migratory species are described by their breeding grounds rather than by places they pass through in spring and fall.\nWhy research grade. iNaturalist marks an observation “research grade” when it has a photo or sound, a date and a location, and a species identification confirmed by the community (at least two identifiers, with more than two-thirds agreeing). This filters out most misidentifications.\nWhy a 3,000-observation cap. Common species have tens of thousands of records, and downloading all of them would have taken days. Because iNaturalist returns records oldest first, a low cap would over-represent the platform’s early years and the places people birded then. We raised the cap from 1,000 to 3,000 after a test run showed this. Most species have fewer than 3,000 breeding-season records, so the cap affects only the most common birds, and after spatial thinning even those keep far fewer records than the cap.\nResponsible use of the API. Requests were sent one at a time with a one-second pause, below iNaturalist’s guideline of 60 requests per minute, and every response was cached to disk so no record was requested twice. iNaturalist states that its API is intended for application development and recommends its GBIF export for large-scale data use. Our one-time, rate-limited pull stayed within the published limits, but a GBIF download would be the better route for a larger or ongoing version of this project.\nKeeping the data small. Each raw API record includes photo links, identification history, comments and the full taxonomic tree. Storing all of this filled a laptop’s disk during the first full run. The package now keeps only the 12 fields the analysis uses before caching, which shrank the cache to a size a laptop can hold and means the stored data never contains usernames or profile details.\n\n\nDataset structure\nThe main prepared file, data/processed/observations_clean.csv, has one row per observation after cleaning and thinning: 194,601 observations of 612 species. Each row records the observation’s iNaturalist ID, date, coordinates, location accuracy, license, the species it belongs to, and the matching AVONET species name. The species-level analysis table, with one row per species, joins these observations to AVONET traits and climate values. The data dictionary defines every column, its units and its source, and marks each file as raw, prepared or generated.\nCoverage limits. The data covers research-grade observations only, in June and July of any year, within the United States and Canada. Species with fewer than 20 observations after cleaning are excluded, so rare and range-edge species are under-represented. Observations reflect where people look for birds, not a designed survey.\n\n\nCleaning and data quality\nEach cleaning step is a separate, tested function in birdclim.clean, and the pipeline records how many rows each step removed.\n\n\n\n\nTable 1: Observations removed at each cleaning step.\n\n\n\n\n\n\n\n\n\n\nRows before\nRows after\nRows dropped\n% dropped\n\n\nStep\n\n\n\n\n\n\n\n\nlocation quality\n1,095,690\n1,008,099\n87,591\n8.0\n\n\nduplicates\n1,008,099\n937,488\n70,611\n7.0\n\n\nspatial thinning (0.5 deg)\n937,488\n195,977\n741,511\n79.1\n\n\nspecies with &lt; 20 observations\n195,977\n194,601\n1,376\n0.7\n\n\n\n\n\n\n\n\n\n\nCleaning reduced 1,095,690 raw observations to 194,601 (Table 1).\nLocation quality. We removed observations with missing coordinates, with locations that iNaturalist had obscured (randomized by roughly 20 km to protect sensitive species or observer privacy), and with a reported location uncertainty above 10 km. Points that imprecise would be assigned the wrong climate values, especially in mountains, where temperature changes quickly over short distances. Many observations report no accuracy at all; we kept these, because dropping them would remove a large share of the data. This is a judgment call, and it is controlled by one argument (keep_missing_accuracy).\nDuplicates. We removed repeated observation IDs and records of the same species by the same observer on the same day within about 100 meters. These usually come from one bird being logged twice, and keeping them would give extra weight to a single sighting.\nSpatial thinning. Thinning removed the most rows, and it is the most important step for the question. iNaturalist observations cluster heavily around cities, parks and popular birding sites. If we summarized each species’ climate from all of its observations, a robin’s “typical breeding temperature” would mostly describe the cities where people photograph robins. We divided the map into a grid of 0.5° cells (about 55 km north to south) and kept one randomly chosen observation per species per cell, with a fixed random seed so the result is reproducible. After thinning, each place counts once, and a species’ climate summary reflects its geographic range. Most of the removed rows were repeat sightings in already-represented cells, so little information about where species live was lost. The grid size is a choice: larger cells remove more urban bias but blur real climate differences. It is a function argument (cell_deg), which makes it straightforward to check whether results change at 0.25° or 1.0°.\nMinimum sample size. Species with fewer than 20 observations after thinning were dropped, because a climate summary from a handful of points is unstable.\nInconsistent formats. Dates were converted to a standard date type (invalid dates become missing), coordinates were split into numeric latitude and longitude columns, and units were standardized (meters for location accuracy, grams for mass, millimeters for bill length). Scientific names were standardized to “Genus species”, removing subspecies names, extra spaces and inconsistent capitalization.\nSubspecies. A query for one species also returns records identified to a subspecies (for example, Ardea herodias occidentalis), which carry their own taxon IDs. A test run showed these being counted as separate species, so every record is now assigned to the species that was queried, and the original identification is kept in separate columns.\n\n\nTaxonomy matching and joins\nJoining iNaturalist to AVONET is the hardest join in the project, because the two sources use different bird taxonomies. iNaturalist updates its taxonomy continually, while AVONET’s eBird-taxonomy sheet reflects the names in use when it was published. We used AVONET’s eBird sheet because its names are closest to iNaturalist’s.\nAn exact match on standardized names joined 96% of species automatically. The 31 species that did not match fell into two groups:\n\nGenus changes, where the species is the same but its genus was renamed, such as Cooper’s Hawk (Astur cooperii in iNaturalist, Accipiter cooperii in AVONET).\nRecent splits, where iNaturalist recognizes two species but AVONET still treats them as one, such as Chihuahuan Meadowlark, which AVONET includes in Eastern Meadowlark.\n\nWe fixed these with a hand-made crosswalk file (data/crosswalk.csv) that records each name change and the reason for it. Because we could not always know which genus name AVONET uses, the crosswalk can list several candidate names for a species, and the package uses the first candidate that actually appears in AVONET. In the final match, np.int64(756) species matched exactly and np.int64(31) through the crosswalk, with 0 left unmatched.\nSplits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. To avoid counting those traits twice, the species-level analysis groups observations by AVONET name. The cost is that a lumped species’ traits are averages over a broader species, which for a few birds (such as Yellow Warbler) includes populations outside North America.\n[Micah: climate extraction and the join to WorldClim values.]\n\n\nEthical considerations\nObserver privacy. iNaturalist observations are contributed by members of the public. The package removes observer IDs as soon as they have been used to find duplicates, and the stored data never contained usernames or profile information. Observations whose locations iNaturalist obscures, either because the observer chose to hide them or because the species is sensitive (for example, rare species targeted by collectors), were removed rather than used, so the published data contains no protected locations.\nLicenses and sharing. Each iNaturalist observation carries its own license chosen by the observer. Records licensed CC0, CC-BY or CC-BY-NC may be shared for non-commercial use with attribution, so these are included in the published dataset, with each record’s iNaturalist ID linking back to the original observation and its observer. Records whose observers reserved all rights are excluded from the published file and listed by observation ID only. WorldClim allows academic use but not redistribution, so the climate rasters are not stored in the repository: users download them from WorldClim, and we publish only values derived from our analysis. AVONET is cited as Tobias et al. (2022).\nSource restrictions. As described above, we used iNaturalist’s API within its published rate limits for a one-time pull, and we note that iNaturalist recommends its GBIF export for large-scale use.\nSampling bias. iNaturalist data is collected opportunistically, not by a designed survey. Observations over-represent populated areas, roads and popular birding sites, conspicuous and easily photographed birds, and the United States relative to northern Canada. Spatial thinning reduces the urban clustering but cannot create observations where nobody looked, so sparsely visited regions, which are often the coldest parts of a species’ range, remain under-sampled. If cold-climate populations are under-represented, a species’ climate summary will be biased toward warmer conditions. Results should be read as describing the birds people observe, which approximates but does not equal where species actually breed.\nVagrants. A few species in the data are vagrants: birds that only occasionally stray into the United States or Canada. Their June and July sightings here do not describe where they breed. The minimum of 20 observations after thinning removed them: species such as Siberian Sand-Plover, Cocos Booby, Black-throated Magpie-Jay and Vega Gull appear in the species list but not in the analysis table, because strays are rarely seen in more than a few grid cells."
+  },
+  {
+    "objectID": "report.html#analysis",
+    "href": "report.html#analysis",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "Analysis",
+    "text": "Analysis\n[Micah / shared.]"
+  },
+  {
+    "objectID": "report.html#conclusions-and-limitations",
+    "href": "report.html#conclusions-and-limitations",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\n[Shared.]"
+  },
+  {
+    "objectID": "report.html#contributions",
+    "href": "report.html#contributions",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "Contributions",
+    "text": "Contributions\n[Shared.]"
+  },
+  {
+    "objectID": "report.html#use-of-ai-assistance",
+    "href": "report.html#use-of-ai-assistance",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "Use of AI assistance",
+    "text": "Use of AI assistance\n[Shared.]"
+  },
+  {
+    "objectID": "report.html#references",
+    "href": "report.html#references",
+    "title": "Technical Report: Bird Body Size, Bill Length and Climate",
+    "section": "References",
+    "text": "References\n\nFick, S. E., and R. J. Hijmans. 2017. WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. International Journal of Climatology 37:4302–4315.\niNaturalist. Research-grade observations, accessed through the iNaturalist API, December 2026. https://www.inaturalist.org\nTobias, J. A., et al. 2022. AVONET: morphological, ecological and geographical data for all birds. Ecology Letters 25:581–597."
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html",
+    "href": "data/DATA_DICTIONARY.html",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "All files are produced by scripts/build_observations.py unless noted. Collection dates for every iNaturalist pull are recorded in data/raw/access_log.csv.\n\n\n\n\n\n\n\n\n\n\n\n\nFile\nLevel\nIn repo?\nUnit of observation\nDescription\n\n\n\n\ndata/raw/inat/&lt;taxon_id&gt;.json\nRaw\nNo (too large; rebuilt by the script)\nOne iNaturalist observation\nCached API responses, one file per species, trimmed to the fields listed below\n\n\ndata/raw/inat_species_list.json\nRaw\nNo\nOne species\nCached species-count response from iNaturalist\n\n\ndata/AVONET Supplementary dataset 1.xlsx\nRaw\nYes\nOne species\nAVONET trait database (Tobias et al. 2022), downloaded from figshare\n\n\ndata/world_clim/wc2.1_5m_tavg/*.tif\nRaw\nNo (download from WorldClim; redistribution not permitted)\nOne grid cell (5 arc-minutes)\nWorldClim 2.1 monthly average temperature, 1970–2000\n\n\ndata/raw/access_log.csv\nRaw\nNo\nOne API pull\nDate, source and record count of each download\n\n\ndata/crosswalk.csv\nReference (hand-made)\nYes\nOne candidate name match\niNaturalist-to-AVONET name fixes\n\n\ndata/processed/observations_clean.csv\nPrepared\nNo (contains records that can’t be redistributed)\nOne observation (after cleaning and thinning)\nAll cleaned observations; input to the climate step\n\n\ndata/processed/observations_public.csv\nPrepared\nYes\nOne observation\nShareable subset of observations_clean.csv (CC0, CC-BY, CC-BY-NC); same columns\n\n\ndata/processed/excluded_obs_ids.csv\nGenerated\nYes\nOne observation\nobs_id, taxon_id and license_code of records that cannot be redistributed\n\n\ndata/processed/species_matched.csv\nPrepared\nYes\nOne iNaturalist species\nSpecies joined to an AVONET name\n\n\ndata/processed/species_unmatched.csv\nGenerated\nYes\nOne iNaturalist species\nSpecies with no AVONET match (to review)\n\n\ndata/processed/cleaning_log.csv\nGenerated\nYes\nOne cleaning step\nRows removed at each step\n\n\ndata/processed/observations_climate.csv\nPrepared\nNo (contains records that can’t be redistributed, and WorldClim values)\nOne observation\nobservations_clean.csv plus the WorldClim temperature at each point (scripts/build_climate.py)\n\n\ndata/processed/species_climate.csv\nPrepared\nYes\nOne species\nBreeding-season temperature summary per species (scripts/build_climate.py)\n\n\ndata/processed/species_analysis.csv\nPrepared\nYes\nOne species\nFinal analysis table: climate summary joined to AVONET traits (scripts/build_final.py)\n\n\n\nCoverage: research-grade iNaturalist bird observations in the United States (place ID 1) and Canada (place ID 6712), observed in June or July of any year, up to 3,000 per species (oldest first by iNaturalist ID).\nCredentials: none. iNaturalist read access needs no API key, and no environment variables are used.\n\n\n\n\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits / values\nDescription\nSource\n\n\n\n\nobs_id\ninteger\n\niNaturalist observation ID; look up at inaturalist.org/observations/&lt;obs_id&gt;\niNaturalist\n\n\nobs_taxon_id\ninteger\n\nTaxon ID the observation was identified to (may be a subspecies)\niNaturalist\n\n\nobs_taxon_name\nstring\n\nScientific name the observation was identified to (may include a subspecies)\niNaturalist\n\n\ncommon_name\nstring\n\nEnglish name of obs_taxon_name; may be blank for subspecies\niNaturalist\n\n\nobserved_on\ndate\nYYYY-MM-DD\nDate the bird was observed; may be blank if the observer gave no valid date\niNaturalist\n\n\nlatitude\nfloat\ndecimal degrees (WGS84)\nObservation latitude\niNaturalist\n\n\nlongitude\nfloat\ndecimal degrees (WGS84)\nObservation longitude\niNaturalist\n\n\npositional_accuracy_m\nfloat\nmeters\nObserver-reported location uncertainty; at most 10,000 after cleaning; blank when not reported\niNaturalist\n\n\nobscured\nboolean\n\nWhether iNaturalist randomized the location; always False after cleaning\niNaturalist\n\n\ngeoprivacy\nstring\nblank or open\nObserver’s location-privacy setting; obscured and private records are removed\niNaturalist\n\n\ntaxon_geoprivacy\nstring\nblank or open\nLocation privacy applied because the species is sensitive\niNaturalist\n\n\nlicense_code\nstring\ne.g. cc0, cc-by, cc-by-nc; blank = all rights reserved\nObserver’s license for the record; cc0, cc-by and cc-by-nc records are published in observations_public.csv\niNaturalist\n\n\ntaxon_id\ninteger\n\nSpecies-level iNaturalist taxon ID (subspecies grouped under their species)\nDerived\n\n\nscientific_name\nstring\nGenus species\nSpecies-level iNaturalist name\nDerived\n\n\navonet_name\nstring\nGenus species\nMatching AVONET (eBird taxonomy) species name; use this as the species key when joining traits, because several recently split iNaturalist species share one AVONET name\nDerived (clean.harmonize_names)\n\n\n\nObserver IDs are used only to detect duplicates and are removed before this file is saved.\n\n\n\n\n\n\n\n\n\n\n\nColumn\nType\nDescription\n\n\n\n\ntaxon_id\ninteger\niNaturalist species taxon ID\n\n\nscientific_name\nstring\niNaturalist species name\n\n\ncommon_name\nstring\niNaturalist English name\n\n\ninat_count\ninteger\nResearch-grade June–July observations in the US and Canada at the time of the pull (before cleaning)\n\n\navonet_name\nstring\nMatched AVONET name (matched file only)\n\n\nmatch_method\nstring\nexact (same name after normalizing) or crosswalk (from data/crosswalk.csv) (matched file only)\n\n\n\n\n\n\n\n\n\nColumn\nType\nDescription\n\n\n\n\nstep\nstring\nCleaning step, in the order applied\n\n\nrows_before\ninteger\nObservations entering the step\n\n\nrows_after\ninteger\nObservations remaining\n\n\nrows_dropped\ninteger\nObservations removed\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nColumn\nType\nDescription\n\n\n\n\ninat_name\nstring\niNaturalist species name\n\n\navonet_name\nstring\nCandidate AVONET name; a species may have several rows, and the first one present in AVONET is used\n\n\nnote\nstring\nReason: genus change, split (lumped in AVONET), etc.\n\n\n\n\n\n\nNot saved by this script; joined to observations by avonet_name in the analysis.\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits / values\nDescription\n\n\n\n\navonet_name\nstring\nGenus species\nSpecies name, eBird taxonomy\n\n\nfamily\nstring\n\nBird family\n\n\nmass_g\nfloat\ngrams\nBody mass\n\n\nbill_length_mm\nfloat\nmillimeters\nBill length, culmen (tip to base of skull)\n\n\nwing_length_mm\nfloat\nmillimeters\nWing length\n\n\ntarsus_length_mm\nfloat\nmillimeters\nTarsus (lower leg) length\n\n\nmigration\ninteger\n1 = sedentary, 2 = partial migrant, 3 = migratory\nMigratory behavior\n\n\nhabitat\nstring\n\nPrimary habitat\n\n\ntrophic_niche\nstring\n\nPrimary diet category\n\n\n\n\n\n\nTo keep the cache small, each raw iNaturalist record is trimmed (by acquire.slim_record) to: id, taxon.id, taxon.name, taxon.preferred_common_name, location, observed_on, positional_accuracy, obscured, geoprivacy, taxon_geoprivacy, license_code and user.id. Photos, sounds, identification history, comments and the taxon’s ancestry are not stored.\n\n\n\nClimate comes from WorldClim 2.1 monthly average temperature (tavg) at 5 arc-minute resolution (about 9 km), averaged over 1970–2000. These are long-term climate normals: they describe the typical climate at each location, not the weather on the day of the observation. June observations are matched to the June layer and July observations to the July layer.\n\n\nAll columns of observations_clean.csv, plus:\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits / values\nDescription\n\n\n\n\nclimate_month\ninteger\n6 or 7\nMonth of the observation, used to choose the WorldClim layer\n\n\ntavg_c\nfloat\n°C\nWorldClim average temperature for that month at the observation’s location; blank where the point falls outside the raster’s land cells (for example, just offshore)\n\n\nclimate_source\nstring\n\nDescription of the climate layer used\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits\nDescription\n\n\n\n\ntaxon_id, scientific_name, avonet_name\n\n\nSpecies identifiers (see above)\n\n\nn_climate_observations\ninteger\n\nObservations with a valid temperature value\n\n\nbreeding_tavg_c\nfloat\n°C\nMedian June–July temperature across the species’ observations (the main climate variable)\n\n\ntavg_mean_c\nfloat\n°C\nMean temperature across observations\n\n\ntavg_iqr_c\nfloat\n°C\nInterquartile range of temperature (spread of climates the species occupies)\n\n\ntavg_min_c, tavg_max_c\nfloat\n°C\nColdest and warmest observation temperature\n\n\n\nSpecies with fewer than 20 observations with valid temperatures are excluded.\n\n\n\nOne row per species: all columns of species_climate.csv, plus common_name and match_method (from species_matched.csv) and the AVONET trait columns listed above (family, mass_g, bill_length_mm, wing_length_mm, tarsus_length_mm, migration, habitat, trophic_niche)."
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#file-overview",
+    "href": "data/DATA_DICTIONARY.html#file-overview",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "File\nLevel\nIn repo?\nUnit of observation\nDescription\n\n\n\n\ndata/raw/inat/&lt;taxon_id&gt;.json\nRaw\nNo (too large; rebuilt by the script)\nOne iNaturalist observation\nCached API responses, one file per species, trimmed to the fields listed below\n\n\ndata/raw/inat_species_list.json\nRaw\nNo\nOne species\nCached species-count response from iNaturalist\n\n\ndata/AVONET Supplementary dataset 1.xlsx\nRaw\nYes\nOne species\nAVONET trait database (Tobias et al. 2022), downloaded from figshare\n\n\ndata/world_clim/wc2.1_5m_tavg/*.tif\nRaw\nNo (download from WorldClim; redistribution not permitted)\nOne grid cell (5 arc-minutes)\nWorldClim 2.1 monthly average temperature, 1970–2000\n\n\ndata/raw/access_log.csv\nRaw\nNo\nOne API pull\nDate, source and record count of each download\n\n\ndata/crosswalk.csv\nReference (hand-made)\nYes\nOne candidate name match\niNaturalist-to-AVONET name fixes\n\n\ndata/processed/observations_clean.csv\nPrepared\nNo (contains records that can’t be redistributed)\nOne observation (after cleaning and thinning)\nAll cleaned observations; input to the climate step\n\n\ndata/processed/observations_public.csv\nPrepared\nYes\nOne observation\nShareable subset of observations_clean.csv (CC0, CC-BY, CC-BY-NC); same columns\n\n\ndata/processed/excluded_obs_ids.csv\nGenerated\nYes\nOne observation\nobs_id, taxon_id and license_code of records that cannot be redistributed\n\n\ndata/processed/species_matched.csv\nPrepared\nYes\nOne iNaturalist species\nSpecies joined to an AVONET name\n\n\ndata/processed/species_unmatched.csv\nGenerated\nYes\nOne iNaturalist species\nSpecies with no AVONET match (to review)\n\n\ndata/processed/cleaning_log.csv\nGenerated\nYes\nOne cleaning step\nRows removed at each step\n\n\ndata/processed/observations_climate.csv\nPrepared\nNo (contains records that can’t be redistributed, and WorldClim values)\nOne observation\nobservations_clean.csv plus the WorldClim temperature at each point (scripts/build_climate.py)\n\n\ndata/processed/species_climate.csv\nPrepared\nYes\nOne species\nBreeding-season temperature summary per species (scripts/build_climate.py)\n\n\ndata/processed/species_analysis.csv\nPrepared\nYes\nOne species\nFinal analysis table: climate summary joined to AVONET traits (scripts/build_final.py)\n\n\n\nCoverage: research-grade iNaturalist bird observations in the United States (place ID 1) and Canada (place ID 6712), observed in June or July of any year, up to 3,000 per species (oldest first by iNaturalist ID).\nCredentials: none. iNaturalist read access needs no API key, and no environment variables are used."
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#observations_clean.csv-and-observations_public.csv",
+    "href": "data/DATA_DICTIONARY.html#observations_clean.csv-and-observations_public.csv",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Column\nType\nUnits / values\nDescription\nSource\n\n\n\n\nobs_id\ninteger\n\niNaturalist observation ID; look up at inaturalist.org/observations/&lt;obs_id&gt;\niNaturalist\n\n\nobs_taxon_id\ninteger\n\nTaxon ID the observation was identified to (may be a subspecies)\niNaturalist\n\n\nobs_taxon_name\nstring\n\nScientific name the observation was identified to (may include a subspecies)\niNaturalist\n\n\ncommon_name\nstring\n\nEnglish name of obs_taxon_name; may be blank for subspecies\niNaturalist\n\n\nobserved_on\ndate\nYYYY-MM-DD\nDate the bird was observed; may be blank if the observer gave no valid date\niNaturalist\n\n\nlatitude\nfloat\ndecimal degrees (WGS84)\nObservation latitude\niNaturalist\n\n\nlongitude\nfloat\ndecimal degrees (WGS84)\nObservation longitude\niNaturalist\n\n\npositional_accuracy_m\nfloat\nmeters\nObserver-reported location uncertainty; at most 10,000 after cleaning; blank when not reported\niNaturalist\n\n\nobscured\nboolean\n\nWhether iNaturalist randomized the location; always False after cleaning\niNaturalist\n\n\ngeoprivacy\nstring\nblank or open\nObserver’s location-privacy setting; obscured and private records are removed\niNaturalist\n\n\ntaxon_geoprivacy\nstring\nblank or open\nLocation privacy applied because the species is sensitive\niNaturalist\n\n\nlicense_code\nstring\ne.g. cc0, cc-by, cc-by-nc; blank = all rights reserved\nObserver’s license for the record; cc0, cc-by and cc-by-nc records are published in observations_public.csv\niNaturalist\n\n\ntaxon_id\ninteger\n\nSpecies-level iNaturalist taxon ID (subspecies grouped under their species)\nDerived\n\n\nscientific_name\nstring\nGenus species\nSpecies-level iNaturalist name\nDerived\n\n\navonet_name\nstring\nGenus species\nMatching AVONET (eBird taxonomy) species name; use this as the species key when joining traits, because several recently split iNaturalist species share one AVONET name\nDerived (clean.harmonize_names)\n\n\n\nObserver IDs are used only to detect duplicates and are removed before this file is saved."
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#species_matched.csv-and-species_unmatched.csv",
+    "href": "data/DATA_DICTIONARY.html#species_matched.csv-and-species_unmatched.csv",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Column\nType\nDescription\n\n\n\n\ntaxon_id\ninteger\niNaturalist species taxon ID\n\n\nscientific_name\nstring\niNaturalist species name\n\n\ncommon_name\nstring\niNaturalist English name\n\n\ninat_count\ninteger\nResearch-grade June–July observations in the US and Canada at the time of the pull (before cleaning)\n\n\navonet_name\nstring\nMatched AVONET name (matched file only)\n\n\nmatch_method\nstring\nexact (same name after normalizing) or crosswalk (from data/crosswalk.csv) (matched file only)"
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#cleaning_log.csv",
+    "href": "data/DATA_DICTIONARY.html#cleaning_log.csv",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Column\nType\nDescription\n\n\n\n\nstep\nstring\nCleaning step, in the order applied\n\n\nrows_before\ninteger\nObservations entering the step\n\n\nrows_after\ninteger\nObservations remaining\n\n\nrows_dropped\ninteger\nObservations removed"
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#crosswalk.csv",
+    "href": "data/DATA_DICTIONARY.html#crosswalk.csv",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Column\nType\nDescription\n\n\n\n\ninat_name\nstring\niNaturalist species name\n\n\navonet_name\nstring\nCandidate AVONET name; a species may have several rows, and the first one present in AVONET is used\n\n\nnote\nstring\nReason: genus change, split (lumped in AVONET), etc."
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#avonet-traits-loaded-by-acquire.load_avonet",
+    "href": "data/DATA_DICTIONARY.html#avonet-traits-loaded-by-acquire.load_avonet",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Not saved by this script; joined to observations by avonet_name in the analysis.\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits / values\nDescription\n\n\n\n\navonet_name\nstring\nGenus species\nSpecies name, eBird taxonomy\n\n\nfamily\nstring\n\nBird family\n\n\nmass_g\nfloat\ngrams\nBody mass\n\n\nbill_length_mm\nfloat\nmillimeters\nBill length, culmen (tip to base of skull)\n\n\nwing_length_mm\nfloat\nmillimeters\nWing length\n\n\ntarsus_length_mm\nfloat\nmillimeters\nTarsus (lower leg) length\n\n\nmigration\ninteger\n1 = sedentary, 2 = partial migrant, 3 = migratory\nMigratory behavior\n\n\nhabitat\nstring\n\nPrimary habitat\n\n\ntrophic_niche\nstring\n\nPrimary diet category"
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#fields-kept-in-the-raw-cache",
+    "href": "data/DATA_DICTIONARY.html#fields-kept-in-the-raw-cache",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "To keep the cache small, each raw iNaturalist record is trimmed (by acquire.slim_record) to: id, taxon.id, taxon.name, taxon.preferred_common_name, location, observed_on, positional_accuracy, obscured, geoprivacy, taxon_geoprivacy, license_code and user.id. Photos, sounds, identification history, comments and the taxon’s ancestry are not stored."
+  },
+  {
+    "objectID": "data/DATA_DICTIONARY.html#climate-variables",
+    "href": "data/DATA_DICTIONARY.html#climate-variables",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Climate comes from WorldClim 2.1 monthly average temperature (tavg) at 5 arc-minute resolution (about 9 km), averaged over 1970–2000. These are long-term climate normals: they describe the typical climate at each location, not the weather on the day of the observation. June observations are matched to the June layer and July observations to the July layer.\n\n\nAll columns of observations_clean.csv, plus:\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits / values\nDescription\n\n\n\n\nclimate_month\ninteger\n6 or 7\nMonth of the observation, used to choose the WorldClim layer\n\n\ntavg_c\nfloat\n°C\nWorldClim average temperature for that month at the observation’s location; blank where the point falls outside the raster’s land cells (for example, just offshore)\n\n\nclimate_source\nstring\n\nDescription of the climate layer used\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nColumn\nType\nUnits\nDescription\n\n\n\n\ntaxon_id, scientific_name, avonet_name\n\n\nSpecies identifiers (see above)\n\n\nn_climate_observations\ninteger\n\nObservations with a valid temperature value\n\n\nbreeding_tavg_c\nfloat\n°C\nMedian June–July temperature across the species’ observations (the main climate variable)\n\n\ntavg_mean_c\nfloat\n°C\nMean temperature across observations\n\n\ntavg_iqr_c\nfloat\n°C\nInterquartile range of temperature (spread of climates the species occupies)\n\n\ntavg_min_c, tavg_max_c\nfloat\n°C\nColdest and warmest observation temperature\n\n\n\nSpecies with fewer than 20 observations with valid temperatures are excluded.\n\n\n\nOne row per species: all columns of species_climate.csv, plus common_name and match_method (from species_matched.csv) and the AVONET trait columns listed above (family, mass_g, bill_length_mm, wing_length_mm, tarsus_length_mm, migration, habitat, trophic_niche)."
+  },
+  {
+    "objectID": "reference/acquire.fetch_inat_observations.html",
+    "href": "reference/acquire.fetch_inat_observations.html",
+    "title": "acquire.fetch_inat_observations",
+    "section": "",
+    "text": "acquire.fetch_inat_observations(\n    taxon_id,\n    place_ids=tuple(PLACE_IDS.values()),\n    months=BREEDING_MONTHS,\n    max_obs=3000,\n    cache_dir='data/raw/inat',\n    pause=1.0,\n)\nDownload research-grade observations of one species from iNaturalist.\nResults are trimmed with slim_record and cached as &lt;cache_dir&gt;/&lt;taxon_id&gt;.json; if that file exists, it is read instead of calling the API.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ntaxon_id\nint\niNaturalist taxon ID of the species (see fetch_species_list).\nrequired\n\n\nplace_ids\ntuple of int\niNaturalist place IDs to search (United States and Canada).\n(1, 6712)\n\n\nmonths\ntuple of int\nMonths to include (breeding season by default).\n(6, 7)\n\n\nmax_obs\nint\nMaximum observations to download. Records are returned oldest first (by iNaturalist ID), so a low cap over-represents early years.\n3000\n\n\ncache_dir\nstr or Path\nFolder for cached JSON files. The access log is written to its parent folder.\n\"data/raw/inat\"\n\n\npause\nfloat\nSeconds to wait before each request (each request returns up to 200 records).\n1.0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\nlist of dict\nTrimmed observation records. Pass them to parse_observations.\n\n\n\n\n\n\nPages with id_above rather than page numbers, because iNaturalist caps page-number paging at 10,000 results. The cache is not keyed by max_obs or months: delete a species’ file to re-download it with new settings.\n\n\n\n&gt;&gt;&gt; from birdclim import acquire\n&gt;&gt;&gt; records = acquire.fetch_inat_observations(12345, max_obs=200)\n&gt;&gt;&gt; len(records)"
+  },
+  {
+    "objectID": "reference/acquire.fetch_inat_observations.html#parameters",
+    "href": "reference/acquire.fetch_inat_observations.html#parameters",
+    "title": "acquire.fetch_inat_observations",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ntaxon_id\nint\niNaturalist taxon ID of the species (see fetch_species_list).\nrequired\n\n\nplace_ids\ntuple of int\niNaturalist place IDs to search (United States and Canada).\n(1, 6712)\n\n\nmonths\ntuple of int\nMonths to include (breeding season by default).\n(6, 7)\n\n\nmax_obs\nint\nMaximum observations to download. Records are returned oldest first (by iNaturalist ID), so a low cap over-represents early years.\n3000\n\n\ncache_dir\nstr or Path\nFolder for cached JSON files. The access log is written to its parent folder.\n\"data/raw/inat\"\n\n\npause\nfloat\nSeconds to wait before each request (each request returns up to 200 records).\n1.0"
+  },
+  {
+    "objectID": "reference/acquire.fetch_inat_observations.html#returns",
+    "href": "reference/acquire.fetch_inat_observations.html#returns",
+    "title": "acquire.fetch_inat_observations",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\nlist of dict\nTrimmed observation records. Pass them to parse_observations."
+  },
+  {
+    "objectID": "reference/acquire.fetch_inat_observations.html#notes",
+    "href": "reference/acquire.fetch_inat_observations.html#notes",
+    "title": "acquire.fetch_inat_observations",
+    "section": "",
+    "text": "Pages with id_above rather than page numbers, because iNaturalist caps page-number paging at 10,000 results. The cache is not keyed by max_obs or months: delete a species’ file to re-download it with new settings."
+  },
+  {
+    "objectID": "reference/acquire.fetch_inat_observations.html#examples",
+    "href": "reference/acquire.fetch_inat_observations.html#examples",
+    "title": "acquire.fetch_inat_observations",
+    "section": "",
+    "text": "&gt;&gt;&gt; from birdclim import acquire\n&gt;&gt;&gt; records = acquire.fetch_inat_observations(12345, max_obs=200)\n&gt;&gt;&gt; len(records)"
+  },
+  {
+    "objectID": "reference/acquire.load_avonet.html",
+    "href": "reference/acquire.load_avonet.html",
+    "title": "acquire.load_avonet",
+    "section": "",
+    "text": "acquire.load_avonet(path, sheet='AVONET2_eBird')\nLoad AVONET species-average traits with tidy column names.\nDownload “AVONET Supplementary dataset 1.xlsx” from the AVONET figshare page (Tobias et al. 2022) and pass its path here.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\npath\nstr or Path\nPath to the AVONET Excel file.\nrequired\n\n\nsheet\nstr\nSheet to read. The eBird-taxonomy sheet is the default because its names are closest to iNaturalist’s.\n\"AVONET2_eBird\"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nOne row per species with avonet_name, family, mass_g (grams), bill_length_mm, wing_length_mm, tarsus_length_mm (millimeters), migration (1 = sedentary, 2 = partial migrant, 3 = migratory), habitat and trophic_niche. Columns missing from the sheet are skipped.\n\n\n\n\n\n\n&gt;&gt;&gt; avonet = acquire.load_avonet(\"data/raw/AVONET Supplementary dataset 1.xlsx\")\n&gt;&gt;&gt; avonet[[\"avonet_name\", \"mass_g\"]].head()"
+  },
+  {
+    "objectID": "reference/acquire.load_avonet.html#parameters",
+    "href": "reference/acquire.load_avonet.html#parameters",
+    "title": "acquire.load_avonet",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\npath\nstr or Path\nPath to the AVONET Excel file.\nrequired\n\n\nsheet\nstr\nSheet to read. The eBird-taxonomy sheet is the default because its names are closest to iNaturalist’s.\n\"AVONET2_eBird\""
+  },
+  {
+    "objectID": "reference/acquire.load_avonet.html#returns",
+    "href": "reference/acquire.load_avonet.html#returns",
+    "title": "acquire.load_avonet",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nOne row per species with avonet_name, family, mass_g (grams), bill_length_mm, wing_length_mm, tarsus_length_mm (millimeters), migration (1 = sedentary, 2 = partial migrant, 3 = migratory), habitat and trophic_niche. Columns missing from the sheet are skipped."
+  },
+  {
+    "objectID": "reference/acquire.load_avonet.html#examples",
+    "href": "reference/acquire.load_avonet.html#examples",
+    "title": "acquire.load_avonet",
+    "section": "",
+    "text": "&gt;&gt;&gt; avonet = acquire.load_avonet(\"data/raw/AVONET Supplementary dataset 1.xlsx\")\n&gt;&gt;&gt; avonet[[\"avonet_name\", \"mass_g\"]].head()"
+  },
+  {
+    "objectID": "reference/acquire.slim_record.html",
+    "href": "reference/acquire.slim_record.html",
+    "title": "acquire.slim_record",
+    "section": "",
+    "text": "acquire.slim_record(r)\nKeep only the fields this project uses from one raw iNaturalist record.\nRaw API records include photos, identification history and the full taxon tree, which made the cache many gigabytes. This trims each record before it is cached.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nr\ndict\nOne observation as returned by the iNaturalist /observations endpoint.\nrequired\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\ndict\nThe record with only id, taxon (id, name, common name), location, observed_on, positional_accuracy, obscured, geoprivacy, taxon_geoprivacy, license_code and user (id only)."
+  },
+  {
+    "objectID": "reference/acquire.slim_record.html#parameters",
+    "href": "reference/acquire.slim_record.html#parameters",
+    "title": "acquire.slim_record",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\nr\ndict\nOne observation as returned by the iNaturalist /observations endpoint.\nrequired"
+  },
+  {
+    "objectID": "reference/acquire.slim_record.html#returns",
+    "href": "reference/acquire.slim_record.html#returns",
+    "title": "acquire.slim_record",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\ndict\nThe record with only id, taxon (id, name, common name), location, observed_on, positional_accuracy, obscured, geoprivacy, taxon_geoprivacy, license_code and user (id only)."
+  },
+  {
+    "objectID": "reference/clean.filter_quality.html",
+    "href": "reference/clean.filter_quality.html",
+    "title": "clean.filter_quality",
+    "section": "",
+    "text": "clean.filter_quality(df, max_accuracy_m=10000, keep_missing_accuracy=True)\nKeep observations whose locations are precise enough to link to climate data.\nDrops records with missing coordinates, obscured or private locations (iNaturalist randomizes these by roughly 20 km), and records whose positional accuracy is worse than max_accuracy_m.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with latitude, longitude, obscured, geoprivacy and positional_accuracy_m columns (as from acquire.parse_observations).\nrequired\n\n\nmax_accuracy_m\nfloat\nLargest allowed location uncertainty, in meters.\n10000\n\n\nkeep_missing_accuracy\nbool\nWhether to keep observations with no reported accuracy. Many iNaturalist records lack one, so dropping them loses a lot of data.\nTrue\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe rows that pass, with a fresh index.\n\n\n\n\n\n\n&gt;&gt;&gt; good = clean.filter_quality(obs, max_accuracy_m=5000)"
+  },
+  {
+    "objectID": "reference/clean.filter_quality.html#parameters",
+    "href": "reference/clean.filter_quality.html#parameters",
+    "title": "clean.filter_quality",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with latitude, longitude, obscured, geoprivacy and positional_accuracy_m columns (as from acquire.parse_observations).\nrequired\n\n\nmax_accuracy_m\nfloat\nLargest allowed location uncertainty, in meters.\n10000\n\n\nkeep_missing_accuracy\nbool\nWhether to keep observations with no reported accuracy. Many iNaturalist records lack one, so dropping them loses a lot of data.\nTrue"
+  },
+  {
+    "objectID": "reference/clean.filter_quality.html#returns",
+    "href": "reference/clean.filter_quality.html#returns",
+    "title": "clean.filter_quality",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nThe rows that pass, with a fresh index."
+  },
+  {
+    "objectID": "reference/clean.filter_quality.html#examples",
+    "href": "reference/clean.filter_quality.html#examples",
+    "title": "clean.filter_quality",
+    "section": "",
+    "text": "&gt;&gt;&gt; good = clean.filter_quality(obs, max_accuracy_m=5000)"
+  },
+  {
+    "objectID": "reference/clean.normalize_name.html",
+    "href": "reference/clean.normalize_name.html",
+    "title": "clean.normalize_name",
+    "section": "",
+    "text": "clean.normalize_name(name)\nStandardize a scientific name to “Genus species”.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nname\nstr or None\nA scientific name, possibly with a subspecies, extra spaces, underscores or inconsistent capitalization.\nrequired\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\nstr or None\n“Genus species”, or None if the input is missing or has fewer than two words.\n\n\n\n\n\n\n&gt;&gt;&gt; clean.normalize_name(\"turdus  Migratorius propinquus\")\n'Turdus migratorius'"
+  },
+  {
+    "objectID": "reference/clean.normalize_name.html#parameters",
+    "href": "reference/clean.normalize_name.html#parameters",
+    "title": "clean.normalize_name",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\nname\nstr or None\nA scientific name, possibly with a subspecies, extra spaces, underscores or inconsistent capitalization.\nrequired"
+  },
+  {
+    "objectID": "reference/clean.normalize_name.html#returns",
+    "href": "reference/clean.normalize_name.html#returns",
+    "title": "clean.normalize_name",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\nstr or None\n“Genus species”, or None if the input is missing or has fewer than two words."
+  },
+  {
+    "objectID": "reference/clean.normalize_name.html#examples",
+    "href": "reference/clean.normalize_name.html#examples",
+    "title": "clean.normalize_name",
+    "section": "",
+    "text": "&gt;&gt;&gt; clean.normalize_name(\"turdus  Migratorius propinquus\")\n'Turdus migratorius'"
+  },
+  {
+    "objectID": "reference/clean.report_step.html",
+    "href": "reference/clean.report_step.html",
+    "title": "clean.report_step",
+    "section": "",
+    "text": "clean.report_step(log, step, before, after)\nRecord how many rows a cleaning step removed.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nlog\nlist\nList to append to (modified in place). Turn it into a table with pandas.DataFrame(log).\nrequired\n\n\nstep\nstr\nName of the cleaning step.\nrequired\n\n\nbefore\npandas.DataFrame\nData before and after the step.\nrequired\n\n\nafter\npandas.DataFrame\nData before and after the step.\nrequired\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\nNone\nAppends a dict with step, rows_before, rows_after and rows_dropped.\n\n\n\n\n\n\n&gt;&gt;&gt; log = []\n&gt;&gt;&gt; cleaned = clean.filter_quality(obs)\n&gt;&gt;&gt; clean.report_step(log, \"location quality\", obs, cleaned)\n&gt;&gt;&gt; pd.DataFrame(log)"
+  },
+  {
+    "objectID": "reference/clean.report_step.html#parameters",
+    "href": "reference/clean.report_step.html#parameters",
+    "title": "clean.report_step",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\nlog\nlist\nList to append to (modified in place). Turn it into a table with pandas.DataFrame(log).\nrequired\n\n\nstep\nstr\nName of the cleaning step.\nrequired\n\n\nbefore\npandas.DataFrame\nData before and after the step.\nrequired\n\n\nafter\npandas.DataFrame\nData before and after the step.\nrequired"
+  },
+  {
+    "objectID": "reference/clean.report_step.html#returns",
+    "href": "reference/clean.report_step.html#returns",
+    "title": "clean.report_step",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\nNone\nAppends a dict with step, rows_before, rows_after and rows_dropped."
+  },
+  {
+    "objectID": "reference/clean.report_step.html#examples",
+    "href": "reference/clean.report_step.html#examples",
+    "title": "clean.report_step",
+    "section": "",
+    "text": "&gt;&gt;&gt; log = []\n&gt;&gt;&gt; cleaned = clean.filter_quality(obs)\n&gt;&gt;&gt; clean.report_step(log, \"location quality\", obs, cleaned)\n&gt;&gt;&gt; pd.DataFrame(log)"
+  },
+  {
+    "objectID": "reference/clean.thin_spatial.html",
+    "href": "reference/clean.thin_spatial.html",
+    "title": "clean.thin_spatial",
+    "section": "",
+    "text": "clean.thin_spatial(df, cell_deg=0.5, seed=386)\nKeep one randomly chosen observation per species per grid cell.\niNaturalist sightings cluster around cities and parks. Thinning makes each place count once, so a species’ climate summary reflects its range rather than where birders live.\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with taxon_id, obs_id, latitude and longitude.\nrequired\n\n\ncell_deg\nfloat\nGrid cell size in degrees (0.5 degrees is about 55 km north to south).\n0.5\n\n\nseed\nint\nRandom seed, so the same observations are kept every run.\n386\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nAt most one row per species per cell, sorted by obs_id.\n\n\n\n\n\n\n&gt;&gt;&gt; thinned = clean.thin_spatial(deduped, cell_deg=1.0)"
+  },
+  {
+    "objectID": "reference/clean.thin_spatial.html#parameters",
+    "href": "reference/clean.thin_spatial.html#parameters",
+    "title": "clean.thin_spatial",
+    "section": "",
+    "text": "Name\nType\nDescription\nDefault\n\n\n\n\ndf\npandas.DataFrame\nObservations with taxon_id, obs_id, latitude and longitude.\nrequired\n\n\ncell_deg\nfloat\nGrid cell size in degrees (0.5 degrees is about 55 km north to south).\n0.5\n\n\nseed\nint\nRandom seed, so the same observations are kept every run.\n386"
+  },
+  {
+    "objectID": "reference/clean.thin_spatial.html#returns",
+    "href": "reference/clean.thin_spatial.html#returns",
+    "title": "clean.thin_spatial",
+    "section": "",
+    "text": "Name\nType\nDescription\n\n\n\n\n\npandas.DataFrame\nAt most one row per species per cell, sorted by obs_id."
+  },
+  {
+    "objectID": "reference/clean.thin_spatial.html#examples",
+    "href": "reference/clean.thin_spatial.html#examples",
+    "title": "clean.thin_spatial",
+    "section": "",
+    "text": "&gt;&gt;&gt; thinned = clean.thin_spatial(deduped, cell_deg=1.0)"
+  },
+  {
+    "objectID": "reference/climate.sample_monthly_climate.html",
+    "href": "reference/climate.sample_monthly_climate.html",
+    "title": "climate.sample_monthly_climate",
+    "section": "",
+    "text": "climate.sample_monthly_climate\nclimate.sample_monthly_climate(\n    observations,\n    raster_paths,\n    *,\n    date_column='observed_on',\n    latitude_column='latitude',\n    longitude_column='longitude',\n    output_column='tavg_c',\n)\nAdd the matching month’s WorldClim value to every observation.\nInput coordinates are longitude/latitude in WGS84, as provided by iNaturalist. Points are transformed when a source raster uses another CRS. No-data or outside-raster locations receive NaN."
+  },
+  {
+    "objectID": "reference/index.html",
+    "href": "reference/index.html",
+    "title": "Package reference",
+    "section": "",
+    "text": "Download iNaturalist observations and load AVONET traits.\n\n\n\nacquire.fetch_species_list\nList bird species with research-grade iNaturalist observations in a region and season.\n\n\nacquire.fetch_inat_observations\nDownload research-grade observations of one species from iNaturalist.\n\n\nacquire.parse_observations\nFlatten iNaturalist observation records into a table, one row per observation.\n\n\nacquire.assign_species\nGroup observations under the species that was queried.\n\n\nacquire.load_avonet\nLoad AVONET species-average traits with tidy column names.\n\n\nacquire.slim_record\nKeep only the fields this project uses from one raw iNaturalist record.\n\n\n\n\n\n\nQuality filtering, de-duplication, spatial thinning and taxonomy matching.\n\n\n\nclean.filter_quality\nKeep observations whose locations are precise enough to link to climate data.\n\n\nclean.remove_duplicates\nRemove repeat records of the same bird.\n\n\nclean.thin_spatial\nKeep one randomly chosen observation per species per grid cell.\n\n\nclean.harmonize_names\nMatch iNaturalist species names to AVONET species names.\n\n\nclean.normalize_name\nStandardize a scientific name to “Genus species”.\n\n\nclean.report_step\nRecord how many rows a cleaning step removed.\n\n\n\n\n\n\nPrepare data for publishing.\n\n\n\nclean.drop_private_columns\nRemove observer identifiers before saving or sharing data.\n\n\nclean.shareable_subset\nKeep observations whose license allows redistribution.\n\n\n\n\n\n\nSample WorldClim rasters at observation locations and summarize climate by species.\n\n\n\nclimate.find_monthly_rasters\nFind WorldClim monthly GeoTIFFs and return them by month number.\n\n\nclimate.sample_monthly_climate\nAdd the matching month’s WorldClim value to every observation.\n\n\nclimate.summarize_species_climate\nSummarize observation-level climate into one row per bird species.\n\n\n\n\n\n\nJoin climate summaries to AVONET traits.\n\n\n\nsummarize.build_analysis_table\nJoin climate summaries, species metadata, and AVONET traits."
+  },
+  {
+    "objectID": "reference/index.html#data-acquisition",
+    "href": "reference/index.html#data-acquisition",
+    "title": "Package reference",
+    "section": "",
+    "text": "Download iNaturalist observations and load AVONET traits.\n\n\n\nacquire.fetch_species_list\nList bird species with research-grade iNaturalist observations in a region and season.\n\n\nacquire.fetch_inat_observations\nDownload research-grade observations of one species from iNaturalist.\n\n\nacquire.parse_observations\nFlatten iNaturalist observation records into a table, one row per observation.\n\n\nacquire.assign_species\nGroup observations under the species that was queried.\n\n\nacquire.load_avonet\nLoad AVONET species-average traits with tidy column names.\n\n\nacquire.slim_record\nKeep only the fields this project uses from one raw iNaturalist record."
+  },
+  {
+    "objectID": "reference/index.html#cleaning",
+    "href": "reference/index.html#cleaning",
+    "title": "Package reference",
+    "section": "",
+    "text": "Quality filtering, de-duplication, spatial thinning and taxonomy matching.\n\n\n\nclean.filter_quality\nKeep observations whose locations are precise enough to link to climate data.\n\n\nclean.remove_duplicates\nRemove repeat records of the same bird.\n\n\nclean.thin_spatial\nKeep one randomly chosen observation per species per grid cell.\n\n\nclean.harmonize_names\nMatch iNaturalist species names to AVONET species names.\n\n\nclean.normalize_name\nStandardize a scientific name to “Genus species”.\n\n\nclean.report_step\nRecord how many rows a cleaning step removed."
+  },
+  {
+    "objectID": "reference/index.html#privacy-and-sharing",
+    "href": "reference/index.html#privacy-and-sharing",
+    "title": "Package reference",
+    "section": "",
+    "text": "Prepare data for publishing.\n\n\n\nclean.drop_private_columns\nRemove observer identifiers before saving or sharing data.\n\n\nclean.shareable_subset\nKeep observations whose license allows redistribution."
+  },
+  {
+    "objectID": "reference/index.html#climate",
+    "href": "reference/index.html#climate",
+    "title": "Package reference",
+    "section": "",
+    "text": "Sample WorldClim rasters at observation locations and summarize climate by species.\n\n\n\nclimate.find_monthly_rasters\nFind WorldClim monthly GeoTIFFs and return them by month number.\n\n\nclimate.sample_monthly_climate\nAdd the matching month’s WorldClim value to every observation.\n\n\nclimate.summarize_species_climate\nSummarize observation-level climate into one row per bird species."
+  },
+  {
+    "objectID": "reference/index.html#analysis-table",
+    "href": "reference/index.html#analysis-table",
+    "title": "Package reference",
+    "section": "",
+    "text": "Join climate summaries to AVONET traits.\n\n\n\nsummarize.build_analysis_table\nJoin climate summaries, species metadata, and AVONET traits."
+  }
+]

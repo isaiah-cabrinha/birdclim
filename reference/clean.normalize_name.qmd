@@ -1,0 +1,26 @@
+# clean.normalize_name { #birdclim.clean.normalize_name }
+
+```python
+clean.normalize_name(name)
+```
+
+Standardize a scientific name to "Genus species".
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type        | Description                                                                                              | Default    |
+|--------|-------------|----------------------------------------------------------------------------------------------------------|------------|
+| name   | str or None | A scientific name, possibly with a subspecies, extra spaces, underscores or inconsistent capitalization. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type        | Description                                                                   |
+|--------|-------------|-------------------------------------------------------------------------------|
+|        | str or None | "Genus species", or None if the input is missing or has fewer than two words. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> clean.normalize_name("turdus  Migratorius propinquus")
+'Turdus migratorius'
+```

@@ -1,0 +1,13 @@
+# climate.summarize_species_climate { #birdclim.climate.summarize_species_climate }
+
+```python
+climate.summarize_species_climate(
+    observations_with_climate,
+    *,
+    group_columns=('taxon_id', 'scientific_name', 'avonet_name'),
+    temperature_column='tavg_c',
+    min_observations=20,
+)
+```
+
+Summarize observation-level climate into one row per bird species.

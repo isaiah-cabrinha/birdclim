@@ -1,0 +1,31 @@
+# acquire.parse_observations { #birdclim.acquire.parse_observations }
+
+```python
+acquire.parse_observations(records)
+```
+
+Flatten iNaturalist observation records into a table, one row per observation.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name    | Type         | Description                                                  | Default    |
+|---------|--------------|--------------------------------------------------------------|------------|
+| records | list of dict | Records from `fetch_inat_observations` (or raw API records). | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                                                                                                                                                                                                                                                                 |
+|--------|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | pandas.DataFrame | Columns ``obs_id``, ``taxon_id``, ``scientific_name``, ``common_name``, ``observed_on`` (datetime; invalid dates become NaT), ``latitude``, ``longitude``, ``positional_accuracy_m``, ``obscured``, ``geoprivacy``, ``taxon_geoprivacy``, ``license_code`` and ``user_id``. |
+
+## Notes {.doc-section .doc-section-notes}
+
+``user_id`` is kept only so `clean.remove_duplicates` can find repeat
+records; remove it with `clean.drop_private_columns` before saving or sharing.
+
+## Examples {.doc-section .doc-section-examples}
+
+```python
+>>> obs = acquire.parse_observations(records)
+>>> obs[["obs_id", "latitude", "longitude"]].head()
+```

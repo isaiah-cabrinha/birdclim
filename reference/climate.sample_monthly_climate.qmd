@@ -1,0 +1,19 @@
+# climate.sample_monthly_climate { #birdclim.climate.sample_monthly_climate }
+
+```python
+climate.sample_monthly_climate(
+    observations,
+    raster_paths,
+    *,
+    date_column='observed_on',
+    latitude_column='latitude',
+    longitude_column='longitude',
+    output_column='tavg_c',
+)
+```
+
+Add the matching month's WorldClim value to every observation.
+
+Input coordinates are longitude/latitude in WGS84, as provided by
+iNaturalist. Points are transformed when a source raster uses another CRS.
+No-data or outside-raster locations receive ``NaN``.

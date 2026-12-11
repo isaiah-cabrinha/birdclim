@@ -34,7 +34,7 @@ The analysis dataset joins three sources that do not exist together anywhere els
 | Source | What it provides | Access | License |
 |---|---|---|---|
 | [iNaturalist](https://www.inaturalist.org) | Research-grade bird observations: species, date, coordinates, location accuracy | iNaturalist API (`api.inaturalist.org/v1`), accessed December 1–3, 2026 | Set by each observer; default CC BY-NC |
-| [AVONET](https://figshare.com/s/b990722d72a26b5bfead) (Tobias et al. 2022) | Species-average body mass, bill length and other traits for all birds | Download of "AVONET Supplementary dataset 1.xlsx" | [confirm on the figshare page] |
+| [AVONET](https://figshare.com/s/b990722d72a26b5bfead) (Tobias et al. 2022) | Species-average body mass, bill length and other traits for all birds | Download of "AVONET Supplementary dataset 1.xlsx" | CC BY 4.0 |
 | [WorldClim 2.1](https://worldclim.org) (Fick and Hijmans 2017) | Gridded climate, 1970–2000 averages | Download of GeoTIFF rasters | Free for academic and non-commercial use; no redistribution |
 
 The exact date and record count of every iNaturalist download are recorded in an access log (`data/raw/access_log.csv`) written by the package.

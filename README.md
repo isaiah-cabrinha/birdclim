@@ -6,7 +6,7 @@ Do North American birds that breed in colder places have larger bodies and relat
 - **AVONET**: body mass, bill length and other traits for every bird species (eBird taxonomy)
 - **WorldClim**: June and July average temperature at each observation
 
-**Project website:** [link to GitHub Pages site] (technical report, package documentation and tutorial)
+**Project website:** https://isaiah-cabrinha.github.io/birdclim/ (technical report, package documentation and tutorial)
 **Streamlit app:** [link to deployed app]
 
 STAT 386 final project, Fall 2026, by Isaiah Cabrinha and Micah Pew. It extends Isaiah's earlier Utah birds data-acquisition homework (`utah-birds` repo) to the US and Canada, and adds climate data, a reusable package and a full analysis.

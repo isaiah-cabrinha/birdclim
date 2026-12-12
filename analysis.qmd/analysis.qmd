@@ -1,0 +1,90 @@
+---
+title: "Bird Trait and Climate Exploration"
+format: html
+jupyter: birdclim
+---
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+```
+
+## EDA
+```{python}
+df = pd.read_csv("data/processed/species_analysis.csv")
+df["log_mass_g"] = np.log10(df["mass_g"])
+df.head(5)
+```
+
+```{python}
+print("Number of rows: ", len(df))
+print(df.isna().sum())
+```
+
+```{python}
+sns.scatterplot(data=df, x="mass_g", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.scatterplot(data=df, x="log_mass_g", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.scatterplot(data=df, x="bill_length_mm", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.scatterplot(data=df, x="wing_length_mm", y="tavg_mean_c", hue="mass_g")
+```
+
+```{python}
+sns.boxplot(data=df, x="trophic_niche", y="tavg_mean_c")
+plt.xticks(rotation=45)
+plt.show()
+```
+
+```{python}
+sns.boxplot(data=df, x="habitat", y="log_mass_g")
+plt.xticks(rotation=45)
+plt.show()
+```
+
+```{python}
+df["temperature_quartile"] = pd.qcut(df["breeding_tavg_c"], q=4,
+    labels=["Coldest", "Cool", "Warm", "Warmest"],
+)
+sns.boxplot(data=df, x="temperature_quartile", y="log_mass_g")
+
+sns.stripplot(data=df, x="temperature_quartile", y="log_mass_g", color="black", alpha=0.25, jitter=True, size=3)
+plt.xlabel("Breeding-season temperature group")
+plt.ylabel("Log10 body mass (g)")
+plt.title("Bird body mass across breeding-season temperature quartiles")
+plt.tight_layout()
+plt.xticks(rotation=45)
+plt.show()
+```
+
+```{python}
+sns.regplot(
+    data=df,
+    x="breeding_tavg_c",
+    y="log_mass_g",
+    scatter_kws={"alpha": 0.5},
+    line_kws={"color": "black"},
+)
+
+plt.xlabel("Breeding-season mean temperature (°C)")
+plt.ylabel("Log10 body mass (g)")
+plt.title("Bird body mass across breeding-season temperatures")
+plt.tight_layout()
+plt.show()
+```
+
+## Analysis
+```{python}
+
+```

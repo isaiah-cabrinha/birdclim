@@ -1,6 +1,6 @@
 """birdclim: build a species-level dataset linking North American bird traits to breeding-season climate."""
 
-from birdclim import acquire, clean, climate, summarize
+from birdclim import acquire, clean, climate, model, summarize
 from birdclim.acquire import (
     assign_species,
     fetch_inat_observations,
@@ -21,6 +21,7 @@ from birdclim.climate import (
     sample_monthly_climate,
     summarize_species_climate,
 )
+from birdclim.model import fit_family_mass_model
 from birdclim.summarize import build_analysis_table
 
 __all__ = [
@@ -28,6 +29,7 @@ __all__ = [
     "clean",
     "climate",
     "summarize",
+    "model",
     "fetch_species_list",
     "fetch_inat_observations",
     "parse_observations",
@@ -43,6 +45,7 @@ __all__ = [
     "sample_monthly_climate",
     "summarize_species_climate",
     "build_analysis_table",
+    "fit_family_mass_model",
 ]
 
 __version__ = "0.1.0"

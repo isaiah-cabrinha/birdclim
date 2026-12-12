@@ -52,3 +52,11 @@ Join climate summaries to AVONET traits.
 | | |
 | --- | --- |
 | [summarize.build_analysis_table](summarize.build_analysis_table.qmd#birdclim.summarize.build_analysis_table) | Join climate summaries, species metadata, and AVONET traits. |
+
+## Modeling
+
+Fit the project’s family-adjusted body-mass model.
+
+| | |
+| --- | --- |
+| [model.fit_family_mass_model](model.fit_family_mass_model.qmd#birdclim.model.fit_family_mass_model) | Fit a family-adjusted model of bird body mass and temperature. |

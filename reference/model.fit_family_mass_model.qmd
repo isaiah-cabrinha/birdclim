@@ -1,0 +1,43 @@
+# model.fit_family_mass_model { #birdclim.model.fit_family_mass_model }
+
+```python
+model.fit_family_mass_model(
+    df,
+    *,
+    temperature_column='tavg_mean_c',
+    family_column='family',
+    mass_column='mass_g',
+    min_species_per_family=2,
+    cov_type='HC3',
+)
+```
+
+Fit a family-adjusted model of bird body mass and temperature.
+
+The model predicts log10 body mass from a species-level temperature value
+and includes family fixed effects. Families with fewer than
+``min_species_per_family`` sampled species are excluded because they do not
+provide a within-family comparison.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name                   | Type         | Description                                                                                                    | Default         |
+|------------------------|--------------|----------------------------------------------------------------------------------------------------------------|-----------------|
+| df                     | pd.DataFrame | Species-level table containing body mass, temperature, and family.                                             | _required_      |
+| temperature_column     | str          | Name of the temperature column to use as the predictor.                                                        | `'tavg_mean_c'` |
+| family_column          | str          | Name of the bird-family column used for fixed effects.                                                         | `'family'`      |
+| mass_column            | str          | Name of the positive body-mass column, measured in grams.                                                      | `'mass_g'`      |
+| min_species_per_family | int          | Minimum number of sampled species required in a family. The default of two enables a within-family comparison. | `2`             |
+| cov_type               | str          | Statsmodels covariance estimator. ``"HC3"`` gives heteroskedasticity-robust standard errors.                   | `'HC3'`         |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                         | Description                                                                                                   |
+|--------|--------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+|        | statsmodels.regression.linear_model.RegressionResultsWrapper | Fitted ordinary least-squares result. The cleaned modeling data are available as ``result.model.data.frame``. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type       | Description                                                                                  |
+|--------|------------|----------------------------------------------------------------------------------------------|
+|        | ValueError | If required columns are missing, mass is nonpositive, or filtering leaves no usable species. |

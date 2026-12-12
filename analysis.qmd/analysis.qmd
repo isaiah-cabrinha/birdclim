@@ -9,82 +9,237 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+import statsmodels.formula.api as smf
+from scipy.stats import shapiro
+from pathlib import Path
+
+from birdclim import fit_family_mass_model
 
 sns.set_theme(style="whitegrid")
 ```
 
-## EDA
-```{python}
-df = pd.read_csv("data/processed/species_analysis.csv")
-df["log_mass_g"] = np.log10(df["mass_g"])
-df.head(5)
-```
+## Data and methods
+
+The unit of analysis is a bird species. The analysis table contains 609 North American species after joining trait data to species-level climate summaries. AVONET supplies species-level body-mass and morphology traits; iNaturalist supplies June--July observation locations from the United States and Canada; and WorldClim 2.1 supplies 5 arc-minute monthly mean-temperature rasters for the 1970--2000 climate normal.
+
+The data-preparation pipeline quality-filters observations, removes duplicates, spatially thins records, and retains species with at least 20 climate observations. At each cleaned observation location, the matching June or July WorldClim raster is sampled. The primary temperature variable, `tavg_mean_c`, is each species' mean sampled temperature. Body mass is log10-transformed because masses are positive and strongly right-skewed. The primary model uses family fixed effects to make a broad within-family comparison, rather than treating all species as evolutionarily independent.
+
+Sources: [AVONET (Tobias et al., 2022)](https://doi.org/10.1111/ele.13898), [iNaturalist API](https://www.inaturalist.org/pages/api%2Breference), and [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html).
 
 ```{python}
-print("Number of rows: ", len(df))
+data_path = Path("data/processed/species_analysis.csv")
+if not data_path.exists():
+    data_path = Path("../data/processed/species_analysis.csv")
+
+df = pd.read_csv(data_path)
+df["log_mass_g"] = np.log10(df["mass_g"])
+
+print(f"Species in analysis table: {len(df)}")
 print(df.isna().sum())
 ```
 
-```{python}
-sns.scatterplot(data=df, x="mass_g", y="tavg_mean_c", hue="mass_g")
-```
+## Exploratory analysis
 
-```{python}
-sns.scatterplot(data=df, x="log_mass_g", y="tavg_mean_c", hue="mass_g")
-```
-
-```{python}
-sns.scatterplot(data=df, x="bill_length_mm", y="tavg_mean_c", hue="mass_g")
-```
-
-```{python}
-sns.scatterplot(data=df, x="wing_length_mm", y="tavg_mean_c", hue="mass_g")
-```
-
-```{python}
-sns.boxplot(data=df, x="trophic_niche", y="tavg_mean_c")
-plt.xticks(rotation=45)
-plt.show()
-```
-
-```{python}
-sns.boxplot(data=df, x="habitat", y="log_mass_g")
-plt.xticks(rotation=45)
-plt.show()
-```
-
-```{python}
-df["temperature_quartile"] = pd.qcut(df["breeding_tavg_c"], q=4,
-    labels=["Coldest", "Cool", "Warm", "Warmest"],
-)
-sns.boxplot(data=df, x="temperature_quartile", y="log_mass_g")
-
-sns.stripplot(data=df, x="temperature_quartile", y="log_mass_g", color="black", alpha=0.25, jitter=True, size=3)
-plt.xlabel("Breeding-season temperature group")
-plt.ylabel("Log10 body mass (g)")
-plt.title("Bird body mass across breeding-season temperature quartiles")
-plt.tight_layout()
-plt.xticks(rotation=45)
-plt.show()
-```
+### Unadjusted body mass and temperature
 
 ```{python}
 sns.regplot(
     data=df,
-    x="breeding_tavg_c",
+    x="tavg_mean_c",
     y="log_mass_g",
-    scatter_kws={"alpha": 0.5},
+    scatter_kws={"alpha": 0.45},
     line_kws={"color": "black"},
 )
-
-plt.xlabel("Breeding-season mean temperature (°C)")
+plt.xlabel("Mean June--July temperature (°C)")
 plt.ylabel("Log10 body mass (g)")
-plt.title("Bird body mass across breeding-season temperatures")
+plt.title("Unadjusted association between bird body mass and temperature")
 plt.tight_layout()
 plt.show()
 ```
 
-## Analysis
-```{python}
+This unadjusted plot describes the overall pattern across species. It does not account for related species tending to have similar body sizes, so it is descriptive rather than the primary test.
 
+### Body mass across temperature groups
+
+```{python}
+df["temperature_quartile"] = pd.qcut(df["tavg_mean_c"], q=4,
+    labels=["Coldest", "Cool", "Warm", "Warmest"],
+)
+sns.boxplot(data=df, x="temperature_quartile", y="log_mass_g")
+sns.stripplot(
+    data=df,
+    x="temperature_quartile",
+    y="log_mass_g",
+    color="black",
+    alpha=0.25,
+    jitter=True,
+    size=3,
+)
+plt.xlabel("Mean June--July temperature group")
+plt.ylabel("Log10 body mass (g)")
+plt.title("Bird body mass across temperature quartiles")
+plt.tight_layout()
+plt.show()
 ```
+
+These quartiles summarize the same unadjusted comparison in groups. They should be interpreted alongside the family-adjusted model below, not as independent evidence.
+
+## Research question
+
+Among North American bird species, are larger bodies associated with colder June--July temperatures at the locations where birds were observed? This is an observational association, not evidence that temperature directly causes body size.
+
+Bill length is not included in the primary model because it is another size-related trait. Controlling for it would answer a narrower, secondary question about the temperature--mass relationship among species with the same bill length.
+
+## Analysis
+
+### 1. Primary model: body mass, temperature, and family
+
+The primary model predicts log10 body mass from mean June--July temperature while allowing each bird family to have a different typical body size. Families represented by only one sampled species are excluded because they provide no within-family comparison. HC3 robust standard errors address unequal residual variance.
+
+```{python}
+primary_model = fit_family_mass_model(df)
+primary_df = primary_model.model.data.frame.copy()
+
+print(primary_model.summary())
+```
+
+```{python}
+temperature_slope = primary_model.params["tavg_mean_c"]
+ci_lower, ci_upper = primary_model.conf_int().loc["tavg_mean_c"]
+p_value = primary_model.pvalues["tavg_mean_c"]
+n_species = int(primary_model.nobs)
+
+print(f"Species analyzed: {n_species}")
+print(f"Temperature slope: {temperature_slope:.3f} log10(g) per °C")
+print(f"95% CI: {ci_lower:.3f} to {ci_upper:.3f}")
+print(f"p-value: {p_value:.4f}")
+```
+
+A negative temperature slope supports the expected pattern: birds tend to be larger at colder temperatures.
+
+### 2. Climate-measure sensitivity check
+
+The primary analysis uses the mean sampled temperature. This model repeats the analysis using `breeding_tavg_c`, the median June--July temperature across sampled locations for each species.
+
+```{python}
+median_temperature_model = fit_family_mass_model(
+    df,
+    temperature_column="breeding_tavg_c",
+)
+
+print(median_temperature_model.summary())
+```
+
+### 3. Observation-coverage sensitivity check
+
+Species with more sampled locations may have more representative climate summaries. This check repeats the primary model for species with at least 50 climate observations. It is a sensitivity analysis, not a weighting scheme, because iNaturalist record counts also reflect observer effort.
+
+```{python}
+coverage_input = df.loc[df["n_climate_observations"] >= 50].copy()
+coverage_model = fit_family_mass_model(coverage_input)
+
+print(f"Species with at least 50 climate observations: {int(coverage_model.nobs)}")
+print(coverage_model.summary())
+```
+
+### 4. Check for a nonlinear temperature relationship
+
+This model adds a squared temperature term. If the squared term is not important and the residual plot does not show curvature, the simpler linear primary model is preferred.
+
+```{python}
+nonlinear_model = smf.ols(
+    "log_mass_g ~ tavg_mean_c + I(tavg_mean_c ** 2) + C(family)",
+    data=primary_df,
+).fit(cov_type="HC3")
+
+print(nonlinear_model.summary())
+```
+
+### 5. Diagnostics and influential species
+
+```{python}
+residuals = primary_model.resid
+fitted = primary_model.fittedvalues
+
+sns.scatterplot(x=fitted, y=residuals, alpha=0.6)
+plt.axhline(0, color="black", linestyle="--")
+plt.xlabel("Fitted log10 body mass (g)")
+plt.ylabel("Residual")
+plt.title("Primary-model residuals versus fitted values")
+plt.show()
+```
+
+```{python}
+sns.histplot(residuals, bins=30, kde=True)
+plt.xlabel("Residual")
+plt.ylabel("Number of species")
+plt.title("Distribution of primary-model residuals")
+plt.show()
+
+shapiro_stat, shapiro_p = shapiro(residuals)
+print(f"Shapiro-Wilk statistic: {shapiro_stat:.3f}")
+print(f"Shapiro-Wilk p-value: {shapiro_p:.4f}")
+```
+
+```{python}
+influence = primary_model.get_influence()
+standardized_residuals = influence.resid_studentized_internal
+cooks_d = influence.cooks_distance[0]
+cook_threshold = 4 / primary_model.nobs
+
+print("Potentially influential species:", sum(cooks_d > cook_threshold))
+
+primary_df.loc[
+    cooks_d > cook_threshold,
+    ["scientific_name", "family", "tavg_mean_c", "mass_g"],
+]
+```
+
+```{python}
+sns.histplot(standardized_residuals, bins=30, kde=True)
+plt.xlabel("Standardized residual")
+plt.ylabel("Number of species")
+plt.title("Distribution of standardized residuals")
+plt.show()
+```
+
+The residual plots and influence checks identify potential problems; they are not rules for automatically removing valid species. Although the analysis table contains 609 species, the family-adjusted primary model includes only the 589 species from families represented by at least twice. Shapiro--Wilk is sensitive to minor departures from normality at this sample size. HC3 robust standard errors address unequal variance for inference, while standardizing residuals is only a diagnostic step.
+
+### 6. Interpretable effect size
+
+The coefficient is on a log10 mass scale. The following calculation translates it into the predicted percent difference in body mass from a cold (10th-percentile) to warm (90th-percentile) temperature.
+
+```{python}
+cold_temperature = primary_df["tavg_mean_c"].quantile(0.10)
+warm_temperature = primary_df["tavg_mean_c"].quantile(0.90)
+temperature_difference = warm_temperature - cold_temperature
+
+warm_vs_cold_percent = 100 * (
+    10 ** (temperature_slope * temperature_difference) - 1
+)
+
+ci_warm_vs_cold = 100 * (
+    10 ** (np.array([ci_lower, ci_upper]) * temperature_difference) - 1
+)
+
+print(f"Cold temperature (10th percentile): {cold_temperature:.1f} °C")
+print(f"Warm temperature (90th percentile): {warm_temperature:.1f} °C")
+print(f"Predicted mass difference, warm versus cold: {warm_vs_cold_percent:.1f}%")
+print(
+    "95% CI for that difference: "
+    f"{ci_warm_vs_cold[0]:.1f}% to {ci_warm_vs_cold[1]:.1f}%"
+)
+```
+
+## Results
+
+The family-adjusted primary model included 589 species. Mean June--July temperature had an estimated slope of -0.001 log10(g) per °C (95% CI: -0.007 to 0.006; p = 0.826). Across the observed 10th-to-90th-percentile temperature range, this corresponds to an estimated 2.0% lower body mass in warmer locations, but the 95% confidence interval ranges from 18.6% lower to 17.8% higher. Therefore, this dataset does not provide evidence of a detectable association between body mass and temperature after family adjustment.
+
+The conclusion is unchanged when using median temperature instead of mean temperature (p = 0.763), restricting to species with at least 50 climate observations (p = 0.892), or adding a quadratic temperature term (p = 0.834). These checks do not prove that no relationship exists; they show that this study does not estimate a clear association at its available precision.
+
+## Limitations
+
+- iNaturalist observations are opportunistic. Their sampled locations may not represent each species' full breeding range, even after quality filtering and spatial thinning.
+- June--July WorldClim values describe the sampled seasonal locations, not annual climate or each species' complete climatic niche.
+- AVONET body mass is a species-level trait summary, so it does not represent individual, sex, age, or population-level variation.
+- Family fixed effects are a transparent approximation for shared evolutionary history, but they are not a full phylogenetic analysis. A phylogenetic generalized least-squares model would be the stronger research-standard extension if an appropriate bird phylogeny were available.

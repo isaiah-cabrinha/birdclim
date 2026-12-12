@@ -73,3 +73,7 @@ quartodoc:
       desc: Join climate summaries to AVONET traits.
       contents:
         - summarize.build_analysis_table
+    - title: Modeling
+      desc: Fit the project’s family-adjusted body-mass model.
+      contents:
+        - model.fit_family_mass_model

@@ -1,6 +1,7 @@
 ---
-title: "Technical Report: Bird Body Size, Bill Length and Climate"
+title: "Technical Report: Bird Body Mass and Breeding-Season Climate"
 author: "Isaiah Cabrinha and Micah Pew"
+jupyter: birdclim
 execute:
   echo: false
   warning: false
@@ -19,11 +20,25 @@ unmatched = pd.read_csv("data/processed/species_unmatched.csv")
 n_species_found = len(matched) + len(unmatched)
 n_raw = int(log["rows_before"].iloc[0])
 n_final = len(obs)
+
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+analysis = pd.read_csv("data/processed/species_analysis.csv")
+analysis["log_mass_g"] = np.log10(analysis["mass_g"])
+analysis["temperature_quartile"] = pd.qcut(
+    analysis["tavg_mean_c"], q=4, labels=["Coldest", "Cool", "Warm", "Warmest"]
+)
 ```
 
 ## Introduction
 
-[Micah / shared: motivating question, why it matters, scope.]
+Does a North American bird species tend to have a larger body mass when it breeds in colder places? This is a test of the broad pattern known as Bergmann's rule: across geographic settings, animals are often expected to be larger in colder climates. Body size can affect heat exchange, so understanding whether this pattern appears across birds helps describe how morphology and climate vary together. A review found the pattern in many, but not all, studied bird species, and reported variation by study context ([Meiri and Dayan, 2003](https://doi.org/10.1046/j.1365-2699.2003.00837.x)). The pattern is a tendency rather than a law, and evolutionary history, ecology, and migration can all matter.
+
+Our project asks whether **species with lower June–July temperatures at their observed breeding-season locations have greater average body mass**, after accounting for broad differences among bird families. We focus on species recorded in the United States and Canada and use long-term climate normals rather than weather from an individual observation date. This is an observational comparison among species; it cannot show that temperature caused a difference in body size.
+
+The broader project also assembled AVONET bill-length measurements, which could support a separate test of Allen's rule. The analysis reported here is scoped to body mass and Bergmann's rule: bill length is not part of the fitted model, so this report does not draw a conclusion about Allen's rule.
 
 ## Data
 
@@ -33,7 +48,7 @@ The analysis dataset joins three sources that do not exist together anywhere els
 
 | Source | What it provides | Access | License |
 |---|---|---|---|
-| [iNaturalist](https://www.inaturalist.org) | Research-grade bird observations: species, date, coordinates, location accuracy | iNaturalist API (`api.inaturalist.org/v1`), accessed December 1–3, 2026 | Set by each observer; default CC BY-NC |
+| [iNaturalist](https://www.inaturalist.org) | Research-grade bird observations: species, date, coordinates, location accuracy | iNaturalist API (`api.inaturalist.org/v1`), accessed December 1–3, 2026 | License is selected per observation; records are shared according to the recorded license |
 | [AVONET](https://figshare.com/s/b990722d72a26b5bfead) (Tobias et al. 2022) | Species-average body mass, bill length and other traits for all birds | Download of "AVONET Supplementary dataset 1.xlsx" | CC BY 4.0 |
 | [WorldClim 2.1](https://worldclim.org) (Fick and Hijmans 2017) | Gridded climate, 1970–2000 averages | Download of GeoTIFF rasters | Free for academic and non-commercial use; no redistribution |
 
@@ -116,7 +131,13 @@ We fixed these with a hand-made crosswalk file (`data/crosswalk.csv`) that recor
 
 Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. To avoid counting those traits twice, the species-level analysis groups observations by AVONET name. The cost is that a lumped species' traits are averages over a broader species, which for a few birds (such as Yellow Warbler) includes populations outside North America.
 
-[Micah: climate extraction and the join to WorldClim values.]
+### Climate extraction and trait join
+
+For each cleaned observation, the pipeline used its date to select the June or July WorldClim 2.1 monthly mean-temperature raster. The raster is a 5-arc-minute grid (roughly 9 km at the equator) representing the 1970–2000 climate normal, not the weather on the observation date. iNaturalist coordinates are stored as longitude and latitude in WGS84; the sampler checks the raster's coordinate reference system and transforms points if necessary. It extracts the cell value at each point. Locations outside mapped land cells or on no-data cells receive a missing climate value.
+
+The climate step then summarizes valid observation temperatures by iNaturalist species: count, median, mean, interquartile range, minimum, and maximum. Species with fewer than 20 valid climate values are omitted from that climate summary. The final species-level table joins these summaries to the AVONET traits through the AVONET name, along with family and common name. It contains 609 species and no missing values for the mass, bill-length, and climate fields used or described here. Because recently split taxa can map to one AVONET name, the trait record is not always unique to the narrower iNaturalist species concept.
+
+The reproducible workflow is implemented in the repository's scripts and package: `scripts/build_observations.py` creates the cleaned occurrence table and cleaning log; `scripts/build_climate.py` samples and summarizes WorldClim; and `scripts/build_final.py` joins the species summaries to AVONET. The complete analysis table is `data/processed/species_analysis.csv`; `data/DATA_DICTIONARY.md` documents its columns. Raw iNaturalist responses and WorldClim rasters are not distributed in the repository, so a full rebuild requires fetching the source data as described in the README. The iNaturalist access log records pull dates and counts when the acquisition pipeline is run.
 
 ### Ethical considerations
 
@@ -132,22 +153,88 @@ Splits have a consequence for the analysis: two iNaturalist species can share on
 
 ## Analysis
 
-[Micah / shared.]
+### Exploratory patterns
 
-## Conclusions and limitations
+The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The first figure shows the unadjusted species-level relationship. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.
 
-[Shared.]
+```{python}
+#| label: fig-mass-temperature
+#| fig-cap: "Species body mass and mean June–July temperature. Each point is one species; the line summarizes the unadjusted association."
+sns.regplot(
+    data=analysis,
+    x="tavg_mean_c",
+    y="log_mass_g",
+    scatter_kws={"alpha": 0.4, "s": 22},
+    line_kws={"color": "black"},
+)
+plt.xlabel("Mean June–July temperature across sampled locations (°C)")
+plt.ylabel("log10(mass in g)")
+plt.title("Body mass across species and breeding-season temperatures")
+plt.tight_layout()
+plt.show()
+```
+
+The second figure groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.
+
+```{python}
+#| label: fig-mass-quartiles
+#| fig-cap: "Distribution of log10 body mass within quartiles of species mean June–July temperature."
+sns.boxplot(data=analysis, x="temperature_quartile", y="log_mass_g", color="#9ecae1")
+sns.stripplot(
+    data=analysis,
+    x="temperature_quartile",
+    y="log_mass_g",
+    color="black",
+    alpha=0.22,
+    jitter=True,
+    size=2,
+)
+plt.xlabel("Species mean June–July temperature group")
+plt.ylabel("log10(mass in g)")
+plt.title("Body mass across temperature quartiles")
+plt.tight_layout()
+plt.show()
+```
+
+These plots describe the overall pattern but mix comparisons among distantly related families with comparisons among closer relatives. Since related species can resemble one another, the primary analysis adjusts for family.
+
+### Family-adjusted model
+
+The primary model predicts log10 body mass from mean sampled June–July temperature and includes a separate intercept for each family:
+
+`log10(mass in grams) ~ mean temperature + family`
+
+Families represented by only one species were excluded because they provide no within-family comparison. The final model includes 589 species. We use HC3 heteroskedasticity-robust standard errors to reduce reliance on a constant residual variance. This family fixed-effect model is a practical way to compare species within broad taxonomic groups, but it is not a full phylogenetic model.
+
+## Results and conclusion
+
+The family-adjusted temperature slope is **−0.001 log10 grams per °C** (95% confidence interval: **−0.007 to 0.006**; *p* = **0.826**). The estimate is close to zero, and the interval includes both modest negative and positive associations. Translating the estimate across the 10th-to-90th percentile range of observed temperatures gives an estimated **2.0% lower mass in warmer than colder locations**, with a 95% interval from **18.6% lower to 17.8% higher**.
+
+The sensitivity checks are consistent with this uncertain result: using median rather than mean temperature gives *p* = 0.763; restricting to species with at least 50 climate observations gives *p* = 0.892; and adding a squared temperature term gives *p* = 0.834. These checks do not establish that the relationship is exactly zero. They indicate that this dataset and model do not resolve a clear body-mass association after family adjustment.
+
+**Answer to the motivating question:** in this sample of North American species, we do not find detectable evidence that species observed in colder June–July climates have larger body masses once family differences are included. The estimate is imprecise enough to allow moderate associations in either direction. This is evidence about the available species-level data, not proof that Bergmann's rule never applies to birds or that climate has no role in body size.
+
+## Limitations and next steps
+
+- **Uneven observation effort:** iNaturalist records are opportunistic, not a standardized survey. Spatial thinning keeps one record per species per 0.5° grid cell, reducing repeated sampling around cities and popular sites, but it cannot fill geographic gaps. Sparse sampling can leave parts of a breeding range underrepresented.
+- **Breeding-season proxy:** June and July locations are treated as breeding-season locations. They can include migrants, vagrants, or species whose breeding season differs from this window. The minimum sample rule reduces some rare-vagrant cases but cannot guarantee every retained point is from a breeding population.
+- **Range and climate summaries:** a species' mean or median temperature over observed points is a summary of this sample, not a measured climatic niche or a complete range map. WorldClim's 1970–2000 normal may also differ from conditions during more recent observations.
+- **Trait and taxonomy resolution:** AVONET mass is a species-level average and does not represent sex, age, population, or seasonal variation. Taxonomic splits and lumps mean that some iNaturalist species share one AVONET trait estimate.
+- **Evolutionary adjustment:** family fixed effects capture broad group differences but not all shared ancestry. A phylogenetic model with an appropriate bird tree would be a stronger next analysis. The current report also does not test the bill-length pattern, despite the availability of bill-length data.
+
+Useful next steps are to repeat the analysis with a standardized occurrence dataset or a carefully defined range map, compare alternative spatial-thinning scales, test bill length as a separate outcome, and fit a phylogenetic model. Any extended analysis should preserve the distinction between a species' sampled locations and its full breeding distribution.
 
 ## Contributions
 
-[Shared.]
+Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including the taxonomy crosswalk and the acquisition and cleaning functions. Micah Pew led climate extraction, species-level summarization, and the statistical analysis and modeling functions. They jointly planned the project, integrated the package and website, reviewed one another's work, and prepared the final report. This division follows the project plan and should be confirmed by both contributors before submission.
 
 ## Use of AI assistance
 
-[Shared.]
+OpenAI ChatGPT/Codex provided substantial assistance with this first-pass report: it reviewed project documentation and analysis outputs, organized the narrative, and drafted and revised prose and report code. The project authors remain responsible for checking the methods, numerical results, citations, attribution, and all final wording against their work and course requirements.
 
 ## References
 
 - Fick, S. E., and R. J. Hijmans. 2017. WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. *International Journal of Climatology* 37:4302–4315.
-- iNaturalist. Research-grade observations, accessed through the iNaturalist API, December 2026. <https://www.inaturalist.org>
+- iNaturalist. Research-grade observations accessed through the iNaturalist API, December 2026. <https://www.inaturalist.org>. See also [API recommended practices](https://www.inaturalist.org/pages/api+recommended+practices), which recommend observation exports or the GBIF dataset for bulk data use.
+- Meiri, S., and T. Dayan. 2003. On the validity of Bergmann's rule. *Journal of Biogeography* 30:331–351. <https://doi.org/10.1046/j.1365-2699.2003.00837.x>.
 - Tobias, J. A., et al. 2022. AVONET: morphological, ecological and geographical data for all birds. *Ecology Letters* 25:581–597.

@@ -13,7 +13,7 @@ from birdclim.climate import (
 
 # File locations and settings used by this project.
 OBSERVATIONS_FILE = Path("data/processed/observations_clean.csv")
-RASTER_DIRECTORY = Path("data/world_clim/wc2.1_5m_tavg")
+RASTER_DIRECTORY = Path("data/wc2.1_5m_tavg")
 OBSERVATION_OUTPUT = Path("data/processed/observations_climate.csv")
 SPECIES_OUTPUT = Path("data/processed/species_climate.csv")
 MINIMUM_OBSERVATIONS = 20

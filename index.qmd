@@ -1,9 +1,9 @@
 ---
 title: "Birds, Body Size and Climate"
-subtitle: "Do North American birds that breed in colder places have larger bodies and shorter bills?"
+subtitle: "Do North American birds that breed in colder places have larger bodies?"
 ---
 
-Two of the oldest patterns proposed in biology say that warm-blooded animals in colder climates tend to be **larger** (Bergmann's rule) and to have **shorter extremities**, such as bills (Allen's rule), because both reduce heat loss. This project tests whether those patterns hold for birds that breed in the United States and Canada.
+One of the oldest patterns proposed in biology, Bergmann's rule, says that warm-blooded animals in colder climates tend to be **larger**, because a bigger body loses heat more slowly. This project tests whether that pattern holds among bird species that breed in the United States and Canada. A related pattern, Allen's rule (shorter bills in colder places), is left as a next step; the dataset includes bill length to support it.
 
 We built a custom species-level dataset by joining three sources:
 

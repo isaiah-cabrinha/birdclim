@@ -9,7 +9,7 @@ All files are produced by `scripts/build_observations.py` unless noted. Collecti
 | `data/raw/inat/<taxon_id>.json` | Raw | No (too large; rebuilt by the script) | One iNaturalist observation | Cached API responses, one file per species, trimmed to the fields listed below |
 | `data/raw/inat_species_list.json` | Raw | No | One species | Cached species-count response from iNaturalist |
 | `data/AVONET Supplementary dataset 1.xlsx` | Raw | Yes | One species | AVONET trait database (Tobias et al. 2022), downloaded from figshare |
-| `data/world_clim/wc2.1_5m_tavg/*.tif` | Raw | No (download from WorldClim; redistribution not permitted) | One grid cell (5 arc-minutes) | WorldClim 2.1 monthly average temperature, 1970–2000 |
+| `data/wc2.1_5m_tavg/*.tif` | Raw | No (download from WorldClim; redistribution not permitted) | One grid cell (5 arc-minutes) | WorldClim 2.1 monthly average temperature, 1970–2000 |
 | `data/raw/access_log.csv` | Raw | No | One API pull | Date, source and record count of each download |
 | `data/crosswalk.csv` | Reference (hand-made) | Yes | One candidate name match | iNaturalist-to-AVONET name fixes |
 | `data/processed/observations_clean.csv` | Prepared | No (contains records that can't be redistributed) | One observation (after cleaning and thinning) | All cleaned observations; input to the climate step |
@@ -116,8 +116,8 @@ All columns of `observations_clean.csv`, plus:
 | --- | --- | --- | --- |
 | `taxon_id`, `scientific_name`, `avonet_name` | | | Species identifiers (see above) |
 | `n_climate_observations` | integer | | Observations with a valid temperature value |
-| `breeding_tavg_c` | float | °C | **Median** June–July temperature across the species' observations (the main climate variable) |
-| `tavg_mean_c` | float | °C | Mean temperature across observations |
+| `breeding_tavg_c` | float | °C | **Median** June–July temperature across the species' observations (used in the sensitivity check) |
+| `tavg_mean_c` | float | °C | **Mean** June–July temperature across the species' observations (used in the primary model) |
 | `tavg_iqr_c` | float | °C | Interquartile range of temperature (spread of climates the species occupies) |
 | `tavg_min_c`, `tavg_max_c` | float | °C | Coldest and warmest observation temperature |
 

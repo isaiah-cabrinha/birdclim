@@ -1,7 +1,6 @@
 ---
 title: "Technical Report: Bird Body Mass and Breeding-Season Climate"
 author: "Isaiah Cabrinha and Micah Pew"
-jupyter: birdclim
 execute:
   echo: false
   warning: false
@@ -129,7 +128,7 @@ An exact match on standardized names joined 96% of species automatically. The 31
 
 We fixed these with a hand-made crosswalk file (`data/crosswalk.csv`) that records each name change and the reason for it. Because we could not always know which genus name AVONET uses, the crosswalk can list several candidate names for a species, and the package uses the first candidate that actually appears in AVONET. In the final match, `{python} n_auto` species matched exactly and `{python} n_cross` through the crosswalk, with `{python} len(unmatched)` left unmatched.
 
-Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. To avoid counting those traits twice, the species-level analysis groups observations by AVONET name. The cost is that a lumped species' traits are averages over a broader species, which for a few birds (such as Yellow Warbler) includes populations outside North America.
+Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. In the final table, three such pairs (the eastern and western Marsh Wrens, the Eastern and Chihuahuan Meadowlarks, and the eastern and western Warbling Vireos) each share one set of AVONET traits while keeping their own climate summaries. Lumped species' traits are also averages over the broader species, which for a few birds (such as Yellow Warbler) include populations outside North America.
 
 ### Climate extraction and trait join
 
@@ -226,7 +225,7 @@ Useful next steps are to repeat the analysis with a standardized occurrence data
 
 ## Contributions
 
-Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including the taxonomy crosswalk and the acquisition and cleaning functions. Micah Pew led climate extraction, species-level summarization, and the statistical analysis and modeling functions. They jointly planned the project, integrated the package and website, reviewed one another's work, and prepared the final report. This division follows the project plan and should be confirmed by both contributors before submission.
+Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including the taxonomy crosswalk and the acquisition and cleaning functions. Micah Pew led climate extraction, species-level summarization, and the statistical analysis and modeling functions. Isaiah also built the project website, package documentation and tutorial, and wrote the README and data dictionary. We jointly planned the project, integrated the package, reviewed one another's work, and prepared the final report.
 
 ## Use of AI assistance
 

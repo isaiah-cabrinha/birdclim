@@ -3,6 +3,7 @@ import numpy as np
 import plotly.express as px
 import streamlit as st
 from pathlib import Path
+from birdclim import fit_family_mass_model
 
 
 # Add a title and introduction.
@@ -22,6 +23,12 @@ data_file = project_root / "data" / "processed" / "species_analysis.csv"
 birds = pd.read_csv(data_file)
 
 birds["log_mass_g"] = np.log10(birds["mass_g"])
+
+# Fit the project's family-adjusted model on all species, using the birdclim
+# package, before any filtering below changes `birds`.
+model_result = fit_family_mass_model(birds)
+model_slope = model_result.params["tavg_mean_c"]
+model_p = model_result.pvalues["tavg_mean_c"]
 
 # Let the user choose a trait.
 trait = st.selectbox(
@@ -97,3 +104,11 @@ st.write(
     "This plot shows an unadjusted association. Related species may "
     "share traits, and observation locations may not represent each "
     "species' entire breeding range.")
+
+st.subheader("Family-adjusted result")
+st.write(
+    f"Across all species, after accounting for bird family, body mass changes by "
+    f"{model_slope:.4f} log10 grams per °C (p = {model_p:.3f}). Body mass shows no "
+    "detectable association with temperature once family is accounted for. "
+    "See the technical report for details."
+)

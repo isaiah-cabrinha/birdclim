@@ -1,4 +1,5 @@
 # Dependencies for the Streamlit Community Cloud deployment.
+.
 streamlit==1.68.0
 pandas>=2.0
 numpy>=1.24

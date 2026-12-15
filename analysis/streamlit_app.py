@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import streamlit as st
+from pathlib import Path
 
 
 # Add a title and introduction.
@@ -14,8 +15,11 @@ st.write(
 st.write("Each dot represents one bird species.")
 
 
-# Read the project dataset.
-birds = pd.read_csv("../data/processed/species_analysis.csv")
+# Read the project dataset relative to the repository root. This works when
+# Streamlit starts the app from the repository root or another directory.
+project_root = Path(__file__).resolve().parents[1]
+data_file = project_root / "data" / "processed" / "species_analysis.csv"
+birds = pd.read_csv(data_file)
 
 birds["log_mass_g"] = np.log10(birds["mass_g"])
 

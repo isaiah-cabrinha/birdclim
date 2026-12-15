@@ -346,7 +346,7 @@ Table&nbsp;1: Observations removed at each cleaning step.
 <li><strong>Recent splits</strong>, where iNaturalist recognizes two species but AVONET still treats them as one, such as Chihuahuan Meadowlark, which AVONET includes in Eastern Meadowlark.</li>
 </ul>
 <p>We fixed these with a hand-made crosswalk file (<code>data/crosswalk.csv</code>) that records each name change and the reason for it. Because we could not always know which genus name AVONET uses, the crosswalk can list several candidate names for a species, and the package uses the first candidate that actually appears in AVONET. In the final match, np.int64(756) species matched exactly and np.int64(31) through the crosswalk, with 0 left unmatched.</p>
-<p>Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. To avoid counting those traits twice, the species-level analysis groups observations by AVONET name. The cost is that a lumped species’ traits are averages over a broader species, which for a few birds (such as Yellow Warbler) includes populations outside North America.</p>
+<p>Splits have a consequence for the analysis: two iNaturalist species can share one AVONET species, and therefore one set of trait values. In the final table, three such pairs (the eastern and western Marsh Wrens, the Eastern and Chihuahuan Meadowlarks, and the eastern and western Warbling Vireos) each share one set of AVONET traits while keeping their own climate summaries. Lumped species’ traits are also averages over the broader species, which for a few birds (such as Yellow Warbler) include populations outside North America.</p>
 </section>
 <section id="climate-extraction-and-trait-join" class="level3">
 <h3 class="anchored" data-anchor-id="climate-extraction-and-trait-join">Climate extraction and trait join</h3>
@@ -368,22 +368,11 @@ Table&nbsp;1: Observations removed at each cleaning step.
 <section id="exploratory-patterns" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-patterns">Exploratory patterns</h3>
 <p>The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The first figure shows the unadjusted species-level relationship. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.</p>
-<div id="cell-fig-mass-temperature" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div id="fig-mass-temperature" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-mass-temperature-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="report_files/figure-html/fig-mass-temperature-output-1.png" width="663" height="470" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mass-temperature-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Species body mass and mean June–July temperature. Each point is one species; the line summarizes the unadjusted association.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
+<p>Explore the relationship between temperature and bird traits using the interactive app below. Select a trait and filter by bird family.</p>
+<iframe src="https://your-app.streamlit.app/?embed=true" width="100%" height="800" style="border: 1px solid #dddddd;" title="Interactive bird traits and climate explorer">
+</iframe>
 <p>The second figure groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.</p>
-<div id="cell-fig-mass-quartiles" class="cell" data-execution_count="5">
+<div id="cell-fig-mass-quartiles" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div id="fig-mass-quartiles" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -391,7 +380,7 @@ Figure&nbsp;1: Species body mass and mean June–July temperature. Each point is
 <img src="report_files/figure-html/fig-mass-quartiles-output-1.png" width="663" height="469" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mass-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Distribution of log10 body mass within quartiles of species mean June–July temperature.
+Figure&nbsp;1: Distribution of log10 body mass within quartiles of species mean June–July temperature.
 </figcaption>
 </figure>
 </div>
@@ -425,7 +414,7 @@ Figure&nbsp;2: Distribution of log10 body mass within quartiles of species mean 
 </section>
 <section id="contributions" class="level2">
 <h2 class="anchored" data-anchor-id="contributions">Contributions</h2>
-<p>Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including the taxonomy crosswalk and the acquisition and cleaning functions. Micah Pew led climate extraction, species-level summarization, and the statistical analysis and modeling functions. They jointly planned the project, integrated the package and website, reviewed one another’s work, and prepared the final report. This division follows the project plan and should be confirmed by both contributors before submission.</p>
+<p>Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including the taxonomy crosswalk and the acquisition and cleaning functions. Micah Pew led climate extraction, species-level summarization, and the statistical analysis and modeling functions. Isaiah also built the project website, package documentation and tutorial, and wrote the README and data dictionary. We jointly planned the project, integrated the package, reviewed one another’s work, and prepared the final report.</p>
 </section>
 <section id="use-of-ai-assistance" class="level2">
 <h2 class="anchored" data-anchor-id="use-of-ai-assistance">Use of AI assistance</h2>

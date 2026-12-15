@@ -12,3 +12,11 @@ data/raw/
 tutorial_cache/
 /.quarto/
 **/*.quarto_ipynb
+# Local-only data: WorldClim can't be redistributed; full observation files
+# include records whose licenses don't allow sharing
+data/wc2.1_5m_tavg/
+data/processed/observations_clean.csv
+data/processed/observations_climate.csv
+
+# macOS folder files
+.DS_Store

@@ -20,3 +20,6 @@ data/processed/observations_climate.csv
 
 # macOS folder files
 .DS_Store
+# Rendered output of the working analysis notebook
+analysis/analysis.html
+analysis/analysis_files/

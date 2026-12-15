@@ -156,22 +156,17 @@ The reproducible workflow is implemented in the repository's scripts and package
 
 The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The first figure shows the unadjusted species-level relationship. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.
 
-```{python}
-#| label: fig-mass-temperature
-#| fig-cap: "Species body mass and mean June–July temperature. Each point is one species; the line summarizes the unadjusted association."
-sns.regplot(
-    data=analysis,
-    x="tavg_mean_c",
-    y="log_mass_g",
-    scatter_kws={"alpha": 0.4, "s": 22},
-    line_kws={"color": "black"},
-)
-plt.xlabel("Mean June–July temperature across sampled locations (°C)")
-plt.ylabel("log10(mass in g)")
-plt.title("Body mass across species and breeding-season temperatures")
-plt.tight_layout()
-plt.show()
-```
+Explore the relationship between temperature and bird traits using the
+interactive app below. Select a trait and filter by bird family.
+
+<iframe
+  src="https://your-app.streamlit.app/?embed=true"
+  width="100%"
+  height="800"
+  style="border: 1px solid #dddddd;"
+  title="Interactive bird traits and climate explorer">
+</iframe>
+
 
 The second figure groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.
 

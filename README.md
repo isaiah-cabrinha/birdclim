@@ -120,7 +120,7 @@ Rendering the tutorial downloads about 400 iNaturalist records, so it needs an i
 | `climate` | Sample WorldClim rasters at observation locations; summarize climate by species | `find_monthly_rasters`, `sample_monthly_climate`, `summarize_species_climate` |
 | `summarize` | Join climate summaries, species metadata and AVONET traits | `build_analysis_table` |
 
-Full documentation with arguments, return values and examples is on the [project website](link).
+Full documentation with arguments, return values and examples is on the [project website](https://isaiah-cabrinha.github.io/birdclim/reference/).
 
 ## Cleaning decisions
 

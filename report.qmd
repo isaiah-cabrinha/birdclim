@@ -225,7 +225,7 @@ Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including t
 
 ## Use of AI assistance
 
-OpenAI ChatGPT/Codex provided substantial assistance with this first-pass report: it reviewed project documentation and analysis outputs, organized the narrative, and drafted and revised prose and report code. All AI outputs were reviewed and validated by the authors. The project authors remain responsible for checking the methods, numerical results, citations, attribution, and all final wording against their work and course requirements.
+OpenAI ChatGPT/Codex provided substantial assistance with this report: it reviewed project documentation and analysis outputs, organized the narrative, and drafted and revised prose and report code. All AI outputs were reviewed and validated by the authors. The project authors remain responsible for checking the methods, numerical results, citations, attribution, and all final wording against their work and course requirements. Anthropic's Claude was also used throughout the project to draft the data acquisition and cleaning code (`birdclim.acquire`, `birdclim.clean`, the pipeline scripts and unit tests), as well as propose candidate names for the taxonomy crosswalk. This work was verified by running the unit tests, running the pipeline on test species before the full download, checking outputs against the cleaning log and data files, and reviewing and editing the code and text.
 
 ## References
 

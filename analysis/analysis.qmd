@@ -1,7 +1,6 @@
 ---
 title: "Bird Trait and Climate Exploration"
 format: html
-jupyter: birdclim
 ---
 
 ```{python}

@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -226,7 +226,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="import-the-package" class="level2">
 <h2 class="anchored" data-anchor-id="import-the-package">2. Import the package</h2>
-<div id="fad1da3b" class="cell" data-execution_count="1">
+<div id="704465bf" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="choose-a-species" class="level2">
 <h2 class="anchored" data-anchor-id="choose-a-species">3. Choose a species</h2>
 <p>Every iNaturalist species has a numeric <strong>taxon ID</strong>. The repository includes the list of species we matched to AVONET traits, so we can look up the ID there instead of calling the API:</p>
-<div id="5a676978" class="cell" data-execution_count="2">
+<div id="5d392b51" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>species <span class="op">=</span> pd.read_csv(<span class="st">"data/processed/species_matched.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>bluebird <span class="op">=</span> species.loc[species[<span class="st">"common_name"</span>] <span class="op">==</span> <span class="st">"Mountain Bluebird"</span>].iloc[<span class="dv">0</span>]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>bluebird[[<span class="st">"taxon_id"</span>, <span class="st">"scientific_name"</span>, <span class="st">"avonet_name"</span>, <span class="st">"inat_count"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -258,7 +258,7 @@ Name: 137, dtype: object</code></pre>
 <section id="download-observations" class="level2">
 <h2 class="anchored" data-anchor-id="download-observations">4. Download observations</h2>
 <p><code>fetch_inat_observations</code> downloads observations from June and July (the breeding season) in the United States and Canada. We cap this example at 400 records so it finishes quickly:</p>
-<div id="bfd2dff2" class="cell" data-execution_count="3">
+<div id="c345455f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>records <span class="op">=</span> acquire.fetch_inat_observations(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    bluebird[<span class="st">"taxon_id"</span>],</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    max_obs<span class="op">=</span><span class="dv">400</span>,</span>
@@ -271,7 +271,7 @@ Name: 137, dtype: object</code></pre>
 </div>
 <p>The function waits about one second between requests to respect iNaturalist’s rate limits, and it saves the result to <code>tutorial_cache/inat/</code>. Run the cell again and it reads the saved file instantly instead of downloading.</p>
 <p>Each record is a nested dictionary. <code>parse_observations</code> turns the records into a table, and <code>assign_species</code> groups any subspecies records under the species we asked for:</p>
-<div id="bf5331e7" class="cell" data-execution_count="4">
+<div id="35ba0cde" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> acquire.parse_observations(records)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> acquire.assign_species(obs, bluebird[<span class="st">"taxon_id"</span>], bluebird[<span class="st">"scientific_name"</span>])</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -349,7 +349,7 @@ Name: 137, dtype: object</code></pre>
 <section id="clean-the-observations" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-observations">5. Clean the observations</h2>
 <p>Raw citizen-science data needs three cleaning steps before we can trust it for climate analysis. <code>report_step</code> records how many rows each one removes:</p>
-<div id="61c381d9" class="cell" data-execution_count="5">
+<div id="560bc20b" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>log <span class="op">=</span> []</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>step1 <span class="op">=</span> clean.filter_quality(obs)          <span class="co"># usable, precise locations only</span></span>
@@ -414,7 +414,7 @@ Name: 137, dtype: object</code></pre>
 <section id="see-why-thinning-matters" class="level2">
 <h2 class="anchored" data-anchor-id="see-why-thinning-matters">6. See why thinning matters</h2>
 <p>Observers cluster around cities and parks, so raw observations over-represent a few places. Plotting the records before and after thinning shows the difference:</p>
-<div id="094e54c4" class="cell" data-execution_count="6">
+<div id="a3a73f53" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>panels <span class="op">=</span> [(step2, <span class="st">"Before thinning"</span>), (step3, <span class="st">"After thinning (0.5° cells)"</span>)]</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (data, title) <span class="kw">in</span> <span class="bu">zip</span>(axes, panels):</span>
@@ -439,7 +439,7 @@ Name: 137, dtype: object</code></pre>
 <section id="prepare-the-data-for-sharing" class="level2">
 <h2 class="anchored" data-anchor-id="prepare-the-data-for-sharing">7. Prepare the data for sharing</h2>
 <p>Before saving or publishing, remove observer IDs (they were only needed to find duplicates) and keep only records whose license allows redistribution:</p>
-<div id="2df0578e" class="cell" data-execution_count="7">
+<div id="e884eb77" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>public <span class="op">=</span> clean.shareable_subset(clean.drop_private_columns(step3))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(public)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(step3)<span class="sc">}</span><span class="ss"> cleaned records can be shared"</span>)</span>
@@ -460,7 +460,7 @@ Name: count, dtype: int64</code></pre>
 <section id="connect-to-the-project-question" class="level2">
 <h2 class="anchored" data-anchor-id="connect-to-the-project-question">8. Connect to the project question</h2>
 <p>Steps 3 to 7 prepared observations for one species. The full pipeline does the same for every species, then joins each species’ breeding-season temperature to its AVONET traits. The result is in <code>data/processed/species_analysis.csv</code>, with one row per species, so we can look at the project’s question directly: are birds that breed in colder places heavier?</p>
-<div id="ca15aa62" class="cell" data-execution_count="8">
+<div id="151976b1" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> pd.read_csv(<span class="st">"data/processed/species_analysis.csv"</span>)</span>
@@ -539,7 +539,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><code>breeding_tavg_c</code> is the median June–July average temperature (°C) across each species’ cleaned observations. Body mass ranges from hummingbirds of a few grams to swans of several kilograms, so we plot it on a log scale. The trend line is a simple least-squares fit of log₁₀(mass) on temperature.</p>
-<div id="9478e8d7" class="cell" data-execution_count="9">
+<div id="6b1557f0" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>log_mass <span class="op">=</span> np.log10(species_traits[<span class="st">"mass_g"</span>])</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> species_traits[<span class="st">"breeding_tavg_c"</span>]</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>slope, intercept <span class="op">=</span> np.polyfit(temp, log_mass, <span class="dv">1</span>)</span>

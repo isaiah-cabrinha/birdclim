@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -222,7 +222,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="9b2388b7" class="cell" data-execution_count="1">
+<div id="fe8c4f9f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -240,7 +240,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The unit of analysis is a bird species. The analysis table contains 609 North American species after joining trait data to species-level climate summaries. AVONET supplies species-level body-mass and morphology traits; iNaturalist supplies June–July observation locations from the United States and Canada; and WorldClim 2.1 supplies 5 arc-minute monthly mean-temperature rasters for the 1970–2000 climate normal.</p>
 <p>The data-preparation pipeline quality-filters observations, removes duplicates, spatially thins records, and retains species with at least 20 climate observations. At each cleaned observation location, the matching June or July WorldClim raster is sampled. The primary temperature variable, <code>tavg_mean_c</code>, is each species’ mean sampled temperature. Body mass is log10-transformed because masses are positive and strongly right-skewed. The primary model uses family fixed effects to make a broad within-family comparison, rather than treating all species as evolutionarily independent.</p>
 <p>Sources: <a href="https://doi.org/10.1111/ele.13898">AVONET (Tobias et al., 2022)</a>, <a href="https://www.inaturalist.org/pages/api%2Breference">iNaturalist API</a>, and <a href="https://www.worldclim.org/data/worldclim21.html">WorldClim 2.1</a>.</p>
-<div id="a5d3bf31" class="cell" data-execution_count="2">
+<div id="04b9b4e4" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>data_path <span class="op">=</span> Path(<span class="st">"data/processed/species_analysis.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> data_path.exists():</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    data_path <span class="op">=</span> Path(<span class="st">"../data/processed/species_analysis.csv"</span>)</span>
@@ -280,7 +280,7 @@ dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory analysis</h2>
 <section id="unadjusted-body-mass-and-temperature" class="level3">
 <h3 class="anchored" data-anchor-id="unadjusted-body-mass-and-temperature">Unadjusted body mass and temperature</h3>
-<div id="54ffc02c" class="cell" data-execution_count="3">
+<div id="dc364d99" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sns.regplot(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>df,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"tavg_mean_c"</span>,</span>
@@ -306,7 +306,7 @@ dtype: int64</code></pre>
 </section>
 <section id="body-mass-across-temperature-groups" class="level3">
 <h3 class="anchored" data-anchor-id="body-mass-across-temperature-groups">Body mass across temperature groups</h3>
-<div id="c20a281b" class="cell" data-execution_count="4">
+<div id="1774d237" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"temperature_quartile"</span>] <span class="op">=</span> pd.qcut(df[<span class="st">"tavg_mean_c"</span>], q<span class="op">=</span><span class="dv">4</span>,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>[<span class="st">"Coldest"</span>, <span class="st">"Cool"</span>, <span class="st">"Warm"</span>, <span class="st">"Warmest"</span>],</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -348,7 +348,7 @@ dtype: int64</code></pre>
 <section id="primary-model-body-mass-temperature-and-family" class="level3">
 <h3 class="anchored" data-anchor-id="primary-model-body-mass-temperature-and-family">1. Primary model: body mass, temperature, and family</h3>
 <p>The primary model predicts log10 body mass from mean June–July temperature while allowing each bird family to have a different typical body size. Families represented by only one sampled species are excluded because they provide no within-family comparison. HC3 robust standard errors address unequal residual variance.</p>
-<div id="d8d7670b" class="cell" data-execution_count="5">
+<div id="f829eef5" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>primary_model <span class="op">=</span> fit_family_mass_model(df)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>primary_df <span class="op">=</span> primary_model.model.data.frame.copy()</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -359,8 +359,8 @@ dtype: int64</code></pre>
 Dep. Variable:             log_mass_g   R-squared:                       0.883
 Model:                            OLS   Adj. R-squared:                  0.871
 Method:                 Least Squares   F-statistic:                     742.2
-Date:                Tue, 15 Dec 2026   Prob (F-statistic):               0.00
-Time:                        21:41:34   Log-Likelihood:                -53.288
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):               0.00
+Time:                        12:09:29   Log-Likelihood:                -53.288
 No. Observations:                 589   AIC:                             222.6
 Df Residuals:                     531   BIC:                             476.5
 Df Model:                          57                                         
@@ -437,7 +437,7 @@ Notes:
 [1] Standard Errors are heteroscedasticity robust (HC3)</code></pre>
 </div>
 </div>
-<div id="a14f2242" class="cell" data-execution_count="6">
+<div id="5ac4a1f4" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>temperature_slope <span class="op">=</span> primary_model.params[<span class="st">"tavg_mean_c"</span>]</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ci_lower, ci_upper <span class="op">=</span> primary_model.conf_int().loc[<span class="st">"tavg_mean_c"</span>]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>p_value <span class="op">=</span> primary_model.pvalues[<span class="st">"tavg_mean_c"</span>]</span>
@@ -459,7 +459,7 @@ p-value: 0.8264</code></pre>
 <section id="climate-measure-sensitivity-check" class="level3">
 <h3 class="anchored" data-anchor-id="climate-measure-sensitivity-check">2. Climate-measure sensitivity check</h3>
 <p>The primary analysis uses the mean sampled temperature. This model repeats the analysis using <code>breeding_tavg_c</code>, the median June–July temperature across sampled locations for each species.</p>
-<div id="652eaa84" class="cell" data-execution_count="7">
+<div id="e5969321" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>median_temperature_model <span class="op">=</span> fit_family_mass_model(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    df,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    temperature_column<span class="op">=</span><span class="st">"breeding_tavg_c"</span>,</span>
@@ -472,8 +472,8 @@ p-value: 0.8264</code></pre>
 Dep. Variable:             log_mass_g   R-squared:                       0.883
 Model:                            OLS   Adj. R-squared:                  0.871
 Method:                 Least Squares   F-statistic:                     669.3
-Date:                Tue, 15 Dec 2026   Prob (F-statistic):               0.00
-Time:                        21:41:34   Log-Likelihood:                -53.261
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):               0.00
+Time:                        12:09:29   Log-Likelihood:                -53.261
 No. Observations:                 589   AIC:                             222.5
 Df Residuals:                     531   BIC:                             476.5
 Df Model:                          57                                         
@@ -555,7 +555,7 @@ Notes:
 <section id="observation-coverage-sensitivity-check" class="level3">
 <h3 class="anchored" data-anchor-id="observation-coverage-sensitivity-check">3. Observation-coverage sensitivity check</h3>
 <p>Species with more sampled locations may have more representative climate summaries. This check repeats the primary model for species with at least 50 climate observations. It is a sensitivity analysis, not a weighting scheme, because iNaturalist record counts also reflect observer effort.</p>
-<div id="1634b9d9" class="cell" data-execution_count="8">
+<div id="882cc42e" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>coverage_input <span class="op">=</span> df.loc[df[<span class="st">"n_climate_observations"</span>] <span class="op">&gt;=</span> <span class="dv">50</span>].copy()</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>coverage_model <span class="op">=</span> fit_family_mass_model(coverage_input)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -568,8 +568,8 @@ Notes:
 Dep. Variable:             log_mass_g   R-squared:                       0.889
 Model:                            OLS   Adj. R-squared:                  0.877
 Method:                 Least Squares   F-statistic:                     772.8
-Date:                Tue, 15 Dec 2026   Prob (F-statistic):               0.00
-Time:                        21:41:34   Log-Likelihood:                -46.546
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):               0.00
+Time:                        12:09:29   Log-Likelihood:                -46.546
 No. Observations:                 496   AIC:                             191.1
 Df Residuals:                     447   BIC:                             397.2
 Df Model:                          48                                         
@@ -642,7 +642,7 @@ Notes:
 <section id="check-for-a-nonlinear-temperature-relationship" class="level3">
 <h3 class="anchored" data-anchor-id="check-for-a-nonlinear-temperature-relationship">4. Check for a nonlinear temperature relationship</h3>
 <p>This model adds a squared temperature term. If the squared term is not important and the residual plot does not show curvature, the simpler linear primary model is preferred.</p>
-<div id="d5f57e28" class="cell" data-execution_count="9">
+<div id="ac17970b" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>nonlinear_model <span class="op">=</span> smf.ols(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_mass_g ~ tavg_mean_c + I(tavg_mean_c ** 2) + C(family)"</span>,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>primary_df,</span>
@@ -655,8 +655,8 @@ Notes:
 Dep. Variable:             log_mass_g   R-squared:                       0.883
 Model:                            OLS   Adj. R-squared:                  0.871
 Method:                 Least Squares   F-statistic:                     652.0
-Date:                Tue, 15 Dec 2026   Prob (F-statistic):               0.00
-Time:                        21:41:34   Log-Likelihood:                -53.262
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):               0.00
+Time:                        12:09:29   Log-Likelihood:                -53.262
 No. Observations:                 589   AIC:                             224.5
 Df Residuals:                     530   BIC:                             482.9
 Df Model:                          58                                         
@@ -740,7 +740,7 @@ strong multicollinearity or other numerical problems.</code></pre>
 </section>
 <section id="diagnostics-and-influential-species" class="level3">
 <h3 class="anchored" data-anchor-id="diagnostics-and-influential-species">5. Diagnostics and influential species</h3>
-<div id="cf76b133" class="cell" data-execution_count="10">
+<div id="38eedebe" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>residuals <span class="op">=</span> primary_model.resid</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>fitted <span class="op">=</span> primary_model.fittedvalues</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -758,7 +758,7 @@ strong multicollinearity or other numerical problems.</code></pre>
 </div>
 </div>
 </div>
-<div id="a97715dd" class="cell" data-execution_count="11">
+<div id="88f00340" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sns.histplot(residuals, bins<span class="op">=</span><span class="dv">30</span>, kde<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Residual"</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of species"</span>)</span>
@@ -780,7 +780,7 @@ strong multicollinearity or other numerical problems.</code></pre>
 Shapiro-Wilk p-value: 0.0000</code></pre>
 </div>
 </div>
-<div id="1db94b6d" class="cell" data-execution_count="12">
+<div id="5cdae762" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>influence <span class="op">=</span> primary_model.get_influence()</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>standardized_residuals <span class="op">=</span> influence.resid_studentized_internal</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>cooks_d <span class="op">=</span> influence.cooks_distance[<span class="dv">0</span>]</span>
@@ -991,7 +991,7 @@ Shapiro-Wilk p-value: 0.0000</code></pre>
 </div>
 </div>
 </div>
-<div id="98959643" class="cell" data-execution_count="13">
+<div id="e0b904b9" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sns.histplot(standardized_residuals, bins<span class="op">=</span><span class="dv">30</span>, kde<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Standardized residual"</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of species"</span>)</span>
@@ -1011,7 +1011,7 @@ Shapiro-Wilk p-value: 0.0000</code></pre>
 <section id="interpretable-effect-size" class="level3">
 <h3 class="anchored" data-anchor-id="interpretable-effect-size">6. Interpretable effect size</h3>
 <p>The coefficient is on a log10 mass scale. The following calculation translates it into the predicted percent difference in body mass from a cold (10th-percentile) to warm (90th-percentile) temperature.</p>
-<div id="a4b79923" class="cell" data-execution_count="14">
+<div id="9b8076f3" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>cold_temperature <span class="op">=</span> primary_df[<span class="st">"tavg_mean_c"</span>].quantile(<span class="fl">0.10</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>warm_temperature <span class="op">=</span> primary_df[<span class="st">"tavg_mean_c"</span>].quantile(<span class="fl">0.90</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>temperature_difference <span class="op">=</span> warm_temperature <span class="op">-</span> cold_temperature</span>

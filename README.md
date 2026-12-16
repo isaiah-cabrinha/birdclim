@@ -119,6 +119,7 @@ Rendering the tutorial downloads about 400 iNaturalist records, so it needs an i
 | `clean` | Quality filtering, de-duplication, spatial thinning, taxonomy matching, privacy and license handling | `filter_quality`, `remove_duplicates`, `thin_spatial`, `harmonize_names`, `drop_private_columns`, `shareable_subset` |
 | `climate` | Sample WorldClim rasters at observation locations; summarize climate by species | `find_monthly_rasters`, `sample_monthly_climate`, `summarize_species_climate` |
 | `summarize` | Join climate summaries, species metadata and AVONET traits | `build_analysis_table` |
+| `model` | Fit the family-adjusted body-mass model | `fit_family_mass_model` |
 
 Full documentation with arguments, return values and examples is on the [project website](https://isaiah-cabrinha.github.io/birdclim/reference/).
 

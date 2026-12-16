@@ -5,6 +5,7 @@ project:
   render:
     - index.qmd
     - report.qmd
+    - analysis/analysis.qmd
     - tutorial.qmd
     - data/DATA_DICTIONARY.md
     - reference/*.qmd
@@ -17,6 +18,8 @@ website:
         text: Home
       - href: report.qmd
         text: Technical Report
+      - href: analysis/analysis.qmd
+        text: Analysis Notebook
       - href: tutorial.qmd
         text: Tutorial
       - href: reference/index.qmd

@@ -225,7 +225,7 @@ Isaiah Cabrinha led iNaturalist acquisition and occurrence cleaning, including t
 
 ## Use of AI assistance
 
-OpenAI ChatGPT/Codex provided substantial assistance with this first-pass report: it reviewed project documentation and analysis outputs, organized the narrative, and drafted and revised prose and report code. The project authors remain responsible for checking the methods, numerical results, citations, attribution, and all final wording against their work and course requirements.
+OpenAI ChatGPT/Codex provided substantial assistance with this first-pass report: it reviewed project documentation and analysis outputs, organized the narrative, and drafted and revised prose and report code. All AI outputs were reviewed and validated by the authors. The project authors remain responsible for checking the methods, numerical results, citations, attribution, and all final wording against their work and course requirements.
 
 ## References
 

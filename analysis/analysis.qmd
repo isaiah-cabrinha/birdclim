@@ -59,6 +59,8 @@ plt.show()
 
 This unadjusted plot describes the overall pattern across species. It does not account for related species tending to have similar body sizes, so it is descriptive rather than the primary test.
 
+The scatter has substantial vertical spread at all temperatures, and the unadjusted linear association is also close to zero (slope = -0.002 log10(g) per °C; p = 0.747). Thus, neither the plot nor the simple across-species comparison provides clear evidence of a temperature--mass pattern before accounting for family.
+
 ### Body mass across temperature groups
 
 ```{python}
@@ -84,11 +86,15 @@ plt.show()
 
 These quartiles summarize the same unadjusted comparison in groups. They should be interpreted alongside the family-adjusted model below, not as independent evidence.
 
+The distributions overlap considerably across all four groups. Any apparent differences in their typical masses may reflect which bird families are represented in each temperature group, which is why the adjusted model is the primary analysis.
+
 ## Research question
 
 Among North American bird species, are larger bodies associated with colder June--July temperatures at the locations where birds were observed? This is an observational association, not evidence that temperature directly causes body size.
 
 Bill length is not included in the primary model because it is another size-related trait. Controlling for it would answer a narrower, secondary question about the temperature--mass relationship among species with the same bill length.
+
+The original project idea also mentioned bill length, but this final analysis does not fit a separate bill-length outcome model. Conclusions in this report therefore apply to body mass only.
 
 ## Analysis
 
@@ -130,6 +136,8 @@ median_temperature_model = fit_family_mass_model(
 print(median_temperature_model.summary())
 ```
 
+Using the median instead of the mean temperature gives a similarly near-zero slope (-0.001 log10(g) per °C; 95% CI: -0.007 to 0.005; p = 0.763; n = 589). The conclusion is therefore not driven by a few unusually warm or cold sampled locations.
+
 ### 3. Observation-coverage sensitivity check
 
 Species with more sampled locations may have more representative climate summaries. This check repeats the primary model for species with at least 50 climate observations. It is a sensitivity analysis, not a weighting scheme, because iNaturalist record counts also reflect observer effort.
@@ -141,6 +149,8 @@ coverage_model = fit_family_mass_model(coverage_input)
 print(f"Species with at least 50 climate observations: {int(coverage_model.nobs)}")
 print(coverage_model.summary())
 ```
+
+This stricter sample contains 496 species after again excluding singleton families. Its temperature slope remains near zero (-0.000 log10(g) per °C; 95% CI: -0.007 to 0.006; p = 0.892). Requiring more observation locations does not reveal a clearer association, although it also reduces the sample size.
 
 ### 4. Check for a nonlinear temperature relationship
 
@@ -154,6 +164,8 @@ nonlinear_model = smf.ols(
 
 print(nonlinear_model.summary())
 ```
+
+The squared-temperature term is small and imprecise (estimate = 0.0001; 95% CI: -0.0009 to 0.0011; p = 0.834). There is no detectable evidence of curvature, so the simpler linear temperature model is retained.
 
 ### 5. Diagnostics and influential species
 
@@ -203,7 +215,9 @@ plt.title("Distribution of standardized residuals")
 plt.show()
 ```
 
-The residual plots and influence checks identify potential problems; they are not rules for automatically removing valid species. Although the analysis table contains 609 species, the family-adjusted primary model includes only the 589 species from families represented by at least twice. Shapiro--Wilk is sensitive to minor departures from normality at this sample size. HC3 robust standard errors address unequal variance for inference, while standardizing residuals is only a diagnostic step.
+The residual plots and influence checks identify potential problems; they are not rules for automatically removing valid species. Although the analysis table contains 609 species, the family-adjusted primary model includes only the 589 species from families represented by at least twice. The Shapiro--Wilk result is significant (p < 0.001), indicating that the residuals are not perfectly normal. With this sample size, the test is sensitive to modest departures; HC3 robust standard errors reduce reliance on constant variance, but they do not make residuals normal.
+
+Twenty-five species exceed the Cook's-distance screening threshold of 4/n. This flags them for inspection, not automatic deletion: a distinctive species can be biologically valid. No species were removed solely because of influence, so the reported model remains sensitive to unusually influential observations and should be interpreted as an association with uncertainty.
 
 ### 6. Interpretable effect size
 

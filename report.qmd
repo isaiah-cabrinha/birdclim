@@ -154,7 +154,7 @@ The reproducible workflow is implemented in the repository's scripts and package
 
 ### Exploratory patterns
 
-The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The first figure shows the unadjusted species-level relationship. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.
+The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The interactive app below shows the unadjusted species-level relationship for each trait. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.
 
 Explore the relationship between temperature and bird traits using the
 interactive app below. Select a trait and filter by bird family.
@@ -167,8 +167,9 @@ interactive app below. Select a trait and filter by bird family.
   title="Interactive bird traits and climate explorer">
 </iframe>
 
+[Open the app in a new tab](https://birdclim.streamlit.app)
 
-The second figure groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.
+The figure below groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.
 
 ```{python}
 #| label: fig-mass-quartiles

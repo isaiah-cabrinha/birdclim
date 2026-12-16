@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -367,11 +367,12 @@ Table&nbsp;1: Observations removed at each cleaning step.
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <section id="exploratory-patterns" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-patterns">Exploratory patterns</h3>
-<p>The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The first figure shows the unadjusted species-level relationship. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.</p>
+<p>The analysis unit is the species, not the individual observation. Body masses are positive and strongly right-skewed, so we use log10 mass for the plots and regression. The interactive app below shows the unadjusted species-level relationship for each trait. The fitted line is a descriptive summary: it does not account for family membership or shared evolutionary history.</p>
 <p>Explore the relationship between temperature and bird traits using the interactive app below. Select a trait and filter by bird family.</p>
-<iframe src="https://your-app.streamlit.app/?embed=true" width="100%" height="800" style="border: 1px solid #dddddd;" title="Interactive bird traits and climate explorer">
+<iframe src="https://birdclim.streamlit.app/?embed=true" width="100%" height="800" style="border: 1px solid #dddddd;" title="Interactive bird traits and climate explorer">
 </iframe>
-<p>The second figure groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.</p>
+<p><a href="https://birdclim.streamlit.app">Open the app in a new tab</a></p>
+<p>The figure below groups the same species into temperature quartiles. It helps show the spread within temperature ranges as well as any broad shift in the typical mass; it is not a separate statistical test.</p>
 <div id="cell-fig-mass-quartiles" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div id="fig-mass-quartiles" class="quarto-float quarto-figure quarto-figure-center anchored">
